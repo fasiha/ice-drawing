@@ -12,5 +12,6 @@
  {"id": "temaki", "label": "Temaki", "url": "../sources/temaki/index.jsonl", "license": "CC0-1.0", "blurb": "Map icons made for OpenStreetMap's iD editor, filling gaps that Maki leaves with more specific places and things."},
  {"id": "aiga", "label": "AIGA/DOT symbol signs", "url": "../sources/aiga/index.jsonl", "license": "Public domain", "blurb": "The US Department of Transportation symbol signs, designed by AIGA in the 1970s so travellers could navigate airports and stations without words. Public domain, and the canonical style of pictogram that Xu Bing's Book from the Ground echoes."},
  {"id": "countries", "label": "Country outlines (Natural Earth)", "url": "../sources/naturalearth/index.jsonl", "license": "Public domain", "blurb": "242 country outlines from Natural Earth, a public-domain map dataset. Recognisable silhouettes, though not to scale with each other, and with today's de facto borders (Taiwan separate from China, for example)."},
- {"id": "iconixar", "label": "iconixar (Noun Project, local only)", "url": "../sources/nounproject/iconixar/composer.jsonl", "license": "Noun Project Pro: owner only"}
+ {"id": "iconixar", "label": "iconixar (Noun Project, local only)", "url": "../sources/nounproject/iconixar/composer.jsonl", "license": "Noun Project Pro: owner only"},
+ {"id": "fa7-solid", "label": "Font Awesome 7 Free (solid)", "url": "../sources/fa7-solid/index.jsonl", "license": "CC BY 4.0"}
 ]

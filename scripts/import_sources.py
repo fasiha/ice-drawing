@@ -2,7 +2,7 @@
 """Import open-licensed icon sets as composer sources.
 
 Usage: uv run python scripts/import_sources.py [set ...]
-Sets: mdi openmoji game-icons ph tabler healthicons aiga maki temaki  (default: all)
+Sets: mdi openmoji game-icons ph tabler healthicons aiga maki temaki fa7-solid  (default: all)
 Idempotent. Downloads go to sources/.cache/ (reused if present). Needs `npm` and network.
 Writes sources/<set>/svg/*.svg + sources/<set>/index.jsonl, updates data/sources.json
 and sources/ATTRIBUTION.md.
@@ -34,9 +34,11 @@ SETS = {
              link="https://labs.mapbox.com/maki-icons/", licurl="https://creativecommons.org/publicdomain/zero/1.0/"),
  "temaki": dict(label="Temaki", license="CC0-1.0", author="Bryan Housel / Temaki contributors",
              link="https://github.com/rapideditor/temaki", licurl="https://creativecommons.org/publicdomain/zero/1.0/"),
+ "fa7-solid": dict(label="Font Awesome 7 Free (solid)", license="CC BY 4.0", author="Fonticons, Inc. / Dave Gandy",
+             link="https://fontawesome.com", licurl="https://creativecommons.org/licenses/by/4.0/"),
 }
 ICONIFY = {"game-icons": "game-icons", "ph": "ph", "tabler": "tabler", "healthicons": "healthicons",
-           "maki": "maki", "temaki": "temaki"}
+           "maki": "maki", "temaki": "temaki", "fa7-solid": "fa7-solid"}
 
 
 def log(*a): print(*a, flush=True)
@@ -262,7 +264,7 @@ def imp_healthicons():
     write_set("healthicons", recs, svgs)
 
 
-def imp_iconify_plain(sid, category, groups=None):
+def imp_iconify_plain(sid, category, groups=None, license="CC0-1.0"):
     """groups: optional icon-name -> list of upstream groups; first becomes the category, rest keywords."""
     j, aliases, _ = iconify_load(sid)
     recs, svgs = [], {}
@@ -271,7 +273,7 @@ def imp_iconify_plain(sid, category, groups=None):
         g = (groups or {}).get(n, [])
         recs.append(dict(id=n, name=human(re.sub(r"-(11|15)$", "", n)),
                          keywords=words(re.sub(r"-(11|15)$", "", n), aliases.get(n), g[1:]),
-                         category=g[0].title() if g else category, subcategory=f"{m[1]}px" if m else "", license="CC0-1.0"))
+                         category=g[0].title() if g else category, subcategory=f"{m[1]}px" if m else "", license=license))
         svgs[n] = iconify_svg_of(j, v)
     write_set(sid, recs, svgs)
 
@@ -334,6 +336,7 @@ IMPORTERS = {
     "mdi": imp_mdi, "openmoji": imp_openmoji, "game-icons": imp_game_icons, "ph": imp_ph,
     "tabler": imp_tabler, "healthicons": imp_healthicons, "aiga": imp_aiga,
     "maki": lambda: imp_iconify_plain("maki", "Map symbols"),
+    "fa7-solid": lambda: imp_iconify_plain("fa7-solid", "Font Awesome", license="CC BY 4.0"),
     "temaki": lambda: imp_iconify_plain("temaki", "Other", {
         k.replace("_", "-"): v["groups"]
         for k, v in json.load(open(npm_pkg("@rapideditor/temaki") / "data/icons.json")).items()}),
