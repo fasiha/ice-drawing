@@ -63,3 +63,12 @@ code, kbd { font-family: ui-monospace, Menlo, monospace; font-size: 12px; backgr
 .detail b { color: var(--fg); }
 
 .bar a { color: var(--acc); }
+
+.preview a { color: var(--acc); text-decoration-thickness: 1px; text-underline-offset: 0.1em; }
+.preview ruby { ruby-position: over; }
+.preview rt { font-size: 0.4em; line-height: 1; color: var(--mute); letter-spacing: 0; }
+
+body.reading .editor-wrap, body.reading .browser, body.reading .help { display: none; }
+body.reading .layout { grid-template-columns: minmax(0, 1fr); }
+body.reading .compose { grid-template-rows: 1fr; border-right: 0; }
+body.reading .preview { max-width: 60em; width: 100%; margin: 0 auto; }

@@ -4,9 +4,14 @@
 //   {a+b}            glyphs stacked on top of each other (first is the base)
 //   {a,a} {a,a,a}    2 or 3 glyphs piled diagonally, first at lower left (shrunk to fit)
 //   {source/id}      glyph from one source when bare ids clash, e.g. {xubing/frying-pan}
+//   <a href="https://…">…</a>   link (http, https, mailto); may wrap glyphs and text
+//   <ruby>base<rt>reading</rt></ruby>   ruby annotation; base may hold glyphs, the reading is small text
 //   {{ and }}        literal braces
 //   {sp} / {nbsp}    a real space (U+00A0); a typed U+00A0 (Option+Space on macOS) works too
 // Plain ASCII spaces are ignored (use them to lay out the source); everything else is plain text.
+
+// <a href="…">, </a>, <ruby>, <rt>, and their closers. Anything else starting with "<" is plain text.
+const TAG = /^<(\/?)(a|ruby|rt)(?:\s+href\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+)))?\s*>/i;
 
 export function tokenize(text) {
   const out = [];
@@ -16,6 +21,15 @@ export function tokenize(text) {
     const c = text[i];
     if (c === '{' && text[i + 1] === '{') { buf += '{'; i++; continue; }
     if (c === '}' && text[i + 1] === '}') { buf += '}'; i++; continue; }
+    if (c === '<') {
+      const m = TAG.exec(text.slice(i, i + 600));
+      if (m) {
+        flush();
+        const close = !!m[1], tag = m[2].toLowerCase();
+        out.push({ type: 'tag', tag, close, raw: m[0], href: close ? '' : (m[3] ?? m[4] ?? m[5] ?? '') });
+        i += m[0].length - 1; continue;
+      }
+    }
     if (c === ' ') continue;
     if (c === '{') {
       const end = text.indexOf('}', i + 1);

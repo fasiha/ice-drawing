@@ -36,12 +36,25 @@ export function emojiChar(char, m) {
 
 export function renderTokens(tokens, registry, { fullwidth = true } = {}) {
   const frag = document.createDocumentFragment();
+  const stack = [];  // open <a>/<ruby>/<rt> elements; content is appended to the innermost
+  const add = n => (stack.length ? stack[stack.length - 1].el : frag).append(n);
   for (const t of tokens) {
-    if (t.type === 'text') { frag.append(fullwidth ? toFullwidth(t.text) : t.text); continue; }
+    if (t.type === 'tag') {
+      if (!t.close) {
+        const el = t.tag === 'rt' && !stack.some(s => s.tag === 'ruby') ? null : makeTag(t);
+        if (!el) { add(t.raw); continue; }  // unsafe href, or <rt> outside <ruby>: show as text
+        add(el); stack.push({ tag: t.tag, el });
+      } else if (stack.some(s => s.tag === t.tag)) {
+        while (stack.pop().tag !== t.tag);
+      } else add(t.raw);
+      continue;
+    }
+    const inRt = stack.some(s => s.tag === 'rt');
+    if (t.type === 'text') { add(fullwidth && !inRt ? toFullwidth(t.text) : t.text); continue; }
     const glyphs = t.ids.map(id => registry.get(id));
     if (!glyphs.length || glyphs.some(g => !g)) {
       const u = document.createElement('span'); u.className = 'unknown'; u.textContent = `{${t.spec}}`;
-      u.title = 'Unknown glyph id'; frag.append(u); continue;
+      u.title = 'Unknown glyph id'; add(u); continue;
     }
     const m = readMods(t.mods);
     const box = document.createElement('span'); box.className = 'g';
@@ -60,9 +73,20 @@ export function renderTokens(tokens, registry, { fullwidth = true } = {}) {
         l.style.transform = `translate(${d}em, ${-d}em) scale(${k})`; l.style.zIndex = i + 1; box.append(l);
       });
     } else glyphs.forEach((g, i) => { const l = layer(g, i === 0 ? m : { ...m, gender: '', tone: 0 }); l.style.zIndex = n - i; box.append(l); });
-    frag.append(box);
+    add(box);
   }
   return frag;
+}
+
+const SAFE_HREF = /^(https?:|mailto:)/i;
+function makeTag(t) {
+  if (t.tag === 'a') {
+    if (!SAFE_HREF.test(t.href.trim())) return null;
+    const a = document.createElement('a');
+    a.href = t.href.trim(); a.target = '_blank'; a.rel = 'noopener noreferrer'; a.title = a.href;
+    return a;
+  }
+  return document.createElement(t.tag);  // ruby, rt
 }
 
 export function layer(g, m = { colour: '' }) {
@@ -94,6 +118,7 @@ export function layer(g, m = { colour: '' }) {
 // Plain-text export: Unicode where possible, {spec} for glyphs that only exist as SVG.
 export function tokensToText(tokens, registry, { fullwidth = true } = {}) {
   return tokens.map(t => {
+    if (t.type === 'tag') return t.raw;
     if (t.type === 'text') return fullwidth ? toFullwidth(t.text) : t.text;
     const glyphs = t.ids.map(id => registry.get(id));
     if (glyphs.length === 1 && glyphs[0]?.char) return emojiChar(glyphs[0].char, readMods(t.mods));

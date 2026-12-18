@@ -1,6 +1,6 @@
 import { Registry } from './glyphs.js';
 import { tokenize } from './parse.js';
-import { renderTokens, tokensToText } from './render.js';
+import { renderTokens } from './render.js';
 import { attachComplete } from './complete.js';
 import { attachBrowser } from './browser.js';
 import { decode, syncToUrl } from './share.js';
@@ -15,12 +15,10 @@ const registry = await new Registry().load('data/sources.json');
 status.textContent = `${registry.all.length.toLocaleString()} glyphs · ${registry.sources.length} sources`;
 status.title = registry.sources.map(s => s.label).join('\n') + `\nloaded in ${Math.round(performance.now() - t0)} ms`;
 
-const opts = () => ({ fullwidth: $('opt-fullwidth').checked });
-
 const syncUrl = syncToUrl(() => editor.value);
 
 function refresh() {
-  preview.replaceChildren(renderTokens(tokenize(editor.value), registry, opts()));
+  preview.replaceChildren(renderTokens(tokenize(editor.value), registry));
   localStorage.setItem(STORE, editor.value);
   syncUrl();
 }
@@ -37,24 +35,18 @@ addEventListener('hashchange', async () => {
   const t = await decode(location.hash).catch(() => null);
   if (t !== null && t !== editor.value) { editor.value = t; refresh(); }
 });
-$('btn-link').addEventListener('click', async () => {
-  await navigator.clipboard.writeText(location.href);
-  status.textContent = `Link copied (${location.href.length} chars).`;
-});
 editor.addEventListener('input', refresh);
-$('opt-fullwidth').addEventListener('change', refresh);
 $('opt-size').addEventListener('input', e => document.documentElement.style.setProperty('--glyph', e.target.value + 'px'));
+const setReading = on => {
+  document.body.classList.toggle('reading', on);
+  $('btn-read').setAttribute('aria-pressed', on);
+  $('btn-read').textContent = on ? 'Edit' : 'Reading mode';
+  localStorage.setItem(STORE + ':reading', on ? '1' : '');
+};
+setReading(!!localStorage.getItem(STORE + ':reading'));
+$('btn-read').addEventListener('click', () => setReading(!document.body.classList.contains('reading')));
 $('btn-help').addEventListener('click', e => {
   const h = $('help'); h.hidden = !h.hidden; e.target.setAttribute('aria-expanded', !h.hidden);
-});
-$('btn-copy').addEventListener('click', async () => {
-  await navigator.clipboard.writeText(tokensToText(tokenize(editor.value), registry, opts()));
-  status.textContent = 'Copied.';
-});
-$('btn-download').addEventListener('click', () => {
-  const blob = new Blob([tokensToText(tokenize(editor.value), registry, opts())], { type: 'text/plain' });
-  const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(blob), download: 'composition.txt' });
-  a.click(); URL.revokeObjectURL(a.href);
 });
 
 attachComplete(editor, $('complete'), registry, refresh);

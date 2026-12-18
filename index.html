@@ -10,11 +10,8 @@
 <body>
 <header class="bar">
   <h1>Glyph composer</h1>
-  <label><input type="checkbox" id="opt-fullwidth" checked> Full-width text</label>
   <label>Size <input type="range" id="opt-size" min="16" max="72" value="36"></label>
-  <button id="btn-link" type="button" title="The text is kept in the page URL; this copies it">Copy link</button>
-  <button id="btn-copy" type="button" title="Copy as Unicode text (SVG-only glyphs stay as {id})">Copy text</button>
-  <button id="btn-download" type="button">Download .txt</button>
+  <button id="btn-read" type="button" aria-pressed="false" title="Hide the editor and glyph browser">Reading mode</button>
   <button id="btn-help" type="button" aria-expanded="false">Syntax</button>
   <a href="credits.html" target="_blank" rel="noopener">Credits</a>
   <span id="status" class="status"></span>
@@ -29,7 +26,7 @@
     size <code>big</code> <code>small</code> <code>x1.5</code> ·
     emoji gender <code>woman</code> <code>man</code> · skin <code>tone1</code>…<code>tone5</code>.</p>
   <p><code>{a+b}</code> stacks glyphs on top of each other (e.g. <code>{prohibited+pile-of-poo}</code>). <code>{a,a}</code> or <code>{a,a,a}</code> piles 2 or 3 glyphs diagonally, shrunk, first at lower left (e.g. <code>{framed-picture,framed-picture,framed-picture}</code>). <code>{source/id}</code> picks a glyph from one source when ids clash. <code>{{</code> and <code>}}</code> are literal braces.</p>
-  <p>Other text is shown in full-width forms (Ａ，（）！) when “Full-width text” is on.</p>
+  <p>Other text is shown in full-width forms (Ａ，（）！).</p>
 </section>
 
 <main class="layout">

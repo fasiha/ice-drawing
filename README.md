@@ -15,14 +15,16 @@ Serve this folder statically (GitHub Pages works as is). Locally: `python3 -m ht
 | `{a+b}` | stack: `a` drawn on top of `b` (`{prohibited+pile-of-poo}`) |
 | `{a,a}` `{a,a,a}` | a pile of 2 or 3, shrunk, first at lower left and the rest up and to the right |
 | `{source/id}` | a glyph from one source when bare ids clash |
+| `<a href="https://…">…</a>` | a link (http, https, mailto only) around glyphs and text |
+| `<ruby>{ice}<rt>bing</rt></ruby>` | ruby annotation: small `<rt>` text over the base |
 | `{{` `}}` | literal braces |
 | `{sp}` or `{nbsp}` | a real space (U+00A0) |
 | plain ASCII space | ignored, so you can space the source out for readability |
-| anything else | text, shown as full-width forms when the toggle is on |
+| anything else | text, shown as full-width forms |
 
 Typing `{` plus a word opens autocomplete; the browse panel inserts `{id}` at the caret. The text lives in the
 URL fragment (`#z=` deflate+base64url, or hand-editable `#t=`), so a link reproduces a composition and
-nothing reaches a server. "Copy text" exports Unicode where a glyph has a character, and `{spec}` otherwise.
+nothing reaches a server. Plain text is always shown in full-width forms.
 
 ## Layout
 
