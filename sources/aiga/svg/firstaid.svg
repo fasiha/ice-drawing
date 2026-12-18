@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   xmlns:svg="http://www.w3.org/2000/svg"
+   xmlns="http://www.w3.org/2000/svg"
+   version="1.0"
+   width="366"
+   height="366"
+   id="svg2"><filter id="aigaMask" filterUnits="userSpaceOnUse" x="-36.6" y="-36.6" width="439.2" height="439.2" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -0.2126 -0.7152 -0.0722 0 1"/></filter><g filter="url(#aigaMask)"><rect x="-36.6" y="-36.6" width="439.2" height="439.2" fill="#fff"/>
+   <polygon style="fill:#000;" points="364,120 246,120 246,2 120,2 120,120 2,120 2,246 120,246 120,364 246,364 246,246 364,246 "/>
+</g></svg>

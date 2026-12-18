@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="293.114" height="392.983"><filter id="aigaMask" filterUnits="userSpaceOnUse" x="-39.298300000000005" y="-39.298300000000005" width="371.7106" height="471.5796" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -0.2126 -0.7152 -0.0722 0 1"/></filter><g filter="url(#aigaMask)"><rect x="-39.298300000000005" y="-39.298300000000005" width="371.7106" height="471.5796" fill="#fff"/>
+  <path d="M0 0h166.592c72.846 0 126.522 65.177 126.522 132.272 0 75.422-63.863 131.772-130 131.772H75.722v128.939H0V0z"/>
+  <path fill="#fff" d="M76.68 72.845h86.078c27.797 0 55.856 25.843 55.856 60.349 0 34.504-26.142 58.462-56.814 58.462H76.68V72.845z"/>
+</g></svg>

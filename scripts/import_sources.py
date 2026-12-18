@@ -290,6 +290,10 @@ def http_get(url, tries=6):
     raise last
 
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from aiga_mask import mask_svg, skip
+
+
 def imp_aiga():
     cdir = CACHE / "aiga"; cdir.mkdir(parents=True, exist_ok=True)
     listing = cdir / "listing.json"
@@ -312,6 +316,7 @@ def imp_aiga():
         stem = re.sub(r"[ _]*aiga[ _]*(symbol)?", " ", stem, flags=re.I).strip()
         nm = re.sub(r"(?<=[a-z])(?=(sq|and|arrow|flights|transportation|shop|room|exchange|information|purchase|disposal|lockers|rental|shop|fountain|extinguisher)\b)", " ", stem)
         sid = uniq(slug(stem), used)
+        if skip(sid): used.discard(sid); continue
         f = cdir / f"{sid}.svg"
         if not f.exists():
             try:
@@ -321,7 +326,7 @@ def imp_aiga():
         recs.append(dict(id=sid, name=human(stem), keywords=words(stem), category="AIGA/DOT symbol signs",
                          subcategory="", license="Public domain" if lic != "CC0" else "CC0-1.0",
                          author="AIGA / U.S. DOT"))
-        svgs[sid] = f.read_text(encoding="utf-8")
+        svgs[sid] = mask_svg(f.read_text(encoding="utf-8"))
     write_set("aiga", recs, svgs)
 
 

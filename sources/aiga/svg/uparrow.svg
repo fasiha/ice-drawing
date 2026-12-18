@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg xmlns:svg="http://www.w3.org/2000/svg" xmlns="http://www.w3.org/2000/svg"
+     version="1.0" width="500px" height="600px" viewBox="-500, -600 ,1000, 1200" ><filter id="aigaMask" filterUnits="userSpaceOnUse" x="-620.0" y="-720.0" width="1240.0" height="1440.0" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -0.2126 -0.7152 -0.0722 0 1"/></filter><g filter="url(#aigaMask)"><rect x="-620.0" y="-720.0" width="1240.0" height="1440.0" fill="#fff"/>
+  <polygon  style="stroke:none; fill:#000000;" 
+    points="100,600 100,-200  500,200 500,-100  0,-600  -500,-100 -500,200 -100,-200 -100,600 " /> <!-- arrow up -->
+</g></svg>
