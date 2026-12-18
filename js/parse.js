@@ -3,7 +3,7 @@
 //   {id:mod mod}     glyph with modifiers (see MODIFIERS in render.js)
 //   {a+b}            glyphs stacked on top of each other (first is the base)
 //   {a,a} {a,a,a}    2 or 3 glyphs piled diagonally, first at lower left (shrunk to fit)
-//   {source/id}      glyph from one source when bare ids clash, e.g. {xubing/frying-pan}
+//   {source/id}      glyph from one source when bare ids clash, e.g. {openmoji/ice}
 //   <a href="https://…">…</a>   link (http, https, mailto); may wrap glyphs and text
 //   <ruby>base<rt>reading</rt></ruby>   ruby annotation; base may hold glyphs, the reading is small text
 //   {{ and }}        literal braces

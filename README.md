@@ -1,12 +1,54 @@
 # Ice Drawing 🧊✍️
 
+## Just want to use it?
+
+Open **<https://fasiha.github.io/ice-drawing>** and start writing. There is nothing to install.
+
+1. Type in the box on the left. To add a picture, type `{` and a word (like `{ice` or `{heart`) and pick from the
+   suggestions, or click any glyph in the browser on the right.
+2. Your text appears in the preview below the box.
+3. **To share it, copy the page address from your browser's address bar.** Your whole text is stored inside that
+   address, so anyone who opens it sees exactly what you wrote. Nothing is sent to a server or saved anywhere else.
+4. Press **Reading mode** to hide the editor and glyph browser and show only the text. The address then ends in
+   `&read`, so a link copied in this mode opens as a clean reading page for your reader.
+
+### How to write
+
+Glyphs go in curly braces; everything else is ordinary text (letters and punctuation are shown full-width).
+
+| Write | You get |
+|---|---|
+| `{heart}` | a glyph, here a heart |
+| `{heart:red}` | the glyph with a tweak (see "Tweaks" below) |
+| `{prohibited+pile-of-poo}` | glyphs stacked, the first on top of the second |
+| `{apple,apple}` or `{apple,apple,apple}` | a little pile of 2 or 3, the first at lower left |
+| `{openmoji/ice}` | a glyph from a specific set, when two sets use the same name |
+| `{sp}` | a real space (ordinary spaces are ignored, so you can space your source out) |
+| `{{` and `}}` | a literal `{` and `}` |
+| `<a href="https://example.com">words {ice}</a>` | a link around text and glyphs (`http`, `https` and `mailto` only) |
+| `<ruby>冰<rt>bīng</rt></ruby>` | a small annotation above the text, such as a pronunciation |
+
+**Tweaks** go after a colon, separated by spaces, e.g. `{person-walking:woman tone4 big}`:
+
+- colour: `red`, `blue`, `#c33` (any CSS colour)
+- rotate: `r90`, `r-45`
+- mirror: `fh` (left-right), `fv` (up-down)
+- size: `small`, `big`, `huge`, or `x1.5` for any multiple
+- emoji: `woman`, `man`, and skin tones `tone1` to `tone5`
+
+Unknown glyph names show up in orange so you can spot typos.
+
+---
+
+## For developers
+
 A glyph composer for writing texts made of pictograms, emoji, dingbats, logos, arrows and full-width
 punctuation, in the spirit of Xu Bing's *Book from the Ground*. (Bing 冰 means ice.)
 
 Serve this folder statically (GitHub Pages works as is). Locally: `python3 -m http.server`, then open
 <http://localhost:8000/>.
 
-## Source syntax
+### Source syntax (reference)
 
 | Write | Gets |
 |---|---|
@@ -23,7 +65,7 @@ Serve this folder statically (GitHub Pages works as is). Locally: `python3 -m ht
 | anything else | text, shown as full-width forms |
 
 Typing `{` plus a word opens autocomplete; the browse panel inserts `{id}` at the caret. The text lives in the
-URL fragment (`#z=` deflate+base64url, or hand-editable `#t=`), so a link reproduces a composition and
+URL fragment (`#z=` deflate+base64url, or hand-editable `#t=`; a trailing `&read` selects reading mode), so a link reproduces a composition and
 nothing reaches a server. Plain text is always shown in full-width forms.
 
 ## Layout

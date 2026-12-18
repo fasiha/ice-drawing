@@ -10,5 +10,6 @@
  {"id": "healthicons", "label": "Health Icons", "url": "../sources/healthicons/index.jsonl", "license": "MIT"},
  {"id": "maki", "label": "Maki (Mapbox)", "url": "../sources/maki/index.jsonl", "license": "CC0-1.0"},
  {"id": "temaki", "label": "Temaki", "url": "../sources/temaki/index.jsonl", "license": "CC0-1.0"},
+ {"id": "aiga", "label": "AIGA/DOT symbol signs", "url": "../sources/aiga/index.jsonl", "license": "Public domain"},
  {"id": "countries", "label": "Country outlines (Natural Earth)", "url": "../sources/naturalearth/index.jsonl", "license": "Public domain"}
 ]

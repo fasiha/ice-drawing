@@ -13,6 +13,7 @@ OpenMoji is CC BY-SA 4.0 (share-alike: derivatives of its graphics stay CC BY-SA
 | Health Icons (`healthicons`) | [MIT](https://github.com/resolvetosavelives/healthicons/blob/main/LICENSE) | Resolve to Save Lives / Health Icons contributors | <https://healthicons.org> |
 | Maki (Mapbox) (`maki`) | [CC0-1.0](https://creativecommons.org/publicdomain/zero/1.0/) | Mapbox | <https://labs.mapbox.com/maki-icons/> |
 | Temaki (`temaki`) | [CC0-1.0](https://creativecommons.org/publicdomain/zero/1.0/) | Bryan Housel / Temaki contributors | <https://github.com/rapideditor/temaki> |
+| AIGA/DOT symbol signs (`aiga`) | Public domain | AIGA / U.S. Department of Transportation; SVGs via Wikimedia Commons | <https://commons.wikimedia.org/wiki/Category:AIGA_symbol_signs> |
 | Unicode emoji and symbols (`emoji`, `symbols`) | [Unicode License v3](https://www.unicode.org/license.txt) | Unicode, Inc. (character names, emoji groups, CLDR keywords); glyphs are drawn by your system's fonts | <https://unicode.org/emoji/charts/> |
 | Country outlines (`countries`) | Public domain | Natural Earth (1:50m Admin 0 countries) | <https://www.naturalearthdata.com> |
 | Republic of China national emblem (`custom`) | Public domain | Wikimedia Commons | <https://commons.wikimedia.org/wiki/File:National_Emblem_of_the_Republic_of_China.svg> |
