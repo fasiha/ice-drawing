@@ -1,0 +1,418 @@
+{"id": "aerialway", "name": "Aerialway", "keywords": ["aerialway", "aerialway-15", "15"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/aerialway.svg"}
+{"id": "aerialway-11", "name": "Aerialway", "keywords": ["aerialway"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/aerialway-11.svg"}
+{"id": "airfield", "name": "Airfield", "keywords": ["airfield", "15", "airfield-15"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/airfield.svg"}
+{"id": "airfield-11", "name": "Airfield", "keywords": ["airfield"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/airfield-11.svg"}
+{"id": "airport", "name": "Airport", "keywords": ["airport", "airport-15", "15"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/airport.svg"}
+{"id": "airport-11", "name": "Airport", "keywords": ["airport"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/airport-11.svg"}
+{"id": "alcohol-shop", "name": "Alcohol shop", "keywords": ["alcohol", "shop", "alcohol-shop", "alcohol-shop-15", "15"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/alcohol-shop.svg"}
+{"id": "alcohol-shop-11", "name": "Alcohol shop", "keywords": ["alcohol", "shop", "alcohol-shop"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/alcohol-shop-11.svg"}
+{"id": "american-football", "name": "American football", "keywords": ["american", "american-football", "football", "america-football-15", "15", "america", "american-football-15"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/american-football.svg"}
+{"id": "american-football-11", "name": "American football", "keywords": ["american", "american-football", "football", "11", "america-football-11", "america"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/american-football-11.svg"}
+{"id": "amusement-park", "name": "Amusement park", "keywords": ["park", "amusement", "amusement-park", "amusement-park-15", "15"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/amusement-park.svg"}
+{"id": "amusement-park-11", "name": "Amusement park", "keywords": ["park", "amusement", "amusement-park"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/amusement-park-11.svg"}
+{"id": "animal-shelter", "name": "Animal shelter", "keywords": ["shelter", "animal", "animal-shelter"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/animal-shelter.svg"}
+{"id": "aquarium", "name": "Aquarium", "keywords": ["aquarium", "aquarium-15", "15"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/aquarium.svg"}
+{"id": "aquarium-11", "name": "Aquarium", "keywords": ["aquarium"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/aquarium-11.svg"}
+{"id": "arrow", "name": "Arrow", "keywords": ["arrow"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/arrow.svg"}
+{"id": "art-gallery", "name": "Art gallery", "keywords": ["art-gallery", "art", "gallery", "15", "art-gallery-15"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/art-gallery.svg"}
+{"id": "art-gallery-11", "name": "Art gallery", "keywords": ["art-gallery", "art", "gallery"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/art-gallery-11.svg"}
+{"id": "attraction", "name": "Attraction", "keywords": ["attraction", "attraction-15", "15"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/attraction.svg"}
+{"id": "attraction-11", "name": "Attraction", "keywords": ["attraction"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/attraction-11.svg"}
+{"id": "bakery", "name": "Bakery", "keywords": ["bakery"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/bakery.svg"}
+{"id": "bakery-11", "name": "Bakery", "keywords": ["bakery"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/bakery-11.svg"}
+{"id": "bakery-15", "name": "Bakery", "keywords": ["bakery"], "category": "Map symbols", "subcategory": "15px", "license": "CC0-1.0", "file": "svg/bakery-15.svg"}
+{"id": "bank", "name": "Bank", "keywords": ["bank", "bank-15", "15"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/bank.svg"}
+{"id": "bank-11", "name": "Bank", "keywords": ["bank"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/bank-11.svg"}
+{"id": "bank-jp", "name": "Bank jp", "keywords": ["bank", "bank-jp", "jp", "bank-jp-15", "15"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/bank-jp.svg"}
+{"id": "bank-jp-11", "name": "Bank jp", "keywords": ["bank", "bank-jp", "jp"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/bank-jp-11.svg"}
+{"id": "bar", "name": "Bar", "keywords": ["bar", "15", "bar-15"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/bar.svg"}
+{"id": "bar-11", "name": "Bar", "keywords": ["bar"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/bar-11.svg"}
+{"id": "barrier", "name": "Barrier", "keywords": ["barrier", "barrier-15", "15"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/barrier.svg"}
+{"id": "barrier-11", "name": "Barrier", "keywords": ["barrier"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/barrier-11.svg"}
+{"id": "baseball", "name": "Baseball", "keywords": ["baseball", "15", "baseball-15"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/baseball.svg"}
+{"id": "baseball-11", "name": "Baseball", "keywords": ["baseball"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/baseball-11.svg"}
+{"id": "basketball", "name": "Basketball", "keywords": ["basketball", "15", "basketball-15"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/basketball.svg"}
+{"id": "basketball-11", "name": "Basketball", "keywords": ["basketball"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/basketball-11.svg"}
+{"id": "bbq", "name": "Bbq", "keywords": ["bbq", "bbq-15", "15"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/bbq.svg"}
+{"id": "bbq-11", "name": "Bbq", "keywords": ["bbq"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/bbq-11.svg"}
+{"id": "beach", "name": "Beach", "keywords": ["beach", "beach-15", "15"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/beach.svg"}
+{"id": "beach-11", "name": "Beach", "keywords": ["beach"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/beach-11.svg"}
+{"id": "beer", "name": "Beer", "keywords": ["beer", "beer-15", "15"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/beer.svg"}
+{"id": "beer-11", "name": "Beer", "keywords": ["beer"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/beer-11.svg"}
+{"id": "bicycle", "name": "Bicycle", "keywords": ["bicycle", "15", "bicycle-15"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/bicycle.svg"}
+{"id": "bicycle-11", "name": "Bicycle", "keywords": ["bicycle"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/bicycle-11.svg"}
+{"id": "bicycle-share", "name": "Bicycle share", "keywords": ["share", "bicycle", "bicycle-share", "15", "bicycle-share-15"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/bicycle-share.svg"}
+{"id": "bicycle-share-11", "name": "Bicycle share", "keywords": ["share", "bicycle", "bicycle-share"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/bicycle-share-11.svg"}
+{"id": "blood-bank", "name": "Blood bank", "keywords": ["bank", "blood", "blood-bank", "blood-bank-15", "15"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/blood-bank.svg"}
+{"id": "blood-bank-11", "name": "Blood bank", "keywords": ["bank", "blood", "blood-bank"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/blood-bank-11.svg"}
+{"id": "bowling-alley", "name": "Bowling alley", "keywords": ["bowling", "bowling-alley", "alley", "bowling-alley-15", "15"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/bowling-alley.svg"}
+{"id": "bowling-alley-11", "name": "Bowling alley", "keywords": ["bowling", "bowling-alley", "alley"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/bowling-alley-11.svg"}
+{"id": "bridge", "name": "Bridge", "keywords": ["bridge", "bridge-15", "15"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/bridge.svg"}
+{"id": "bridge-11", "name": "Bridge", "keywords": ["bridge"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/bridge-11.svg"}
+{"id": "building", "name": "Building", "keywords": ["building", "building-15", "15"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/building.svg"}
+{"id": "building-11", "name": "Building", "keywords": ["building"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/building-11.svg"}
+{"id": "building-alt1", "name": "Building alt1", "keywords": ["building", "alt1", "building-alt1", "15", "building-alt1-15"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/building-alt1.svg"}
+{"id": "building-alt1-11", "name": "Building alt1", "keywords": ["building", "alt1", "building-alt1"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/building-alt1-11.svg"}
+{"id": "bus", "name": "Bus", "keywords": ["bus", "bus-15", "15"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/bus.svg"}
+{"id": "bus-11", "name": "Bus", "keywords": ["bus"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/bus-11.svg"}
+{"id": "cafe", "name": "Cafe", "keywords": ["cafe", "cafe-15", "15"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/cafe.svg"}
+{"id": "cafe-11", "name": "Cafe", "keywords": ["cafe"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/cafe-11.svg"}
+{"id": "campsite", "name": "Campsite", "keywords": ["campsite", "campsite-15", "15"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/campsite.svg"}
+{"id": "campsite-11", "name": "Campsite", "keywords": ["campsite"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/campsite-11.svg"}
+{"id": "car", "name": "Car", "keywords": ["car"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/car.svg"}
+{"id": "car-11", "name": "Car", "keywords": ["car"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/car-11.svg"}
+{"id": "car-15", "name": "Car", "keywords": ["car"], "category": "Map symbols", "subcategory": "15px", "license": "CC0-1.0", "file": "svg/car-15.svg"}
+{"id": "car-rental", "name": "Car rental", "keywords": ["rental", "car-rental", "car"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/car-rental.svg"}
+{"id": "car-rental-11", "name": "Car rental", "keywords": ["rental", "car-rental", "car"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/car-rental-11.svg"}
+{"id": "car-rental-15", "name": "Car rental", "keywords": ["rental", "car-rental", "car"], "category": "Map symbols", "subcategory": "15px", "license": "CC0-1.0", "file": "svg/car-rental-15.svg"}
+{"id": "car-repair", "name": "Car repair", "keywords": ["car-repair", "repair", "car"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/car-repair.svg"}
+{"id": "car-repair-11", "name": "Car repair", "keywords": ["car-repair", "repair", "car"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/car-repair-11.svg"}
+{"id": "car-repair-15", "name": "Car repair", "keywords": ["car-repair", "repair", "car"], "category": "Map symbols", "subcategory": "15px", "license": "CC0-1.0", "file": "svg/car-repair-15.svg"}
+{"id": "casino", "name": "Casino", "keywords": ["casino", "15", "casino-15"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/casino.svg"}
+{"id": "casino-11", "name": "Casino", "keywords": ["casino"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/casino-11.svg"}
+{"id": "castle", "name": "Castle", "keywords": ["castle", "castle-15", "15"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/castle.svg"}
+{"id": "castle-11", "name": "Castle", "keywords": ["castle"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/castle-11.svg"}
+{"id": "castle-jp", "name": "Castle jp", "keywords": ["jp", "castle", "castle-jp", "castle-jp-15", "15"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/castle-jp.svg"}
+{"id": "castle-jp-11", "name": "Castle jp", "keywords": ["jp", "castle", "castle-jp"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/castle-jp-11.svg"}
+{"id": "caution", "name": "Caution", "keywords": ["caution"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/caution.svg"}
+{"id": "cemetery", "name": "Cemetery", "keywords": ["cemetery", "cemetery-15", "15"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/cemetery.svg"}
+{"id": "cemetery-11", "name": "Cemetery", "keywords": ["cemetery"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/cemetery-11.svg"}
+{"id": "cemetery-jp", "name": "Cemetery jp", "keywords": ["cemetery", "jp", "cemetery-jp", "cemetery-jp-15", "15"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/cemetery-jp.svg"}
+{"id": "cemetery-jp-11", "name": "Cemetery jp", "keywords": ["cemetery", "jp", "cemetery-jp"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/cemetery-jp-11.svg"}
+{"id": "charging-station", "name": "Charging station", "keywords": ["station", "charging", "charging-station", "charging-station-15", "15"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/charging-station.svg"}
+{"id": "charging-station-11", "name": "Charging station", "keywords": ["station", "charging", "charging-station"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/charging-station-11.svg"}
+{"id": "cinema", "name": "Cinema", "keywords": ["cinema", "15", "cinema-15"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/cinema.svg"}
+{"id": "cinema-11", "name": "Cinema", "keywords": ["cinema"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/cinema-11.svg"}
+{"id": "circle", "name": "Circle", "keywords": ["circle", "15", "circle-15"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/circle.svg"}
+{"id": "circle-11", "name": "Circle", "keywords": ["circle"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/circle-11.svg"}
+{"id": "circle-stroked", "name": "Circle stroked", "keywords": ["circle", "stroked", "circle-stroked", "circle-stroked-15", "15"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/circle-stroked.svg"}
+{"id": "circle-stroked-11", "name": "Circle stroked", "keywords": ["circle", "stroked", "circle-stroked"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/circle-stroked-11.svg"}
+{"id": "city", "name": "City", "keywords": ["city", "city-15", "15"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/city.svg"}
+{"id": "city-11", "name": "City", "keywords": ["city"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/city-11.svg"}
+{"id": "clothing-store", "name": "Clothing store", "keywords": ["clothing", "store", "clothing-store", "clothing-store-15", "15"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/clothing-store.svg"}
+{"id": "clothing-store-11", "name": "Clothing store", "keywords": ["clothing", "store", "clothing-store"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/clothing-store-11.svg"}
+{"id": "college", "name": "College", "keywords": ["college", "15", "college-15"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/college.svg"}
+{"id": "college-11", "name": "College", "keywords": ["college"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/college-11.svg"}
+{"id": "college-jp", "name": "College jp", "keywords": ["college-jp", "college", "jp", "college-jp-15", "15", "school-jp-15", "school"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/college-jp.svg"}
+{"id": "college-jp-11", "name": "College jp", "keywords": ["college-jp", "college", "jp"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/college-jp-11.svg"}
+{"id": "commercial", "name": "Commercial", "keywords": ["commercial", "15", "commercial-15"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/commercial.svg"}
+{"id": "commercial-11", "name": "Commercial", "keywords": ["commercial"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/commercial-11.svg"}
+{"id": "communications-tower", "name": "Communications tower", "keywords": ["communications", "tower", "communications-tower", "15", "communications-tower-15"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/communications-tower.svg"}
+{"id": "communications-tower-11", "name": "Communications tower", "keywords": ["communications", "tower", "communications-tower"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/communications-tower-11.svg"}
+{"id": "confectionery", "name": "Confectionery", "keywords": ["confectionery", "confectionary-15", "15", "confectionary", "confectionery-15"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/confectionery.svg"}
+{"id": "confectionery-11", "name": "Confectionery", "keywords": ["confectionery", "11", "confectionary-11", "confectionary"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/confectionery-11.svg"}
+{"id": "construction", "name": "Construction", "keywords": ["construction"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/construction.svg"}
+{"id": "convenience", "name": "Convenience", "keywords": ["convenience", "convenience-15", "15", "store", "convenience-store-15"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/convenience.svg"}
+{"id": "convenience-11", "name": "Convenience", "keywords": ["convenience", "convenience-store-11", "11", "store"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/convenience-11.svg"}
+{"id": "cricket", "name": "Cricket", "keywords": ["cricket", "cricket-15", "15"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/cricket.svg"}
+{"id": "cricket-11", "name": "Cricket", "keywords": ["cricket"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/cricket-11.svg"}
+{"id": "cross", "name": "Cross", "keywords": ["cross", "cross-15", "15"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/cross.svg"}
+{"id": "cross-11", "name": "Cross", "keywords": ["cross"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/cross-11.svg"}
+{"id": "dam", "name": "Dam", "keywords": ["dam", "dam-15", "15"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/dam.svg"}
+{"id": "dam-11", "name": "Dam", "keywords": ["dam"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/dam-11.svg"}
+{"id": "danger", "name": "Danger", "keywords": ["danger", "danger-15", "15"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/danger.svg"}
+{"id": "danger-11", "name": "Danger", "keywords": ["danger"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/danger-11.svg"}
+{"id": "defibrillator", "name": "Defibrillator", "keywords": ["defibrillator", "defibrillator-15", "15"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/defibrillator.svg"}
+{"id": "defibrillator-11", "name": "Defibrillator", "keywords": ["defibrillator"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/defibrillator-11.svg"}
+{"id": "dentist", "name": "Dentist", "keywords": ["dentist", "15", "dentist-15"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/dentist.svg"}
+{"id": "dentist-11", "name": "Dentist", "keywords": ["dentist"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/dentist-11.svg"}
+{"id": "diamond", "name": "Diamond", "keywords": ["diamond"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/diamond.svg"}
+{"id": "doctor", "name": "Doctor", "keywords": ["doctor", "doctor-15", "15"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/doctor.svg"}
+{"id": "doctor-11", "name": "Doctor", "keywords": ["doctor"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/doctor-11.svg"}
+{"id": "dog-park", "name": "Dog park", "keywords": ["park", "dog-park", "dog", "15", "dog-park-15"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/dog-park.svg"}
+{"id": "dog-park-11", "name": "Dog park", "keywords": ["park", "dog-park", "dog"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/dog-park-11.svg"}
+{"id": "drinking-water", "name": "Drinking water", "keywords": ["drinking", "drinking-water", "water"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/drinking-water.svg"}
+{"id": "drinking-water-11", "name": "Drinking water", "keywords": ["drinking", "drinking-water", "water"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/drinking-water-11.svg"}
+{"id": "drinking-water-15", "name": "Drinking water", "keywords": ["drinking", "drinking-water", "water"], "category": "Map symbols", "subcategory": "15px", "license": "CC0-1.0", "file": "svg/drinking-water-15.svg"}
+{"id": "elevator", "name": "Elevator", "keywords": ["elevator"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/elevator.svg"}
+{"id": "embassy", "name": "Embassy", "keywords": ["embassy", "embassy-15", "15"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/embassy.svg"}
+{"id": "embassy-11", "name": "Embassy", "keywords": ["embassy"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/embassy-11.svg"}
+{"id": "emergency-phone", "name": "Emergency phone", "keywords": ["emergency-phone", "phone", "emergency", "15", "emergency-phone-15"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/emergency-phone.svg"}
+{"id": "emergency-phone-11", "name": "Emergency phone", "keywords": ["emergency-phone", "phone", "emergency"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/emergency-phone-11.svg"}
+{"id": "entrance", "name": "Entrance", "keywords": ["entrance"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/entrance.svg"}
+{"id": "entrance-11", "name": "Entrance", "keywords": ["entrance"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/entrance-11.svg"}
+{"id": "entrance-15", "name": "Entrance", "keywords": ["entrance"], "category": "Map symbols", "subcategory": "15px", "license": "CC0-1.0", "file": "svg/entrance-15.svg"}
+{"id": "entrance-alt1", "name": "Entrance alt1", "keywords": ["alt1", "entrance-alt1", "entrance", "entrance-alt1-15", "15"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/entrance-alt1.svg"}
+{"id": "entrance-alt1-11", "name": "Entrance alt1", "keywords": ["alt1", "entrance-alt1", "entrance"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/entrance-alt1-11.svg"}
+{"id": "farm", "name": "Farm", "keywords": ["farm", "farm-15", "15"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/farm.svg"}
+{"id": "farm-11", "name": "Farm", "keywords": ["farm"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/farm-11.svg"}
+{"id": "fast-food", "name": "Fast food", "keywords": ["food", "fast", "fast-food", "fast-food-15", "15"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/fast-food.svg"}
+{"id": "fast-food-11", "name": "Fast food", "keywords": ["food", "fast", "fast-food"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/fast-food-11.svg"}
+{"id": "fence", "name": "Fence", "keywords": ["fence", "fence-15", "15"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/fence.svg"}
+{"id": "fence-11", "name": "Fence", "keywords": ["fence"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/fence-11.svg"}
+{"id": "ferry", "name": "Ferry", "keywords": ["ferry", "15", "ferry-15"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/ferry.svg"}
+{"id": "ferry-11", "name": "Ferry", "keywords": ["ferry"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/ferry-11.svg"}
+{"id": "ferry-jp", "name": "Ferry jp", "keywords": ["ferry", "jp", "ferry-jp"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/ferry-jp.svg"}
+{"id": "fire-station", "name": "Fire station", "keywords": ["fire", "fire-station", "station", "fire-station-15", "15"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/fire-station.svg"}
+{"id": "fire-station-11", "name": "Fire station", "keywords": ["fire", "fire-station", "station"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/fire-station-11.svg"}
+{"id": "fire-station-jp", "name": "Fire station jp", "keywords": ["fire-station-jp", "station", "fire", "jp", "15", "fire-station-jp-15"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/fire-station-jp.svg"}
+{"id": "fire-station-jp-11", "name": "Fire station jp", "keywords": ["fire-station-jp", "station", "fire", "jp"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/fire-station-jp-11.svg"}
+{"id": "fitness-centre", "name": "Fitness centre", "keywords": ["fitness", "fitness-centre", "centre", "fitness-center-15", "center", "15", "fitness-centre-15"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/fitness-centre.svg"}
+{"id": "fitness-centre-11", "name": "Fitness centre", "keywords": ["fitness", "fitness-centre", "centre", "fitness-center-11", "center", "11"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/fitness-centre-11.svg"}
+{"id": "florist", "name": "Florist", "keywords": ["florist", "15", "florist-15"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/florist.svg"}
+{"id": "florist-11", "name": "Florist", "keywords": ["florist"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/florist-11.svg"}
+{"id": "fuel", "name": "Fuel", "keywords": ["fuel", "fuel-15", "15"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/fuel.svg"}
+{"id": "fuel-11", "name": "Fuel", "keywords": ["fuel"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/fuel-11.svg"}
+{"id": "furniture", "name": "Furniture", "keywords": ["furniture"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/furniture.svg"}
+{"id": "furniture-11", "name": "Furniture", "keywords": ["furniture"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/furniture-11.svg"}
+{"id": "furniture-15", "name": "Furniture", "keywords": ["furniture"], "category": "Map symbols", "subcategory": "15px", "license": "CC0-1.0", "file": "svg/furniture-15.svg"}
+{"id": "gaming", "name": "Gaming", "keywords": ["gaming", "gaming-15", "15"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/gaming.svg"}
+{"id": "gaming-11", "name": "Gaming", "keywords": ["gaming"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/gaming-11.svg"}
+{"id": "garden", "name": "Garden", "keywords": ["garden", "garden-15", "15"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/garden.svg"}
+{"id": "garden-11", "name": "Garden", "keywords": ["garden"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/garden-11.svg"}
+{"id": "garden-centre", "name": "Garden centre", "keywords": ["garden", "centre", "garden-centre", "garden-center-15", "center", "15", "garden-centre-15"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/garden-centre.svg"}
+{"id": "garden-centre-11", "name": "Garden centre", "keywords": ["garden", "centre", "garden-centre", "garden-center-11", "center", "11"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/garden-centre-11.svg"}
+{"id": "gate", "name": "Gate", "keywords": ["gate"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/gate.svg"}
+{"id": "gift", "name": "Gift", "keywords": ["gift", "gift-15", "15"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/gift.svg"}
+{"id": "gift-11", "name": "Gift", "keywords": ["gift"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/gift-11.svg"}
+{"id": "globe", "name": "Globe", "keywords": ["globe"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/globe.svg"}
+{"id": "globe-11", "name": "Globe", "keywords": ["globe"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/globe-11.svg"}
+{"id": "globe-15", "name": "Globe", "keywords": ["globe"], "category": "Map symbols", "subcategory": "15px", "license": "CC0-1.0", "file": "svg/globe-15.svg"}
+{"id": "golf", "name": "Golf", "keywords": ["golf", "15", "golf-15"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/golf.svg"}
+{"id": "golf-11", "name": "Golf", "keywords": ["golf"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/golf-11.svg"}
+{"id": "grocery", "name": "Grocery", "keywords": ["grocery", "grocery-15", "15"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/grocery.svg"}
+{"id": "grocery-11", "name": "Grocery", "keywords": ["grocery"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/grocery-11.svg"}
+{"id": "hairdresser", "name": "Hairdresser", "keywords": ["hairdresser", "hairdresser-15", "15"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/hairdresser.svg"}
+{"id": "hairdresser-11", "name": "Hairdresser", "keywords": ["hairdresser"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/hairdresser-11.svg"}
+{"id": "harbor", "name": "Harbor", "keywords": ["harbor", "harbor-15", "15"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/harbor.svg"}
+{"id": "harbor-11", "name": "Harbor", "keywords": ["harbor"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/harbor-11.svg"}
+{"id": "hardware", "name": "Hardware", "keywords": ["hardware", "hardware-15", "15"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/hardware.svg"}
+{"id": "hardware-11", "name": "Hardware", "keywords": ["hardware"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/hardware-11.svg"}
+{"id": "heart", "name": "Heart", "keywords": ["heart", "heart-15", "15"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/heart.svg"}
+{"id": "heart-11", "name": "Heart", "keywords": ["heart"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/heart-11.svg"}
+{"id": "heliport", "name": "Heliport", "keywords": ["heliport", "15", "heliport-15"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/heliport.svg"}
+{"id": "heliport-11", "name": "Heliport", "keywords": ["heliport"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/heliport-11.svg"}
+{"id": "highway-rest-area", "name": "Highway rest area", "keywords": ["area", "rest", "highway-rest-area", "highway"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/highway-rest-area.svg"}
+{"id": "historic", "name": "Historic", "keywords": ["historic"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/historic.svg"}
+{"id": "home", "name": "Home", "keywords": ["home", "home-15", "15"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/home.svg"}
+{"id": "home-11", "name": "Home", "keywords": ["home"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/home-11.svg"}
+{"id": "horse-riding", "name": "Horse riding", "keywords": ["horse-riding", "horse", "riding", "horse-riding-15", "15"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/horse-riding.svg"}
+{"id": "horse-riding-11", "name": "Horse riding", "keywords": ["horse-riding", "horse", "riding"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/horse-riding-11.svg"}
+{"id": "hospital", "name": "Hospital", "keywords": ["hospital", "15", "hospital-15"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/hospital.svg"}
+{"id": "hospital-11", "name": "Hospital", "keywords": ["hospital"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/hospital-11.svg"}
+{"id": "hospital-jp", "name": "Hospital jp", "keywords": ["hospital-jp", "hospital", "jp", "hospital-jp-15", "15"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/hospital-jp.svg"}
+{"id": "hospital-jp-11", "name": "Hospital jp", "keywords": ["hospital-jp", "hospital", "jp"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/hospital-jp-11.svg"}
+{"id": "hot-spring", "name": "Hot spring", "keywords": ["hot-spring", "spring", "hot"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/hot-spring.svg"}
+{"id": "ice-cream", "name": "Ice cream", "keywords": ["ice-cream", "cream", "ice"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/ice-cream.svg"}
+{"id": "ice-cream-11", "name": "Ice cream", "keywords": ["ice-cream", "cream", "ice"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/ice-cream-11.svg"}
+{"id": "ice-cream-15", "name": "Ice cream", "keywords": ["ice-cream", "cream", "ice"], "category": "Map symbols", "subcategory": "15px", "license": "CC0-1.0", "file": "svg/ice-cream-15.svg"}
+{"id": "industry", "name": "Industry", "keywords": ["industry", "industry-15", "15"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/industry.svg"}
+{"id": "industry-11", "name": "Industry", "keywords": ["industry"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/industry-11.svg"}
+{"id": "information", "name": "Information", "keywords": ["information", "15", "information-15"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/information.svg"}
+{"id": "information-11", "name": "Information", "keywords": ["information"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/information-11.svg"}
+{"id": "jewelry-store", "name": "Jewelry store", "keywords": ["store", "jewelry", "jewelry-store", "15", "jewelry-15", "jewelry-store-15"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/jewelry-store.svg"}
+{"id": "jewelry-store-11", "name": "Jewelry store", "keywords": ["store", "jewelry", "jewelry-store", "11", "jewelry-11"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/jewelry-store-11.svg"}
+{"id": "karaoke", "name": "Karaoke", "keywords": ["karaoke"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/karaoke.svg"}
+{"id": "karaoke-11", "name": "Karaoke", "keywords": ["karaoke"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/karaoke-11.svg"}
+{"id": "karaoke-15", "name": "Karaoke", "keywords": ["karaoke"], "category": "Map symbols", "subcategory": "15px", "license": "CC0-1.0", "file": "svg/karaoke-15.svg"}
+{"id": "landmark", "name": "Landmark", "keywords": ["landmark", "landmark-15", "15"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/landmark.svg"}
+{"id": "landmark-11", "name": "Landmark", "keywords": ["landmark"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/landmark-11.svg"}
+{"id": "landmark-jp", "name": "Landmark jp", "keywords": ["landmark-jp", "landmark", "jp", "landmark-jp-15", "15"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/landmark-jp.svg"}
+{"id": "landmark-jp-11", "name": "Landmark jp", "keywords": ["landmark-jp", "landmark", "jp"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/landmark-jp-11.svg"}
+{"id": "landuse", "name": "Landuse", "keywords": ["landuse", "landuse-15", "15"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/landuse.svg"}
+{"id": "landuse-11", "name": "Landuse", "keywords": ["landuse"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/landuse-11.svg"}
+{"id": "laundry", "name": "Laundry", "keywords": ["laundry", "laundry-15", "15"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/laundry.svg"}
+{"id": "laundry-11", "name": "Laundry", "keywords": ["laundry"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/laundry-11.svg"}
+{"id": "library", "name": "Library", "keywords": ["library"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/library.svg"}
+{"id": "library-11", "name": "Library", "keywords": ["library"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/library-11.svg"}
+{"id": "library-15", "name": "Library", "keywords": ["library"], "category": "Map symbols", "subcategory": "15px", "license": "CC0-1.0", "file": "svg/library-15.svg"}
+{"id": "lift-gate", "name": "Lift gate", "keywords": ["gate", "lift", "lift-gate"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/lift-gate.svg"}
+{"id": "lighthouse", "name": "Lighthouse", "keywords": ["lighthouse", "lighthouse-15", "15"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/lighthouse.svg"}
+{"id": "lighthouse-11", "name": "Lighthouse", "keywords": ["lighthouse"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/lighthouse-11.svg"}
+{"id": "lighthouse-jp", "name": "Lighthouse jp", "keywords": ["lighthouse-jp", "jp", "lighthouse"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/lighthouse-jp.svg"}
+{"id": "lodging", "name": "Lodging", "keywords": ["lodging", "lodging-15", "15"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/lodging.svg"}
+{"id": "lodging-11", "name": "Lodging", "keywords": ["lodging"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/lodging-11.svg"}
+{"id": "logging", "name": "Logging", "keywords": ["logging", "logging-15", "15"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/logging.svg"}
+{"id": "logging-11", "name": "Logging", "keywords": ["logging"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/logging-11.svg"}
+{"id": "marae", "name": "Marae", "keywords": ["marae"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/marae.svg"}
+{"id": "marker", "name": "Marker", "keywords": ["marker", "15", "marker-15"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/marker.svg"}
+{"id": "marker-11", "name": "Marker", "keywords": ["marker"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/marker-11.svg"}
+{"id": "marker-stroked", "name": "Marker stroked", "keywords": ["marker-stroked", "marker", "stroked", "marker-stroked-15", "15"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/marker-stroked.svg"}
+{"id": "marker-stroked-11", "name": "Marker stroked", "keywords": ["marker-stroked", "marker", "stroked"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/marker-stroked-11.svg"}
+{"id": "mobile-phone", "name": "Mobile phone", "keywords": ["mobile-phone", "phone", "mobile", "15", "mobile-phone-15"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/mobile-phone.svg"}
+{"id": "mobile-phone-11", "name": "Mobile phone", "keywords": ["mobile-phone", "phone", "mobile"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/mobile-phone-11.svg"}
+{"id": "monument", "name": "Monument", "keywords": ["monument", "monument-15", "15"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/monument.svg"}
+{"id": "monument-11", "name": "Monument", "keywords": ["monument"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/monument-11.svg"}
+{"id": "monument-jp", "name": "Monument jp", "keywords": ["monument-jp", "monument", "jp"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/monument-jp.svg"}
+{"id": "mountain", "name": "Mountain", "keywords": ["mountain", "15", "mountain-15"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/mountain.svg"}
+{"id": "mountain-11", "name": "Mountain", "keywords": ["mountain"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/mountain-11.svg"}
+{"id": "museum", "name": "Museum", "keywords": ["museum"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/museum.svg"}
+{"id": "museum-11", "name": "Museum", "keywords": ["museum"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/museum-11.svg"}
+{"id": "museum-15", "name": "Museum", "keywords": ["museum"], "category": "Map symbols", "subcategory": "15px", "license": "CC0-1.0", "file": "svg/museum-15.svg"}
+{"id": "music", "name": "Music", "keywords": ["music", "music-15", "15"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/music.svg"}
+{"id": "music-11", "name": "Music", "keywords": ["music"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/music-11.svg"}
+{"id": "natural", "name": "Natural", "keywords": ["natural", "natural-15", "15"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/natural.svg"}
+{"id": "natural-11", "name": "Natural", "keywords": ["natural"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/natural-11.svg"}
+{"id": "nightclub", "name": "Nightclub", "keywords": ["nightclub"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/nightclub.svg"}
+{"id": "observation-tower", "name": "Observation tower", "keywords": ["tower", "observation", "observation-tower"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/observation-tower.svg"}
+{"id": "optician", "name": "Optician", "keywords": ["optician", "optician-15", "15"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/optician.svg"}
+{"id": "optician-11", "name": "Optician", "keywords": ["optician"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/optician-11.svg"}
+{"id": "paint", "name": "Paint", "keywords": ["paint", "paint-15", "15"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/paint.svg"}
+{"id": "paint-11", "name": "Paint", "keywords": ["paint"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/paint-11.svg"}
+{"id": "park", "name": "Park", "keywords": ["park", "15", "park-15"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/park.svg"}
+{"id": "park-11", "name": "Park", "keywords": ["park"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/park-11.svg"}
+{"id": "park-alt1", "name": "Park alt1", "keywords": ["park", "alt1", "park-alt1", "park-alt1-15", "15"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/park-alt1.svg"}
+{"id": "park-alt1-11", "name": "Park alt1", "keywords": ["park", "alt1", "park-alt1"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/park-alt1-11.svg"}
+{"id": "parking", "name": "Parking", "keywords": ["parking", "15", "parking-15"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/parking.svg"}
+{"id": "parking-11", "name": "Parking", "keywords": ["parking"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/parking-11.svg"}
+{"id": "parking-garage", "name": "Parking garage", "keywords": ["garage", "parking-garage", "parking", "15", "parking-garage-15"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/parking-garage.svg"}
+{"id": "parking-garage-11", "name": "Parking garage", "keywords": ["garage", "parking-garage", "parking"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/parking-garage-11.svg"}
+{"id": "parking-paid", "name": "Parking paid", "keywords": ["parking-paid", "paid", "parking"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/parking-paid.svg"}
+{"id": "pharmacy", "name": "Pharmacy", "keywords": ["pharmacy", "pharmacy-15", "15"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/pharmacy.svg"}
+{"id": "pharmacy-11", "name": "Pharmacy", "keywords": ["pharmacy"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/pharmacy-11.svg"}
+{"id": "picnic-site", "name": "Picnic site", "keywords": ["site", "picnic-site", "picnic", "15", "picnic-site-15"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/picnic-site.svg"}
+{"id": "picnic-site-11", "name": "Picnic site", "keywords": ["site", "picnic-site", "picnic"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/picnic-site-11.svg"}
+{"id": "pitch", "name": "Pitch", "keywords": ["pitch", "15", "pitch-15"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/pitch.svg"}
+{"id": "pitch-11", "name": "Pitch", "keywords": ["pitch"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/pitch-11.svg"}
+{"id": "place-of-worship", "name": "Place of worship", "keywords": ["worship", "of", "place-of-worship", "place", "15", "place-of-worship-15"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/place-of-worship.svg"}
+{"id": "place-of-worship-11", "name": "Place of worship", "keywords": ["worship", "of", "place-of-worship", "place"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/place-of-worship-11.svg"}
+{"id": "playground", "name": "Playground", "keywords": ["playground", "15", "playground-15"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/playground.svg"}
+{"id": "playground-11", "name": "Playground", "keywords": ["playground"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/playground-11.svg"}
+{"id": "police", "name": "Police", "keywords": ["police", "15", "police-15"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/police.svg"}
+{"id": "police-11", "name": "Police", "keywords": ["police"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/police-11.svg"}
+{"id": "police-jp", "name": "Police jp", "keywords": ["police-jp", "police", "jp", "15", "police-jp-15"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/police-jp.svg"}
+{"id": "police-jp-11", "name": "Police jp", "keywords": ["police-jp", "police", "jp"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/police-jp-11.svg"}
+{"id": "post", "name": "Post", "keywords": ["post", "15", "post-15"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/post.svg"}
+{"id": "post-11", "name": "Post", "keywords": ["post"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/post-11.svg"}
+{"id": "post-jp", "name": "Post jp", "keywords": ["post", "jp", "post-jp", "post-jp-15", "15"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/post-jp.svg"}
+{"id": "post-jp-11", "name": "Post jp", "keywords": ["post", "jp", "post-jp"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/post-jp-11.svg"}
+{"id": "prison", "name": "Prison", "keywords": ["prison", "prison-15", "15"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/prison.svg"}
+{"id": "prison-11", "name": "Prison", "keywords": ["prison"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/prison-11.svg"}
+{"id": "racetrack", "name": "Racetrack", "keywords": ["racetrack"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/racetrack.svg"}
+{"id": "racetrack-boat", "name": "Racetrack boat", "keywords": ["boat", "racetrack", "racetrack-boat"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/racetrack-boat.svg"}
+{"id": "racetrack-cycling", "name": "Racetrack cycling", "keywords": ["racetrack-cycling", "racetrack", "cycling"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/racetrack-cycling.svg"}
+{"id": "racetrack-horse", "name": "Racetrack horse", "keywords": ["horse", "racetrack-horse", "racetrack"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/racetrack-horse.svg"}
+{"id": "rail", "name": "Rail", "keywords": ["rail", "15", "rail-15"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/rail.svg"}
+{"id": "rail-11", "name": "Rail", "keywords": ["rail"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/rail-11.svg"}
+{"id": "rail-light", "name": "Rail light", "keywords": ["rail", "light", "rail-light", "15", "rail-light-15"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/rail-light.svg"}
+{"id": "rail-light-11", "name": "Rail light", "keywords": ["rail", "light", "rail-light"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/rail-light-11.svg"}
+{"id": "rail-metro", "name": "Rail metro", "keywords": ["rail-metro", "metro", "rail", "rail-metro-15", "15"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/rail-metro.svg"}
+{"id": "rail-metro-11", "name": "Rail metro", "keywords": ["rail-metro", "metro", "rail"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/rail-metro-11.svg"}
+{"id": "ranger-station", "name": "Ranger station", "keywords": ["ranger-station", "station", "ranger", "ranger-station-15", "15"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/ranger-station.svg"}
+{"id": "ranger-station-11", "name": "Ranger station", "keywords": ["ranger-station", "station", "ranger"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/ranger-station-11.svg"}
+{"id": "recycling", "name": "Recycling", "keywords": ["recycling", "recycling-15", "15"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/recycling.svg"}
+{"id": "recycling-11", "name": "Recycling", "keywords": ["recycling"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/recycling-11.svg"}
+{"id": "religious-buddhist", "name": "Religious buddhist", "keywords": ["religious", "religious-buddhist", "buddhist", "buddhism", "15", "buddhism-15", "religious-buddhist-15"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/religious-buddhist.svg"}
+{"id": "religious-buddhist-11", "name": "Religious buddhist", "keywords": ["religious", "religious-buddhist", "buddhist", "buddhism", "buddhism-11", "11"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/religious-buddhist-11.svg"}
+{"id": "religious-christian", "name": "Religious christian", "keywords": ["religious", "religious-christian", "christian", "religious-christian-15", "15"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/religious-christian.svg"}
+{"id": "religious-christian-11", "name": "Religious christian", "keywords": ["religious", "religious-christian", "christian"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/religious-christian-11.svg"}
+{"id": "religious-jewish", "name": "Religious jewish", "keywords": ["religious-jewish", "jewish", "religious", "religious-jewish-15", "15"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/religious-jewish.svg"}
+{"id": "religious-jewish-11", "name": "Religious jewish", "keywords": ["religious-jewish", "jewish", "religious"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/religious-jewish-11.svg"}
+{"id": "religious-muslim", "name": "Religious muslim", "keywords": ["religious", "muslim", "religious-muslim", "15", "religious-muslim-15"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/religious-muslim.svg"}
+{"id": "religious-muslim-11", "name": "Religious muslim", "keywords": ["religious", "muslim", "religious-muslim"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/religious-muslim-11.svg"}
+{"id": "religious-shinto", "name": "Religious shinto", "keywords": ["religious", "shinto", "religious-shinto", "religious-shinto-15", "15"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/religious-shinto.svg"}
+{"id": "religious-shinto-11", "name": "Religious shinto", "keywords": ["religious", "shinto", "religious-shinto"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/religious-shinto-11.svg"}
+{"id": "residential-community", "name": "Residential community", "keywords": ["community", "residential-community", "residential", "15", "residential-community-15"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/residential-community.svg"}
+{"id": "residential-community-11", "name": "Residential community", "keywords": ["community", "residential-community", "residential"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/residential-community-11.svg"}
+{"id": "restaurant", "name": "Restaurant", "keywords": ["restaurant", "restaurant-15", "15"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/restaurant.svg"}
+{"id": "restaurant-11", "name": "Restaurant", "keywords": ["restaurant"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/restaurant-11.svg"}
+{"id": "restaurant-bbq", "name": "Restaurant bbq", "keywords": ["restaurant-bbq", "bbq", "restaurant"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/restaurant-bbq.svg"}
+{"id": "restaurant-noodle", "name": "Restaurant noodle", "keywords": ["noodle", "restaurant", "restaurant-noodle", "restaurant-noodle-15", "15"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/restaurant-noodle.svg"}
+{"id": "restaurant-noodle-11", "name": "Restaurant noodle", "keywords": ["noodle", "restaurant", "restaurant-noodle"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/restaurant-noodle-11.svg"}
+{"id": "restaurant-pizza", "name": "Restaurant pizza", "keywords": ["restaurant", "restaurant-pizza", "pizza", "restaurant-pizza-15", "15"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/restaurant-pizza.svg"}
+{"id": "restaurant-pizza-11", "name": "Restaurant pizza", "keywords": ["restaurant", "restaurant-pizza", "pizza"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/restaurant-pizza-11.svg"}
+{"id": "restaurant-seafood", "name": "Restaurant seafood", "keywords": ["seafood", "restaurant", "restaurant-seafood", "15", "restaurant-seafood-15"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/restaurant-seafood.svg"}
+{"id": "restaurant-seafood-11", "name": "Restaurant seafood", "keywords": ["seafood", "restaurant", "restaurant-seafood"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/restaurant-seafood-11.svg"}
+{"id": "restaurant-sushi", "name": "Restaurant sushi", "keywords": ["sushi", "restaurant-sushi", "restaurant", "sushi-15", "15"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/restaurant-sushi.svg"}
+{"id": "road-accident", "name": "Road accident", "keywords": ["road", "road-accident", "accident"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/road-accident.svg"}
+{"id": "roadblock", "name": "Roadblock", "keywords": ["roadblock", "roadblock-15", "15"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/roadblock.svg"}
+{"id": "roadblock-11", "name": "Roadblock", "keywords": ["roadblock"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/roadblock-11.svg"}
+{"id": "rocket", "name": "Rocket", "keywords": ["rocket", "15", "rocket-15"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/rocket.svg"}
+{"id": "rocket-11", "name": "Rocket", "keywords": ["rocket"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/rocket-11.svg"}
+{"id": "school", "name": "School", "keywords": ["school", "15", "school-15"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/school.svg"}
+{"id": "school-11", "name": "School", "keywords": ["school"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/school-11.svg"}
+{"id": "school-jp", "name": "School jp", "keywords": ["jp", "school", "school-jp"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/school-jp.svg"}
+{"id": "school-jp-11", "name": "School jp", "keywords": ["jp", "school", "school-jp"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/school-jp-11.svg"}
+{"id": "scooter", "name": "Scooter", "keywords": ["scooter", "15", "scooter-15"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/scooter.svg"}
+{"id": "scooter-11", "name": "Scooter", "keywords": ["scooter"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/scooter-11.svg"}
+{"id": "shelter", "name": "Shelter", "keywords": ["shelter", "15", "shelter-15"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/shelter.svg"}
+{"id": "shelter-11", "name": "Shelter", "keywords": ["shelter"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/shelter-11.svg"}
+{"id": "shoe", "name": "Shoe", "keywords": ["shoe"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/shoe.svg"}
+{"id": "shoe-11", "name": "Shoe", "keywords": ["shoe"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/shoe-11.svg"}
+{"id": "shoe-15", "name": "Shoe", "keywords": ["shoe"], "category": "Map symbols", "subcategory": "15px", "license": "CC0-1.0", "file": "svg/shoe-15.svg"}
+{"id": "shop", "name": "Shop", "keywords": ["shop", "15", "shop-15"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/shop.svg"}
+{"id": "shop-11", "name": "Shop", "keywords": ["shop"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/shop-11.svg"}
+{"id": "skateboard", "name": "Skateboard", "keywords": ["skateboard", "skateboard-15", "15"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/skateboard.svg"}
+{"id": "skateboard-11", "name": "Skateboard", "keywords": ["skateboard"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/skateboard-11.svg"}
+{"id": "skiing", "name": "Skiing", "keywords": ["skiing", "15", "skiing-15"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/skiing.svg"}
+{"id": "skiing-11", "name": "Skiing", "keywords": ["skiing"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/skiing-11.svg"}
+{"id": "slaughterhouse", "name": "Slaughterhouse", "keywords": ["slaughterhouse", "slaughterhouse-15", "15"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/slaughterhouse.svg"}
+{"id": "slaughterhouse-11", "name": "Slaughterhouse", "keywords": ["slaughterhouse"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/slaughterhouse-11.svg"}
+{"id": "slipway", "name": "Slipway", "keywords": ["slipway", "15", "slipway-15"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/slipway.svg"}
+{"id": "slipway-11", "name": "Slipway", "keywords": ["slipway"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/slipway-11.svg"}
+{"id": "snowmobile", "name": "Snowmobile", "keywords": ["snowmobile", "snowmobile-15", "15"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/snowmobile.svg"}
+{"id": "snowmobile-11", "name": "Snowmobile", "keywords": ["snowmobile"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/snowmobile-11.svg"}
+{"id": "soccer", "name": "Soccer", "keywords": ["soccer", "soccer-15", "15"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/soccer.svg"}
+{"id": "soccer-11", "name": "Soccer", "keywords": ["soccer"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/soccer-11.svg"}
+{"id": "square", "name": "Square", "keywords": ["square", "square-15", "15"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/square.svg"}
+{"id": "square-11", "name": "Square", "keywords": ["square"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/square-11.svg"}
+{"id": "square-stroked", "name": "Square stroked", "keywords": ["square-stroked", "stroked", "square", "square-stroked-15", "15"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/square-stroked.svg"}
+{"id": "square-stroked-11", "name": "Square stroked", "keywords": ["square-stroked", "stroked", "square"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/square-stroked-11.svg"}
+{"id": "stadium", "name": "Stadium", "keywords": ["stadium", "15", "stadium-15"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/stadium.svg"}
+{"id": "stadium-11", "name": "Stadium", "keywords": ["stadium"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/stadium-11.svg"}
+{"id": "star", "name": "Star", "keywords": ["star", "star-15", "15"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/star.svg"}
+{"id": "star-11", "name": "Star", "keywords": ["star"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/star-11.svg"}
+{"id": "star-stroked", "name": "Star stroked", "keywords": ["stroked", "star-stroked", "star", "star-stroked-15", "15"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/star-stroked.svg"}
+{"id": "star-stroked-11", "name": "Star stroked", "keywords": ["stroked", "star-stroked", "star"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/star-stroked-11.svg"}
+{"id": "suitcase", "name": "Suitcase", "keywords": ["suitcase", "suitcase-15", "15"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/suitcase.svg"}
+{"id": "suitcase-11", "name": "Suitcase", "keywords": ["suitcase"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/suitcase-11.svg"}
+{"id": "sushi-11", "name": "Sushi", "keywords": ["sushi"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/sushi-11.svg"}
+{"id": "swimming", "name": "Swimming", "keywords": ["swimming", "15", "swimming-15"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/swimming.svg"}
+{"id": "swimming-11", "name": "Swimming", "keywords": ["swimming"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/swimming-11.svg"}
+{"id": "table-tennis", "name": "Table tennis", "keywords": ["tennis", "table", "table-tennis", "table-tennis-15", "15"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/table-tennis.svg"}
+{"id": "table-tennis-11", "name": "Table tennis", "keywords": ["tennis", "table", "table-tennis"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/table-tennis-11.svg"}
+{"id": "taxi", "name": "Taxi", "keywords": ["taxi"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/taxi.svg"}
+{"id": "teahouse", "name": "Teahouse", "keywords": ["teahouse", "15", "teahouse-15"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/teahouse.svg"}
+{"id": "teahouse-11", "name": "Teahouse", "keywords": ["teahouse"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/teahouse-11.svg"}
+{"id": "telephone", "name": "Telephone", "keywords": ["telephone", "telephone-15", "15"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/telephone.svg"}
+{"id": "telephone-11", "name": "Telephone", "keywords": ["telephone"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/telephone-11.svg"}
+{"id": "tennis", "name": "Tennis", "keywords": ["tennis", "15", "tennis-15"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/tennis.svg"}
+{"id": "tennis-11", "name": "Tennis", "keywords": ["tennis"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/tennis-11.svg"}
+{"id": "terminal", "name": "Terminal", "keywords": ["terminal"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/terminal.svg"}
+{"id": "theatre", "name": "Theatre", "keywords": ["theatre", "theatre-15", "15"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/theatre.svg"}
+{"id": "theatre-11", "name": "Theatre", "keywords": ["theatre"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/theatre-11.svg"}
+{"id": "toilet", "name": "Toilet", "keywords": ["toilet", "toilet-15", "15"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/toilet.svg"}
+{"id": "toilet-11", "name": "Toilet", "keywords": ["toilet"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/toilet-11.svg"}
+{"id": "toll", "name": "Toll", "keywords": ["toll", "toll-booth", "booth"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/toll.svg"}
+{"id": "town", "name": "Town", "keywords": ["town", "town-15", "15"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/town.svg"}
+{"id": "town-11", "name": "Town", "keywords": ["town"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/town-11.svg"}
+{"id": "town-hall", "name": "Town hall", "keywords": ["town-hall", "hall", "town"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/town-hall.svg"}
+{"id": "town-hall-11", "name": "Town hall", "keywords": ["town-hall", "hall", "town"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/town-hall-11.svg"}
+{"id": "town-hall-15", "name": "Town hall", "keywords": ["town-hall", "hall", "town"], "category": "Map symbols", "subcategory": "15px", "license": "CC0-1.0", "file": "svg/town-hall-15.svg"}
+{"id": "triangle", "name": "Triangle", "keywords": ["triangle", "triangle-15", "15"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/triangle.svg"}
+{"id": "triangle-11", "name": "Triangle", "keywords": ["triangle"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/triangle-11.svg"}
+{"id": "triangle-stroked", "name": "Triangle stroked", "keywords": ["triangle", "stroked", "triangle-stroked", "15", "triangle-stroked-15"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/triangle-stroked.svg"}
+{"id": "triangle-stroked-11", "name": "Triangle stroked", "keywords": ["triangle", "stroked", "triangle-stroked"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/triangle-stroked-11.svg"}
+{"id": "tunnel", "name": "Tunnel", "keywords": ["tunnel"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/tunnel.svg"}
+{"id": "veterinary", "name": "Veterinary", "keywords": ["veterinary"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/veterinary.svg"}
+{"id": "veterinary-11", "name": "Veterinary", "keywords": ["veterinary"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/veterinary-11.svg"}
+{"id": "veterinary-15", "name": "Veterinary", "keywords": ["veterinary"], "category": "Map symbols", "subcategory": "15px", "license": "CC0-1.0", "file": "svg/veterinary-15.svg"}
+{"id": "viewpoint", "name": "Viewpoint", "keywords": ["viewpoint", "viewpoint-15", "15"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/viewpoint.svg"}
+{"id": "viewpoint-11", "name": "Viewpoint", "keywords": ["viewpoint"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/viewpoint-11.svg"}
+{"id": "village", "name": "Village", "keywords": ["village", "village-15", "15"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/village.svg"}
+{"id": "village-11", "name": "Village", "keywords": ["village"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/village-11.svg"}
+{"id": "volcano", "name": "Volcano", "keywords": ["volcano", "volcano-15", "15"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/volcano.svg"}
+{"id": "volcano-11", "name": "Volcano", "keywords": ["volcano"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/volcano-11.svg"}
+{"id": "volleyball", "name": "Volleyball", "keywords": ["volleyball", "volleyball-15", "15"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/volleyball.svg"}
+{"id": "volleyball-11", "name": "Volleyball", "keywords": ["volleyball"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/volleyball-11.svg"}
+{"id": "warehouse", "name": "Warehouse", "keywords": ["warehouse", "warehouse-15", "15"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/warehouse.svg"}
+{"id": "warehouse-11", "name": "Warehouse", "keywords": ["warehouse"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/warehouse-11.svg"}
+{"id": "waste-basket", "name": "Waste basket", "keywords": ["basket", "waste", "waste-basket", "waste-basket-15", "15"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/waste-basket.svg"}
+{"id": "waste-basket-11", "name": "Waste basket", "keywords": ["basket", "waste", "waste-basket"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/waste-basket-11.svg"}
+{"id": "watch", "name": "Watch", "keywords": ["watch"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/watch.svg"}
+{"id": "watch-11", "name": "Watch", "keywords": ["watch"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/watch-11.svg"}
+{"id": "watch-15", "name": "Watch", "keywords": ["watch"], "category": "Map symbols", "subcategory": "15px", "license": "CC0-1.0", "file": "svg/watch-15.svg"}
+{"id": "water", "name": "Water", "keywords": ["water", "water-15", "15"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/water.svg"}
+{"id": "water-11", "name": "Water", "keywords": ["water"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/water-11.svg"}
+{"id": "waterfall", "name": "Waterfall", "keywords": ["waterfall", "waterfall-15", "15"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/waterfall.svg"}
+{"id": "waterfall-11", "name": "Waterfall", "keywords": ["waterfall"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/waterfall-11.svg"}
+{"id": "watermill", "name": "Watermill", "keywords": ["watermill", "15", "watermill-15"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/watermill.svg"}
+{"id": "watermill-11", "name": "Watermill", "keywords": ["watermill"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/watermill-11.svg"}
+{"id": "wetland", "name": "Wetland", "keywords": ["wetland", "wetland-15", "15"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/wetland.svg"}
+{"id": "wetland-11", "name": "Wetland", "keywords": ["wetland"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/wetland-11.svg"}
+{"id": "wheelchair", "name": "Wheelchair", "keywords": ["wheelchair", "wheelchair-15", "15"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/wheelchair.svg"}
+{"id": "wheelchair-11", "name": "Wheelchair", "keywords": ["wheelchair"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/wheelchair-11.svg"}
+{"id": "windmill", "name": "Windmill", "keywords": ["windmill", "windmill-15", "15"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/windmill.svg"}
+{"id": "windmill-11", "name": "Windmill", "keywords": ["windmill"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/windmill-11.svg"}
+{"id": "zoo", "name": "Zoo", "keywords": ["zoo", "zoo-15", "15"], "category": "Map symbols", "license": "CC0-1.0", "file": "svg/zoo.svg"}
+{"id": "zoo-11", "name": "Zoo", "keywords": ["zoo"], "category": "Map symbols", "subcategory": "11px", "license": "CC0-1.0", "file": "svg/zoo-11.svg"}

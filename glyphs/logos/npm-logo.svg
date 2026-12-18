@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<svg width="56.576" height="56.576" viewBox="0 0 56.576 56.576" xmlns="http://www.w3.org/2000/svg">
+<g transform="translate(-10e-4)">
+ <path d="M 61.519,30.122 A 28.288,28.288 0 1 1 33.23,1.834 28.287,28.287 0 0 1 61.519,30.122 Z" transform="translate(-4.942,-1.834)" fill="#7D0000" />
+ <g transform="translate(10.298,10.298)" fill="#FFF">
+  <path d="m 22.342,10.935 h -8.3 v 8.325 h 8.3 z m -2.758,5.541 H 16.8 v -2.783 h 2.758 v 2.783 z" transform="translate(-14.043,-10.935)" />
+  <path d="m 38.506,10.935 v 8.325 h 8.3 v -8.325 z m 5.541,5.541 H 41.29 v -2.783 h 2.758 z" transform="translate(-10.825,-10.935)" />
+  <path d="m 38.506,43.72 h 8.3 v -8.3 h -8.3 z m 2.783,-5.541 h 2.758 v 2.758 H 41.29 Z" transform="translate(-10.825,-7.714)" />
+  <path d="m 14.043,43.72 h 8.3 v -8.3 h -8.3 z M 16.8,38.178 h 2.758 v 2.758 H 16.8 Z" transform="translate(-14.043,-7.714)" />
+  <path d="M 34.894,44.182 H 32.136 V 13.693 h 2.758 v 5.541 h 2.783 v -8.3 h -13.84 v 8.3 H 26.6 v -5.541 h 2.758 v 30.49 H 26.6 v -5.542 h -2.763 v 8.3 h 13.841 v -8.3 h -2.784 z" transform="translate(-12.755,-10.935)" />
+  <path d="m 27.883,20.729 h -13.84 v 8.3 h 8.3 V 26.27 H 16.8 v -2.783 h 8.325 v 8.325 H 14.043 v 2.758 h 13.84 z" transform="translate(-14.043,-9.646)" />
+  <path d="m 39.15,26.27 v 2.758 h 8.325 v -8.3 H 33.609 V 34.57 H 47.475 V 31.812 H 36.392 v -8.325 h 8.3 v 2.783 z" transform="translate(-11.469,-9.646)" />
+ </g>
+</g>
+</svg>

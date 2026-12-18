@@ -1,0 +1,557 @@
+{"id": "abseiling", "name": "Abseiling", "keywords": ["abseiling", "sports"], "category": "People", "license": "CC0-1.0", "file": "svg/abseiling.svg"}
+{"id": "accessible-space", "name": "Accessible space", "keywords": ["accessible-space", "accessible", "space", "highways", "people"], "category": "Accessibility", "license": "CC0-1.0", "file": "svg/accessible-space.svg"}
+{"id": "accounting", "name": "Accounting", "keywords": ["accounting"], "category": "Tools", "license": "CC0-1.0", "file": "svg/accounting.svg"}
+{"id": "activity-panel", "name": "Activity panel", "keywords": ["activity-panel", "activity", "panel"], "category": "Playground", "license": "CC0-1.0", "file": "svg/activity-panel.svg"}
+{"id": "adit-profile", "name": "Adit profile", "keywords": ["adit", "profile", "adit-profile"], "category": "Infrastructure", "license": "CC0-1.0", "file": "svg/adit-profile.svg"}
+{"id": "aerialway-pole", "name": "Aerialway pole", "keywords": ["aerialway-pole", "aerialway", "pole"], "category": "Aerialways", "license": "CC0-1.0", "file": "svg/aerialway-pole.svg"}
+{"id": "airport", "name": "Airport", "keywords": ["airport", "buildings", "vehicles"], "category": "Aeroways", "license": "CC0-1.0", "file": "svg/airport.svg"}
+{"id": "amusement-park", "name": "Amusement park", "keywords": ["park", "amusement-park", "amusement"], "category": "Animals", "license": "CC0-1.0", "file": "svg/amusement-park.svg"}
+{"id": "anchor-medal", "name": "Anchor medal", "keywords": ["anchor-medal", "anchor", "medal", "water"], "category": "Military", "license": "CC0-1.0", "file": "svg/anchor-medal.svg"}
+{"id": "antenna", "name": "Antenna", "keywords": ["antenna", "utilities"], "category": "Telecom", "license": "CC0-1.0", "file": "svg/antenna.svg"}
+{"id": "anvil", "name": "Anvil", "keywords": ["anvil"], "category": "Tools", "license": "CC0-1.0", "file": "svg/anvil.svg"}
+{"id": "anvil-and-hammer", "name": "Anvil and hammer", "keywords": ["and", "anvil", "hammer", "anvil-and-hammer"], "category": "Tools", "license": "CC0-1.0", "file": "svg/anvil-and-hammer.svg"}
+{"id": "app-terminal", "name": "App terminal", "keywords": ["app-terminal", "app", "terminal"], "category": "Information", "license": "CC0-1.0", "file": "svg/app-terminal.svg"}
+{"id": "archery", "name": "Archery", "keywords": ["archery", "sports"], "category": "People", "license": "CC0-1.0", "file": "svg/archery.svg"}
+{"id": "army-tent", "name": "Army tent", "keywords": ["army-tent", "tent", "army", "camping", "military"], "category": "Buildings", "license": "CC0-1.0", "file": "svg/army-tent.svg"}
+{"id": "asterisk", "name": "Asterisk", "keywords": ["asterisk", "shapes"], "category": "Healthcare", "license": "CC0-1.0", "file": "svg/asterisk.svg"}
+{"id": "atm", "name": "Atm", "keywords": ["atm"], "category": "People", "license": "CC0-1.0", "file": "svg/atm.svg"}
+{"id": "atm2", "name": "Atm2", "keywords": ["atm2"], "category": "Vending", "license": "CC0-1.0", "file": "svg/atm2.svg"}
+{"id": "balance-beam", "name": "Balance beam", "keywords": ["beam", "balance", "balance-beam", "playground", "sports"], "category": "People", "license": "CC0-1.0", "file": "svg/balance-beam.svg"}
+{"id": "balloon", "name": "Balloon", "keywords": ["balloon"], "category": "Shapes", "license": "CC0-1.0", "file": "svg/balloon.svg"}
+{"id": "barn", "name": "Barn", "keywords": ["barn"], "category": "Buildings", "license": "CC0-1.0", "file": "svg/barn.svg"}
+{"id": "basketswing", "name": "Basketswing", "keywords": ["basketswing"], "category": "Playground", "license": "CC0-1.0", "file": "svg/basketswing.svg"}
+{"id": "beach", "name": "Beach", "keywords": ["beach", "water"], "category": "Landforms", "license": "CC0-1.0", "file": "svg/beach.svg"}
+{"id": "beauty-salon", "name": "Beauty salon", "keywords": ["beauty", "salon", "beauty-salon"], "category": "Tools", "license": "CC0-1.0", "file": "svg/beauty-salon.svg"}
+{"id": "bench", "name": "Bench", "keywords": ["bench"], "category": "Seating", "license": "CC0-1.0", "file": "svg/bench.svg"}
+{"id": "benchmark-disk", "name": "Benchmark disk", "keywords": ["disk", "benchmark-disk", "benchmark"], "category": "Information", "license": "CC0-1.0", "file": "svg/benchmark-disk.svg"}
+{"id": "bicycle-box", "name": "Bicycle box", "keywords": ["bicycle", "box", "bicycle-box", "vehicles"], "category": "Cycling", "license": "CC0-1.0", "file": "svg/bicycle-box.svg"}
+{"id": "bicycle-locker", "name": "Bicycle locker", "keywords": ["bicycle", "bicycle-locker", "locker", "security", "vehicles"], "category": "Cycling", "license": "CC0-1.0", "file": "svg/bicycle-locker.svg"}
+{"id": "bicycle-parked", "name": "Bicycle parked", "keywords": ["bicycle", "parked", "bicycle-parked", "vehicles"], "category": "Cycling", "license": "CC0-1.0", "file": "svg/bicycle-parked.svg"}
+{"id": "bicycle-rental", "name": "Bicycle rental", "keywords": ["bicycle", "rental", "bicycle-rental", "security", "vehicles"], "category": "Cycling", "license": "CC0-1.0", "file": "svg/bicycle-rental.svg"}
+{"id": "bicycle-repair", "name": "Bicycle repair", "keywords": ["bicycle", "bicycle-repair", "repair", "tools", "vehicles"], "category": "Cycling", "license": "CC0-1.0", "file": "svg/bicycle-repair.svg"}
+{"id": "bicycle-shed", "name": "Bicycle shed", "keywords": ["bicycle", "bicycle-shed", "shed", "cycling", "vehicles"], "category": "Buildings", "license": "CC0-1.0", "file": "svg/bicycle-shed.svg"}
+{"id": "bicycle-structure", "name": "Bicycle structure", "keywords": ["bicycle-structure", "bicycle", "structure", "vehicles"], "category": "Cycling", "license": "CC0-1.0", "file": "svg/bicycle-structure.svg"}
+{"id": "bicycle-wash", "name": "Bicycle wash", "keywords": ["bicycle-wash", "bicycle", "wash", "vehicles"], "category": "Cycling", "license": "CC0-1.0", "file": "svg/bicycle-wash.svg"}
+{"id": "bikini", "name": "Bikini", "keywords": ["bikini"], "category": "Clothes", "license": "CC0-1.0", "file": "svg/bikini.svg"}
+{"id": "billboard", "name": "Billboard", "keywords": ["billboard"], "category": "Information", "license": "CC0-1.0", "file": "svg/billboard.svg"}
+{"id": "binoculars", "name": "Binoculars", "keywords": ["binoculars"], "category": "Tools", "license": "CC0-1.0", "file": "svg/binoculars.svg"}
+{"id": "bleachers", "name": "Bleachers", "keywords": ["bleachers", "sports"], "category": "Seating", "license": "CC0-1.0", "file": "svg/bleachers.svg"}
+{"id": "blind", "name": "Blind", "keywords": ["blind", "people"], "category": "Accessibility", "license": "CC0-1.0", "file": "svg/blind.svg"}
+{"id": "board-bus", "name": "Board bus", "keywords": ["board-bus", "bus", "board", "people", "vehicles"], "category": "Highways", "license": "CC0-1.0", "file": "svg/board-bus.svg"}
+{"id": "board-ferry", "name": "Board ferry", "keywords": ["board-ferry", "ferry", "board", "vehicles"], "category": "People", "license": "CC0-1.0", "file": "svg/board-ferry.svg"}
+{"id": "board-gondola-lift", "name": "Board gondola lift", "keywords": ["gondola", "board-gondola-lift", "lift", "board", "people", "vehicles"], "category": "Aerialways", "license": "CC0-1.0", "file": "svg/board-gondola-lift.svg"}
+{"id": "board-hanging-rail", "name": "Board hanging rail", "keywords": ["rail", "board", "hanging", "board-hanging-rail", "railways", "vehicles"], "category": "People", "license": "CC0-1.0", "file": "svg/board-hanging-rail.svg"}
+{"id": "board-heavy-rail", "name": "Board heavy rail", "keywords": ["heavy", "board-heavy-rail", "rail", "board", "railways", "vehicles"], "category": "People", "license": "CC0-1.0", "file": "svg/board-heavy-rail.svg"}
+{"id": "board-light-rail", "name": "Board light rail", "keywords": ["rail", "board-light-rail", "light", "board", "railways", "vehicles"], "category": "People", "license": "CC0-1.0", "file": "svg/board-light-rail.svg"}
+{"id": "board-monorail", "name": "Board monorail", "keywords": ["monorail", "board", "board-monorail", "railways", "vehicles"], "category": "People", "license": "CC0-1.0", "file": "svg/board-monorail.svg"}
+{"id": "board-school-bus", "name": "Board school bus", "keywords": ["board", "bus", "school", "board-school-bus", "people", "vehicles"], "category": "Highways", "license": "CC0-1.0", "file": "svg/board-school-bus.svg"}
+{"id": "board-subway", "name": "Board subway", "keywords": ["board-subway", "subway", "board", "railways", "vehicles"], "category": "People", "license": "CC0-1.0", "file": "svg/board-subway.svg"}
+{"id": "board-train", "name": "Board train", "keywords": ["train", "board-train", "board", "railways", "vehicles"], "category": "People", "license": "CC0-1.0", "file": "svg/board-train.svg"}
+{"id": "board-train-bullet", "name": "Board train bullet", "keywords": ["train", "bullet", "board-train-bullet", "board", "railways", "vehicles"], "category": "People", "license": "CC0-1.0", "file": "svg/board-train-bullet.svg"}
+{"id": "board-train-diesel", "name": "Board train diesel", "keywords": ["train", "board-train-diesel", "diesel", "board", "railways", "vehicles"], "category": "People", "license": "CC0-1.0", "file": "svg/board-train-diesel.svg"}
+{"id": "board-train-kids", "name": "Board train kids", "keywords": ["board-train-kids", "train", "kids", "board", "railways", "vehicles"], "category": "People", "license": "CC0-1.0", "file": "svg/board-train-kids.svg"}
+{"id": "board-train-steam", "name": "Board train steam", "keywords": ["board-train-steam", "train", "steam", "board", "railways", "vehicles"], "category": "People", "license": "CC0-1.0", "file": "svg/board-train-steam.svg"}
+{"id": "board-tram", "name": "Board tram", "keywords": ["board-tram", "tram", "board", "railways", "vehicles"], "category": "People", "license": "CC0-1.0", "file": "svg/board-tram.svg"}
+{"id": "board-transit", "name": "Board transit", "keywords": ["board-transit", "transit", "board", "vehicles"], "category": "People", "license": "CC0-1.0", "file": "svg/board-transit.svg"}
+{"id": "board-trolleybus", "name": "Board trolleybus", "keywords": ["board-trolleybus", "trolleybus", "board", "people", "vehicles"], "category": "Highways", "license": "CC0-1.0", "file": "svg/board-trolleybus.svg"}
+{"id": "boat", "name": "Boat", "keywords": ["boat", "water"], "category": "Vehicles", "license": "CC0-1.0", "file": "svg/boat.svg"}
+{"id": "boat-dry-dock", "name": "Boat dry dock", "keywords": ["dock", "boat", "boat-dry-dock", "dry", "water"], "category": "Vehicles", "license": "CC0-1.0", "file": "svg/boat-dry-dock.svg"}
+{"id": "boat-floating", "name": "Boat floating", "keywords": ["boat", "floating", "boat-floating", "water"], "category": "Vehicles", "license": "CC0-1.0", "file": "svg/boat-floating.svg"}
+{"id": "boat-ramp", "name": "Boat ramp", "keywords": ["boat", "ramp", "boat-ramp", "water"], "category": "Vehicles", "license": "CC0-1.0", "file": "svg/boat-ramp.svg"}
+{"id": "boat-rental", "name": "Boat rental", "keywords": ["rental", "boat", "boat-rental", "vehicles", "water"], "category": "Security", "license": "CC0-1.0", "file": "svg/boat-rental.svg"}
+{"id": "boat-repair", "name": "Boat repair", "keywords": ["boat-repair", "boat", "repair", "vehicles", "water"], "category": "Tools", "license": "CC0-1.0", "file": "svg/boat-repair.svg"}
+{"id": "boat-tour", "name": "Boat tour", "keywords": ["tour", "boat", "boat-tour", "water"], "category": "Vehicles", "license": "CC0-1.0", "file": "svg/boat-tour.svg"}
+{"id": "boating", "name": "Boating", "keywords": ["boating", "water"], "category": "Vehicles", "license": "CC0-1.0", "file": "svg/boating.svg"}
+{"id": "bollard", "name": "Bollard", "keywords": ["bollard"], "category": "Barriers", "license": "CC0-1.0", "file": "svg/bollard.svg"}
+{"id": "bollard-row", "name": "Bollard row", "keywords": ["bollard", "bollard-row", "row"], "category": "Barriers", "license": "CC0-1.0", "file": "svg/bollard-row.svg"}
+{"id": "book-store", "name": "Book store", "keywords": ["store", "book", "book-store"], "category": "Information", "license": "CC0-1.0", "file": "svg/book-store.svg"}
+{"id": "bottles", "name": "Bottles", "keywords": ["bottles"], "category": "Food", "license": "CC0-1.0", "file": "svg/bottles.svg"}
+{"id": "boulder1", "name": "Boulder1", "keywords": ["boulder1"], "category": "Landforms", "license": "CC0-1.0", "file": "svg/boulder1.svg"}
+{"id": "boulder2", "name": "Boulder2", "keywords": ["boulder2"], "category": "Landforms", "license": "CC0-1.0", "file": "svg/boulder2.svg"}
+{"id": "boulder3", "name": "Boulder3", "keywords": ["boulder3"], "category": "Landforms", "license": "CC0-1.0", "file": "svg/boulder3.svg"}
+{"id": "bow-and-arrow", "name": "Bow and arrow", "keywords": ["and", "bow-and-arrow", "arrow", "bow", "tools"], "category": "Sports", "license": "CC0-1.0", "file": "svg/bow-and-arrow.svg"}
+{"id": "bowling", "name": "Bowling", "keywords": ["bowling"], "category": "Sports", "license": "CC0-1.0", "file": "svg/bowling.svg"}
+{"id": "bowling-alt1", "name": "Bowling alt1", "keywords": ["bowling-alt1", "bowling", "alt1"], "category": "Sports", "license": "CC0-1.0", "file": "svg/bowling-alt1.svg"}
+{"id": "bread", "name": "Bread", "keywords": ["bread"], "category": "Food", "license": "CC0-1.0", "file": "svg/bread.svg"}
+{"id": "brick-trowel", "name": "Brick trowel", "keywords": ["brick-trowel", "brick", "trowel"], "category": "Tools", "license": "CC0-1.0", "file": "svg/brick-trowel.svg"}
+{"id": "bridge", "name": "Bridge", "keywords": ["bridge"], "category": "Infrastructure", "license": "CC0-1.0", "file": "svg/bridge.svg"}
+{"id": "briefcase", "name": "Briefcase", "keywords": ["briefcase"], "category": "Bags", "license": "CC0-1.0", "file": "svg/briefcase.svg"}
+{"id": "briefcase-asterisk", "name": "Briefcase asterisk", "keywords": ["briefcase", "asterisk", "briefcase-asterisk", "healthcare"], "category": "Bags", "license": "CC0-1.0", "file": "svg/briefcase-asterisk.svg"}
+{"id": "briefcase-bolt", "name": "Briefcase bolt", "keywords": ["briefcase-bolt", "bolt", "briefcase", "power"], "category": "Bags", "license": "CC0-1.0", "file": "svg/briefcase-bolt.svg"}
+{"id": "briefcase-cross", "name": "Briefcase cross", "keywords": ["briefcase", "briefcase-cross", "cross", "healthcare"], "category": "Bags", "license": "CC0-1.0", "file": "svg/briefcase-cross.svg"}
+{"id": "briefcase-info", "name": "Briefcase info", "keywords": ["briefcase", "info", "briefcase-info", "information"], "category": "Bags", "license": "CC0-1.0", "file": "svg/briefcase-info.svg"}
+{"id": "briefcase-shield", "name": "Briefcase shield", "keywords": ["briefcase", "briefcase-shield", "shield", "security"], "category": "Bags", "license": "CC0-1.0", "file": "svg/briefcase-shield.svg"}
+{"id": "bubble-tea", "name": "Bubble tea", "keywords": ["tea", "bubble-tea", "bubble"], "category": "Food", "license": "CC0-1.0", "file": "svg/bubble-tea.svg"}
+{"id": "buffer-stop", "name": "Buffer stop", "keywords": ["buffer", "buffer-stop", "stop", "railways"], "category": "Barriers", "license": "CC0-1.0", "file": "svg/buffer-stop.svg"}
+{"id": "bulb", "name": "Bulb", "keywords": ["bulb"], "category": "Home", "license": "CC0-1.0", "file": "svg/bulb.svg"}
+{"id": "bulb2", "name": "Bulb2", "keywords": ["bulb2"], "category": "Home", "license": "CC0-1.0", "file": "svg/bulb2.svg"}
+{"id": "bulb3", "name": "Bulb3", "keywords": ["bulb3"], "category": "Home", "license": "CC0-1.0", "file": "svg/bulb3.svg"}
+{"id": "bulldozer", "name": "Bulldozer", "keywords": ["bulldozer"], "category": "Vehicles", "license": "CC0-1.0", "file": "svg/bulldozer.svg"}
+{"id": "bulletin-board", "name": "Bulletin board", "keywords": ["board", "bulletin-board", "bulletin"], "category": "Information", "license": "CC0-1.0", "file": "svg/bulletin-board.svg"}
+{"id": "bunk-beds", "name": "Bunk beds", "keywords": ["bunk-beds", "bunk", "beds"], "category": "People", "license": "CC0-1.0", "file": "svg/bunk-beds.svg"}
+{"id": "bunker", "name": "Bunker", "keywords": ["bunker", "military"], "category": "Buildings", "license": "CC0-1.0", "file": "svg/bunker.svg"}
+{"id": "bunker-silo", "name": "Bunker silo", "keywords": ["bunker", "bunker-silo", "silo"], "category": "Infrastructure", "license": "CC0-1.0", "file": "svg/bunker-silo.svg"}
+{"id": "buoy", "name": "Buoy", "keywords": ["buoy"], "category": "Water", "license": "CC0-1.0", "file": "svg/buoy.svg"}
+{"id": "bus", "name": "Bus", "keywords": ["bus", "vehicles"], "category": "Highways", "license": "CC0-1.0", "file": "svg/bus.svg"}
+{"id": "bus-guided", "name": "Bus guided", "keywords": ["bus", "guided", "bus-guided", "vehicles"], "category": "Highways", "license": "CC0-1.0", "file": "svg/bus-guided.svg"}
+{"id": "cabin", "name": "Cabin", "keywords": ["cabin"], "category": "Buildings", "license": "CC0-1.0", "file": "svg/cabin.svg"}
+{"id": "cable", "name": "Cable", "keywords": ["cable", "utilities"], "category": "Telecom", "license": "CC0-1.0", "file": "svg/cable.svg"}
+{"id": "cable-device", "name": "Cable device", "keywords": ["device", "cable-device", "cable", "utilities"], "category": "Telecom", "license": "CC0-1.0", "file": "svg/cable-device.svg"}
+{"id": "cable-manhole", "name": "Cable manhole", "keywords": ["cable", "manhole", "cable-manhole", "utilities"], "category": "Telecom", "license": "CC0-1.0", "file": "svg/cable-manhole.svg"}
+{"id": "cable-meter", "name": "Cable meter", "keywords": ["meter", "cable-meter", "cable", "utilities"], "category": "Telecom", "license": "CC0-1.0", "file": "svg/cable-meter.svg"}
+{"id": "cable-shutoff", "name": "Cable shutoff", "keywords": ["cable-shutoff", "shutoff", "cable", "utilities"], "category": "Telecom", "license": "CC0-1.0", "file": "svg/cable-shutoff.svg"}
+{"id": "cairn", "name": "Cairn", "keywords": ["cairn"], "category": "Information", "license": "CC0-1.0", "file": "svg/cairn.svg"}
+{"id": "camper-trailer", "name": "Camper trailer", "keywords": ["camper-trailer", "camper", "trailer", "vehicles"], "category": "Camping", "license": "CC0-1.0", "file": "svg/camper-trailer.svg"}
+{"id": "camper-trailer-dump", "name": "Camper trailer dump", "keywords": ["camper", "dump", "camper-trailer-dump", "trailer", "vehicles"], "category": "Camping", "license": "CC0-1.0", "file": "svg/camper-trailer-dump.svg"}
+{"id": "campfire", "name": "Campfire", "keywords": ["campfire"], "category": "Camping", "license": "CC0-1.0", "file": "svg/campfire.svg"}
+{"id": "can", "name": "Can", "keywords": ["can"], "category": "Food", "license": "CC0-1.0", "file": "svg/can.svg"}
+{"id": "canoe", "name": "Canoe", "keywords": ["canoe", "water"], "category": "Vehicles", "license": "CC0-1.0", "file": "svg/canoe.svg"}
+{"id": "cape-landform", "name": "Cape landform", "keywords": ["cape-landform", "landform", "cape"], "category": "Landforms", "license": "CC0-1.0", "file": "svg/cape-landform.svg"}
+{"id": "capitol", "name": "Capitol", "keywords": ["capitol"], "category": "Buildings", "license": "CC0-1.0", "file": "svg/capitol.svg"}
+{"id": "car-dealer", "name": "Car dealer", "keywords": ["dealer", "car", "car-dealer", "vehicles"], "category": "Highways", "license": "CC0-1.0", "file": "svg/car-dealer.svg"}
+{"id": "car-parked", "name": "Car parked", "keywords": ["parked", "car", "car-parked", "vehicles"], "category": "Highways", "license": "CC0-1.0", "file": "svg/car-parked.svg"}
+{"id": "car-pool", "name": "Car pool", "keywords": ["pool", "car", "car-pool", "vehicles"], "category": "Highways", "license": "CC0-1.0", "file": "svg/car-pool.svg"}
+{"id": "car-structure", "name": "Car structure", "keywords": ["structure", "car", "car-structure", "vehicles"], "category": "Highways", "license": "CC0-1.0", "file": "svg/car-structure.svg"}
+{"id": "car-wash", "name": "Car wash", "keywords": ["car", "car-wash", "wash", "vehicles"], "category": "Highways", "license": "CC0-1.0", "file": "svg/car-wash.svg"}
+{"id": "carport", "name": "Carport", "keywords": ["carport", "vehicles"], "category": "Highways", "license": "CC0-1.0", "file": "svg/carport.svg"}
+{"id": "casino", "name": "Casino", "keywords": ["casino"], "category": "Sports", "license": "CC0-1.0", "file": "svg/casino.svg"}
+{"id": "catering", "name": "Catering", "keywords": ["catering"], "category": "People", "license": "CC0-1.0", "file": "svg/catering.svg"}
+{"id": "cattle-grid", "name": "Cattle grid", "keywords": ["cattle-grid", "cattle", "grid"], "category": "Barriers", "license": "CC0-1.0", "file": "svg/cattle-grid.svg"}
+{"id": "chairlift", "name": "Chairlift", "keywords": ["chairlift", "people", "snow"], "category": "Aerialways", "license": "CC0-1.0", "file": "svg/chairlift.svg"}
+{"id": "checkpoint", "name": "Checkpoint", "keywords": ["checkpoint", "people", "security"], "category": "Barriers", "license": "CC0-1.0", "file": "svg/checkpoint.svg"}
+{"id": "chefs-knife", "name": "Chefs knife", "keywords": ["chefs-knife", "knife", "chefs"], "category": "Tools", "license": "CC0-1.0", "file": "svg/chefs-knife.svg"}
+{"id": "chicane-arrow", "name": "Chicane arrow", "keywords": ["chicane-arrow", "chicane", "arrow", "highways"], "category": "Barriers", "license": "CC0-1.0", "file": "svg/chicane-arrow.svg"}
+{"id": "chimney", "name": "Chimney", "keywords": ["chimney", "power"], "category": "Buildings", "license": "CC0-1.0", "file": "svg/chimney.svg"}
+{"id": "chocolate", "name": "Chocolate", "keywords": ["chocolate"], "category": "Food", "license": "CC0-1.0", "file": "svg/chocolate.svg"}
+{"id": "cleaver", "name": "Cleaver", "keywords": ["cleaver"], "category": "Tools", "license": "CC0-1.0", "file": "svg/cleaver.svg"}
+{"id": "cliff-falling-rocks", "name": "Cliff falling rocks", "keywords": ["cliff", "falling", "cliff-falling-rocks", "rocks"], "category": "Landforms", "license": "CC0-1.0", "file": "svg/cliff-falling-rocks.svg"}
+{"id": "climbing", "name": "Climbing", "keywords": ["climbing", "sports"], "category": "People", "license": "CC0-1.0", "file": "svg/climbing.svg"}
+{"id": "climbing-frame", "name": "Climbing frame", "keywords": ["frame", "climbing-frame", "climbing"], "category": "Playground", "license": "CC0-1.0", "file": "svg/climbing-frame.svg"}
+{"id": "climbing-wall", "name": "Climbing wall", "keywords": ["climbing-wall", "wall", "climbing"], "category": "Playground", "license": "CC0-1.0", "file": "svg/climbing-wall.svg"}
+{"id": "clock", "name": "Clock", "keywords": ["clock"], "category": "Information", "license": "CC0-1.0", "file": "svg/clock.svg"}
+{"id": "cloth", "name": "Cloth", "keywords": ["cloth", "home"], "category": "Clothes", "license": "CC0-1.0", "file": "svg/cloth.svg"}
+{"id": "clothes-hanger", "name": "Clothes hanger", "keywords": ["clothes-hanger", "clothes", "hanger"], "category": "Clothes", "license": "CC0-1.0", "file": "svg/clothes-hanger.svg"}
+{"id": "coffee", "name": "Coffee", "keywords": ["coffee"], "category": "Food", "license": "CC0-1.0", "file": "svg/coffee.svg"}
+{"id": "compass", "name": "Compass", "keywords": ["compass"], "category": "Tools", "license": "CC0-1.0", "file": "svg/compass.svg"}
+{"id": "conveyor", "name": "Conveyor", "keywords": ["conveyor"], "category": "Infrastructure", "license": "CC0-1.0", "file": "svg/conveyor.svg"}
+{"id": "cooling-tower", "name": "Cooling tower", "keywords": ["cooling-tower", "tower", "cooling", "infrastructure"], "category": "Buildings", "license": "CC0-1.0", "file": "svg/cooling-tower.svg"}
+{"id": "cooling-tower-radiation", "name": "Cooling tower radiation", "keywords": ["tower", "radiation", "cooling-tower-radiation", "cooling", "infrastructure", "power"], "category": "Buildings", "license": "CC0-1.0", "file": "svg/cooling-tower-radiation.svg"}
+{"id": "coral-reef", "name": "Coral reef", "keywords": ["coral-reef", "coral", "reef", "landforms", "plants"], "category": "Animals", "license": "CC0-1.0", "file": "svg/coral-reef.svg"}
+{"id": "courthouse", "name": "Courthouse", "keywords": ["courthouse"], "category": "Tools", "license": "CC0-1.0", "file": "svg/courthouse.svg"}
+{"id": "crane", "name": "Crane", "keywords": ["crane"], "category": "Infrastructure", "license": "CC0-1.0", "file": "svg/crane.svg"}
+{"id": "cross-country-skiing", "name": "Cross country skiing", "keywords": ["cross-country-skiing", "country", "skiing", "cross", "sports"], "category": "Snow", "license": "CC0-1.0", "file": "svg/cross-country-skiing.svg"}
+{"id": "crossing-markings-dashes", "name": "Crossing markings dashes", "keywords": ["markings", "dashes", "crossing", "crossing-markings-dashes", "highways"], "category": "Crossings", "license": "CC0-1.0", "file": "svg/crossing-markings-dashes.svg"}
+{"id": "crossing-markings-dots", "name": "Crossing markings dots", "keywords": ["markings", "crossing-markings-dots", "crossing", "dots", "highways"], "category": "Crossings", "license": "CC0-1.0", "file": "svg/crossing-markings-dots.svg"}
+{"id": "crossing-markings-ladder", "name": "Crossing markings ladder", "keywords": ["markings", "crossing", "ladder", "crossing-markings-ladder", "highways"], "category": "Crossings", "license": "CC0-1.0", "file": "svg/crossing-markings-ladder.svg"}
+{"id": "crossing-markings-ladder-paired", "name": "Crossing markings ladder paired", "keywords": ["markings", "crossing-markings-ladder-paired", "ladder", "paired", "crossing", "highways"], "category": "Crossings", "license": "CC0-1.0", "file": "svg/crossing-markings-ladder-paired.svg"}
+{"id": "crossing-markings-ladder-skewed", "name": "Crossing markings ladder skewed", "keywords": ["markings", "crossing-markings-ladder-skewed", "ladder", "crossing", "skewed", "highways"], "category": "Crossings", "license": "CC0-1.0", "file": "svg/crossing-markings-ladder-skewed.svg"}
+{"id": "crossing-markings-lines", "name": "Crossing markings lines", "keywords": ["lines", "markings", "crossing-markings-lines", "crossing", "highways"], "category": "Crossings", "license": "CC0-1.0", "file": "svg/crossing-markings-lines.svg"}
+{"id": "crossing-markings-lines-paired", "name": "Crossing markings lines paired", "keywords": ["markings", "paired", "lines", "crossing-markings-lines-paired", "crossing", "highways"], "category": "Crossings", "license": "CC0-1.0", "file": "svg/crossing-markings-lines-paired.svg"}
+{"id": "crossing-markings-surface", "name": "Crossing markings surface", "keywords": ["crossing-markings-surface", "markings", "crossing", "surface", "highways"], "category": "Crossings", "license": "CC0-1.0", "file": "svg/crossing-markings-surface.svg"}
+{"id": "crossing-markings-zebra", "name": "Crossing markings zebra", "keywords": ["markings", "zebra", "crossing", "crossing-markings-zebra", "highways"], "category": "Crossings", "license": "CC0-1.0", "file": "svg/crossing-markings-zebra.svg"}
+{"id": "crossing-markings-zebra-bicolour", "name": "Crossing markings zebra bicolour", "keywords": ["markings", "zebra", "crossing-markings-zebra-bicolour", "bicolour", "crossing", "highways"], "category": "Crossings", "license": "CC0-1.0", "file": "svg/crossing-markings-zebra-bicolour.svg"}
+{"id": "crossing-markings-zebra-double", "name": "Crossing markings zebra double", "keywords": ["markings", "zebra", "double", "crossing", "crossing-markings-zebra-double", "highways"], "category": "Crossings", "license": "CC0-1.0", "file": "svg/crossing-markings-zebra-double.svg"}
+{"id": "crossing-markings-zebra-paired", "name": "Crossing markings zebra paired", "keywords": ["markings", "zebra", "crossing-markings-zebra-paired", "paired", "crossing", "highways"], "category": "Crossings", "license": "CC0-1.0", "file": "svg/crossing-markings-zebra-paired.svg"}
+{"id": "crossing-rail-rail", "name": "Crossing rail rail", "keywords": ["rail", "crossing", "crossing-rail-rail", "railways"], "category": "Crossings", "license": "CC0-1.0", "file": "svg/crossing-rail-rail.svg"}
+{"id": "crossing-rail-road", "name": "Crossing rail road", "keywords": ["rail", "road", "crossing", "crossing-rail-road", "highways", "railways"], "category": "Crossings", "license": "CC0-1.0", "file": "svg/crossing-rail-road.svg"}
+{"id": "crossing-rail-solid", "name": "Crossing rail solid", "keywords": ["crossing-rail-solid", "solid", "crossing", "rail", "highways", "railways"], "category": "Crossings", "license": "CC0-1.0", "file": "svg/crossing-rail-solid.svg"}
+{"id": "crossing-rail-striped", "name": "Crossing rail striped", "keywords": ["rail", "striped", "crossing", "crossing-rail-striped", "railways"], "category": "Crossings", "license": "CC0-1.0", "file": "svg/crossing-rail-striped.svg"}
+{"id": "crossing-tram-road", "name": "Crossing tram road", "keywords": ["tram", "road", "crossing", "crossing-tram-road", "highways", "railways"], "category": "Crossings", "license": "CC0-1.0", "file": "svg/crossing-tram-road.svg"}
+{"id": "crossing-tram-solid", "name": "Crossing tram solid", "keywords": ["tram", "crossing-tram-solid", "crossing", "solid", "highways", "railways"], "category": "Crossings", "license": "CC0-1.0", "file": "svg/crossing-tram-solid.svg"}
+{"id": "crossing-tram-striped", "name": "Crossing tram striped", "keywords": ["tram", "striped", "crossing", "crossing-tram-striped", "railways"], "category": "Crossings", "license": "CC0-1.0", "file": "svg/crossing-tram-striped.svg"}
+{"id": "curtains", "name": "Curtains", "keywords": ["curtains"], "category": "Home", "license": "CC0-1.0", "file": "svg/curtains.svg"}
+{"id": "cushion", "name": "Cushion", "keywords": ["cushion"], "category": "Playground", "license": "CC0-1.0", "file": "svg/cushion.svg"}
+{"id": "cycle-barrier", "name": "Cycle barrier", "keywords": ["cycle-barrier", "cycle", "barrier", "cycling"], "category": "Barriers", "license": "CC0-1.0", "file": "svg/cycle-barrier.svg"}
+{"id": "cyclist-crosswalk", "name": "Cyclist crosswalk", "keywords": ["crosswalk", "cyclist", "cyclist-crosswalk", "cycling", "people", "vehicles"], "category": "Crossings", "license": "CC0-1.0", "file": "svg/cyclist-crosswalk.svg"}
+{"id": "dagger", "name": "Dagger", "keywords": ["dagger"], "category": "Tools", "license": "CC0-1.0", "file": "svg/dagger.svg"}
+{"id": "desk-lamp", "name": "Desk lamp", "keywords": ["desk-lamp", "lamp", "desk"], "category": "Home", "license": "CC0-1.0", "file": "svg/desk-lamp.svg"}
+{"id": "detergent-bottle", "name": "Detergent bottle", "keywords": ["detergent-bottle", "bottle", "detergent"], "category": "Home", "license": "CC0-1.0", "file": "svg/detergent-bottle.svg"}
+{"id": "diamond", "name": "Diamond", "keywords": ["diamond", "shapes"], "category": "Highways", "license": "CC0-1.0", "file": "svg/diamond.svg"}
+{"id": "dice", "name": "Dice", "keywords": ["dice"], "category": "Sports", "license": "CC0-1.0", "file": "svg/dice.svg"}
+{"id": "disc-golf-basket", "name": "Disc golf basket", "keywords": ["disc-golf-basket", "golf", "basket", "disc"], "category": "Sports", "license": "CC0-1.0", "file": "svg/disc-golf-basket.svg"}
+{"id": "diving", "name": "Diving", "keywords": ["diving", "sports"], "category": "People", "license": "CC0-1.0", "file": "svg/diving.svg"}
+{"id": "dog-shelter", "name": "Dog shelter", "keywords": ["dog-shelter", "shelter", "dog", "buildings"], "category": "Animals", "license": "CC0-1.0", "file": "svg/dog-shelter.svg"}
+{"id": "domed-tower", "name": "Domed tower", "keywords": ["tower", "domed", "domed-tower"], "category": "Buildings", "license": "CC0-1.0", "file": "svg/domed-tower.svg"}
+{"id": "donut", "name": "Donut", "keywords": ["donut"], "category": "Food", "license": "CC0-1.0", "file": "svg/donut.svg"}
+{"id": "drag-lift", "name": "Drag lift", "keywords": ["drag", "lift", "drag-lift"], "category": "Aerialways", "license": "CC0-1.0", "file": "svg/drag-lift.svg"}
+{"id": "dress", "name": "Dress", "keywords": ["dress"], "category": "Clothes", "license": "CC0-1.0", "file": "svg/dress.svg"}
+{"id": "drink-cup", "name": "Drink cup", "keywords": ["drink", "drink-cup", "cup"], "category": "Food", "license": "CC0-1.0", "file": "svg/drink-cup.svg"}
+{"id": "ear", "name": "Ear", "keywords": ["ear"], "category": "People", "license": "CC0-1.0", "file": "svg/ear.svg"}
+{"id": "egg", "name": "Egg", "keywords": ["egg"], "category": "Food", "license": "CC0-1.0", "file": "svg/egg.svg"}
+{"id": "electronic", "name": "Electronic", "keywords": ["electronic"], "category": "Power", "license": "CC0-1.0", "file": "svg/electronic.svg"}
+{"id": "elevator", "name": "Elevator", "keywords": ["elevator"], "category": "Shapes", "license": "CC0-1.0", "file": "svg/elevator.svg"}
+{"id": "embassy", "name": "Embassy", "keywords": ["embassy"], "category": "Buildings", "license": "CC0-1.0", "file": "svg/embassy.svg"}
+{"id": "fashion-accessories", "name": "Fashion accessories", "keywords": ["fashion", "accessories", "fashion-accessories", "clothes"], "category": "Bags", "license": "CC0-1.0", "file": "svg/fashion-accessories.svg"}
+{"id": "ferry", "name": "Ferry", "keywords": ["ferry"], "category": "Vehicles", "license": "CC0-1.0", "file": "svg/ferry.svg"}
+{"id": "field-hockey", "name": "Field hockey", "keywords": ["hockey", "field-hockey", "field"], "category": "Sports", "license": "CC0-1.0", "file": "svg/field-hockey.svg"}
+{"id": "fighter-jet", "name": "Fighter jet", "keywords": ["fighter-jet", "jet", "fighter", "vehicles"], "category": "Aeroways", "license": "CC0-1.0", "file": "svg/fighter-jet.svg"}
+{"id": "fire-hydrant", "name": "Fire hydrant", "keywords": ["fire-hydrant", "hydrant", "fire"], "category": "Water", "license": "CC0-1.0", "file": "svg/fire-hydrant.svg"}
+{"id": "fire-hydrant-underground", "name": "Fire hydrant underground", "keywords": ["fire", "underground", "hydrant", "fire-hydrant-underground", "water"], "category": "Utilities", "license": "CC0-1.0", "file": "svg/fire-hydrant-underground.svg"}
+{"id": "fireplace", "name": "Fireplace", "keywords": ["fireplace"], "category": "Camping", "license": "CC0-1.0", "file": "svg/fireplace.svg"}
+{"id": "fish-cleaning", "name": "Fish cleaning", "keywords": ["fish", "cleaning", "fish-cleaning", "food", "tools"], "category": "Animals", "license": "CC0-1.0", "file": "svg/fish-cleaning.svg"}
+{"id": "fish-ladder", "name": "Fish ladder", "keywords": ["fish", "ladder", "fish-ladder", "water"], "category": "Animals", "license": "CC0-1.0", "file": "svg/fish-ladder.svg"}
+{"id": "fishing-pier", "name": "Fishing pier", "keywords": ["pier", "fishing", "fishing-pier", "sports", "water"], "category": "People", "license": "CC0-1.0", "file": "svg/fishing-pier.svg"}
+{"id": "florist", "name": "Florist", "keywords": ["florist"], "category": "Plants", "license": "CC0-1.0", "file": "svg/florist.svg"}
+{"id": "food", "name": "Food", "keywords": ["food"], "category": "Food", "license": "CC0-1.0", "file": "svg/food.svg"}
+{"id": "footwear-decontamination", "name": "Footwear decontamination", "keywords": ["decontamination", "footwear", "footwear-decontamination"], "category": "Clothes", "license": "CC0-1.0", "file": "svg/footwear-decontamination.svg"}
+{"id": "fountain", "name": "Fountain", "keywords": ["fountain"], "category": "Water", "license": "CC0-1.0", "file": "svg/fountain.svg"}
+{"id": "freight-car", "name": "Freight car", "keywords": ["freight-car", "car", "freight", "vehicles"], "category": "Railways", "license": "CC0-1.0", "file": "svg/freight-car.svg"}
+{"id": "furniture", "name": "Furniture", "keywords": ["furniture"], "category": "Home", "license": "CC0-1.0", "file": "svg/furniture.svg"}
+{"id": "garden-bed", "name": "Garden bed", "keywords": ["garden", "garden-bed", "bed"], "category": "Plants", "license": "CC0-1.0", "file": "svg/garden-bed.svg"}
+{"id": "gas", "name": "Gas", "keywords": ["gas"], "category": "Utilities", "license": "CC0-1.0", "file": "svg/gas.svg"}
+{"id": "gas-device", "name": "Gas device", "keywords": ["device", "gas-device", "gas"], "category": "Utilities", "license": "CC0-1.0", "file": "svg/gas-device.svg"}
+{"id": "gas-manhole", "name": "Gas manhole", "keywords": ["manhole", "gas-manhole", "gas"], "category": "Utilities", "license": "CC0-1.0", "file": "svg/gas-manhole.svg"}
+{"id": "gas-meter", "name": "Gas meter", "keywords": ["gas-meter", "meter", "gas"], "category": "Utilities", "license": "CC0-1.0", "file": "svg/gas-meter.svg"}
+{"id": "gas-shutoff", "name": "Gas shutoff", "keywords": ["shutoff", "gas-shutoff", "gas"], "category": "Utilities", "license": "CC0-1.0", "file": "svg/gas-shutoff.svg"}
+{"id": "gate", "name": "Gate", "keywords": ["gate"], "category": "Barriers", "license": "CC0-1.0", "file": "svg/gate.svg"}
+{"id": "geyser-from-ground", "name": "Geyser from ground", "keywords": ["geyser", "ground", "from", "geyser-from-ground"], "category": "Landforms", "license": "CC0-1.0", "file": "svg/geyser-from-ground.svg"}
+{"id": "golf-cart", "name": "Golf cart", "keywords": ["cart", "golf", "golf-cart"], "category": "Vehicles", "license": "CC0-1.0", "file": "svg/golf-cart.svg"}
+{"id": "golf-green", "name": "Golf green", "keywords": ["golf", "golf-green", "green"], "category": "Sports", "license": "CC0-1.0", "file": "svg/golf-green.svg"}
+{"id": "gondola-lift", "name": "Gondola lift", "keywords": ["gondola", "lift", "gondola-lift"], "category": "Aerialways", "license": "CC0-1.0", "file": "svg/gondola-lift.svg"}
+{"id": "goods-lift", "name": "Goods lift", "keywords": ["goods-lift", "lift", "goods"], "category": "Aerialways", "license": "CC0-1.0", "file": "svg/goods-lift.svg"}
+{"id": "gown", "name": "Gown", "keywords": ["gown"], "category": "Clothes", "license": "CC0-1.0", "file": "svg/gown.svg"}
+{"id": "grapes", "name": "Grapes", "keywords": ["grapes", "plants"], "category": "Food", "license": "CC0-1.0", "file": "svg/grapes.svg"}
+{"id": "grass", "name": "Grass", "keywords": ["grass"], "category": "Plants", "license": "CC0-1.0", "file": "svg/grass.svg"}
+{"id": "guard-rail", "name": "Guard rail", "keywords": ["guard-rail", "guard", "rail"], "category": "Barriers", "license": "CC0-1.0", "file": "svg/guard-rail.svg"}
+{"id": "gym", "name": "Gym", "keywords": ["gym"], "category": "Sports", "license": "CC0-1.0", "file": "svg/gym.svg"}
+{"id": "hair-care", "name": "Hair care", "keywords": ["hair-care", "hair", "care"], "category": "Tools", "license": "CC0-1.0", "file": "svg/hair-care.svg"}
+{"id": "hammer-shoe", "name": "Hammer shoe", "keywords": ["shoe", "hammer", "hammer-shoe", "tools"], "category": "Clothes", "license": "CC0-1.0", "file": "svg/hammer-shoe.svg"}
+{"id": "hand", "name": "Hand", "keywords": ["hand"], "category": "People", "license": "CC0-1.0", "file": "svg/hand.svg"}
+{"id": "handbag", "name": "Handbag", "keywords": ["handbag", "clothes"], "category": "Bags", "license": "CC0-1.0", "file": "svg/handbag.svg"}
+{"id": "hang-gliding", "name": "Hang gliding", "keywords": ["hang-gliding", "hang", "gliding", "sports"], "category": "People", "license": "CC0-1.0", "file": "svg/hang-gliding.svg"}
+{"id": "hangar", "name": "Hangar", "keywords": ["hangar"], "category": "Buildings", "license": "CC0-1.0", "file": "svg/hangar.svg"}
+{"id": "hanging-rail", "name": "Hanging rail", "keywords": ["rail", "hanging", "hanging-rail", "vehicles"], "category": "Railways", "license": "CC0-1.0", "file": "svg/hanging-rail.svg"}
+{"id": "hearing-aid", "name": "Hearing aid", "keywords": ["aid", "hearing", "hearing-aid", "people"], "category": "Accessibility", "license": "CC0-1.0", "file": "svg/hearing-aid.svg"}
+{"id": "heart", "name": "Heart", "keywords": ["heart", "shapes"], "category": "Healthcare", "license": "CC0-1.0", "file": "svg/heart.svg"}
+{"id": "heavy-rail", "name": "Heavy rail", "keywords": ["rail", "heavy-rail", "heavy", "vehicles"], "category": "Railways", "license": "CC0-1.0", "file": "svg/heavy-rail.svg"}
+{"id": "hedge", "name": "Hedge", "keywords": ["hedge", "plants"], "category": "Barriers", "license": "CC0-1.0", "file": "svg/hedge.svg"}
+{"id": "height-restrictor", "name": "Height restrictor", "keywords": ["height", "restrictor", "height-restrictor"], "category": "Barriers", "license": "CC0-1.0", "file": "svg/height-restrictor.svg"}
+{"id": "hinduism", "name": "Hinduism", "keywords": ["hinduism"], "category": "Religion", "license": "CC0-1.0", "file": "svg/hinduism.svg"}
+{"id": "horizontal-bar", "name": "Horizontal bar", "keywords": ["bar", "horizontal", "horizontal-bar", "sports"], "category": "People", "license": "CC0-1.0", "file": "svg/horizontal-bar.svg"}
+{"id": "horn-cleat", "name": "Horn cleat", "keywords": ["cleat", "horn", "horn-cleat"], "category": "Water", "license": "CC0-1.0", "file": "svg/horn-cleat.svg"}
+{"id": "horse-shelter", "name": "Horse shelter", "keywords": ["horse-shelter", "horse", "shelter", "buildings"], "category": "Animals", "license": "CC0-1.0", "file": "svg/horse-shelter.svg"}
+{"id": "horseshoe", "name": "Horseshoe", "keywords": ["horseshoe", "sports"], "category": "Animals", "license": "CC0-1.0", "file": "svg/horseshoe.svg"}
+{"id": "horseshoes", "name": "Horseshoes", "keywords": ["horseshoes", "sports"], "category": "Animals", "license": "CC0-1.0", "file": "svg/horseshoes.svg"}
+{"id": "hot-drink-cup", "name": "Hot drink cup", "keywords": ["drink", "hot", "hot-drink-cup", "cup"], "category": "Food", "license": "CC0-1.0", "file": "svg/hot-drink-cup.svg"}
+{"id": "hotpot", "name": "Hotpot", "keywords": ["hotpot"], "category": "Food", "license": "CC0-1.0", "file": "svg/hotpot.svg"}
+{"id": "houseboat", "name": "Houseboat", "keywords": ["houseboat", "vehicles", "water"], "category": "Buildings", "license": "CC0-1.0", "file": "svg/houseboat.svg"}
+{"id": "hunting-blind", "name": "Hunting blind", "keywords": ["hunting", "blind", "hunting-blind"], "category": "Buildings", "license": "CC0-1.0", "file": "svg/hunting-blind.svg"}
+{"id": "hut", "name": "Hut", "keywords": ["hut"], "category": "Buildings", "license": "CC0-1.0", "file": "svg/hut.svg"}
+{"id": "ice-fishing", "name": "Ice fishing", "keywords": ["ice-fishing", "fishing", "ice", "snow", "sports", "water"], "category": "Animals", "license": "CC0-1.0", "file": "svg/ice-fishing.svg"}
+{"id": "ice-skating", "name": "Ice skating", "keywords": ["skating", "ice-skating", "ice", "snow", "sports", "water"], "category": "People", "license": "CC0-1.0", "file": "svg/ice-skating.svg"}
+{"id": "info-board", "name": "Info board", "keywords": ["info-board", "info", "board"], "category": "Information", "license": "CC0-1.0", "file": "svg/info-board.svg"}
+{"id": "inline-skating", "name": "Inline skating", "keywords": ["skating", "inline-skating", "inline", "sports"], "category": "People", "license": "CC0-1.0", "file": "svg/inline-skating.svg"}
+{"id": "island-trees-building", "name": "Island trees building", "keywords": ["trees", "island-trees-building", "island", "building", "landforms", "plants"], "category": "Buildings", "license": "CC0-1.0", "file": "svg/island-trees-building.svg"}
+{"id": "islet-tree", "name": "Islet tree", "keywords": ["islet", "tree", "islet-tree", "plants"], "category": "Landforms", "license": "CC0-1.0", "file": "svg/islet-tree.svg"}
+{"id": "j-bar-lift", "name": "J bar lift", "keywords": ["bar", "lift", "j-bar-lift", "j"], "category": "Aerialways", "license": "CC0-1.0", "file": "svg/j-bar-lift.svg"}
+{"id": "jet-skiing", "name": "Jet skiing", "keywords": ["jet-skiing", "jet", "skiing", "vehicles", "water"], "category": "People", "license": "CC0-1.0", "file": "svg/jet-skiing.svg"}
+{"id": "jetplane-front", "name": "Jetplane front", "keywords": ["front", "jetplane", "jetplane-front", "vehicles"], "category": "Aeroways", "license": "CC0-1.0", "file": "svg/jetplane-front.svg"}
+{"id": "jewelry-store", "name": "Jewelry store", "keywords": ["store", "jewelry-store", "jewelry"], "category": "Shapes", "license": "CC0-1.0", "file": "svg/jewelry-store.svg"}
+{"id": "junction", "name": "Junction", "keywords": ["junction", "railways", "shapes"], "category": "Highways", "license": "CC0-1.0", "file": "svg/junction.svg"}
+{"id": "junk-car", "name": "Junk car", "keywords": ["junk", "car", "junk-car", "vehicles"], "category": "Highways", "license": "CC0-1.0", "file": "svg/junk-car.svg"}
+{"id": "kayaking", "name": "Kayaking", "keywords": ["kayaking", "sports", "vehicles"], "category": "People", "license": "CC0-1.0", "file": "svg/kayaking.svg"}
+{"id": "kerb-flush", "name": "Kerb flush", "keywords": ["flush", "kerb-flush", "kerb"], "category": "Barriers", "license": "CC0-1.0", "file": "svg/kerb-flush.svg"}
+{"id": "kerb-lowered", "name": "Kerb lowered", "keywords": ["lowered", "kerb-lowered", "kerb"], "category": "Barriers", "license": "CC0-1.0", "file": "svg/kerb-lowered.svg"}
+{"id": "kerb-raised", "name": "Kerb raised", "keywords": ["kerb-raised", "kerb", "raised"], "category": "Barriers", "license": "CC0-1.0", "file": "svg/kerb-raised.svg"}
+{"id": "kerb-rolled", "name": "Kerb rolled", "keywords": ["kerb", "rolled", "kerb-rolled"], "category": "Barriers", "license": "CC0-1.0", "file": "svg/kerb-rolled.svg"}
+{"id": "kerb-unspecified", "name": "Kerb unspecified", "keywords": ["kerb", "unspecified", "kerb-unspecified"], "category": "Barriers", "license": "CC0-1.0", "file": "svg/kerb-unspecified.svg"}
+{"id": "kitchen-sink", "name": "Kitchen sink", "keywords": ["kitchen-sink", "kitchen", "sink", "water"], "category": "Home", "license": "CC0-1.0", "file": "svg/kitchen-sink.svg"}
+{"id": "latrine", "name": "Latrine", "keywords": ["latrine", "camping"], "category": "Buildings", "license": "CC0-1.0", "file": "svg/latrine.svg"}
+{"id": "laundry", "name": "Laundry", "keywords": ["laundry", "tools"], "category": "Home", "license": "CC0-1.0", "file": "svg/laundry.svg"}
+{"id": "lawn", "name": "Lawn", "keywords": ["lawn"], "category": "Plants", "license": "CC0-1.0", "file": "svg/lawn.svg"}
+{"id": "lawyer", "name": "Lawyer", "keywords": ["lawyer"], "category": "Tools", "license": "CC0-1.0", "file": "svg/lawyer.svg"}
+{"id": "letter-box", "name": "Letter box", "keywords": ["box", "letter-box", "letter"], "category": "Mail", "license": "CC0-1.0", "file": "svg/letter-box.svg"}
+{"id": "library", "name": "Library", "keywords": ["library", "people"], "category": "Information", "license": "CC0-1.0", "file": "svg/library.svg"}
+{"id": "lift-gate", "name": "Lift gate", "keywords": ["gate", "lift", "lift-gate"], "category": "Barriers", "license": "CC0-1.0", "file": "svg/lift-gate.svg"}
+{"id": "light-rail", "name": "Light rail", "keywords": ["rail", "light-rail", "light", "vehicles"], "category": "Railways", "license": "CC0-1.0", "file": "svg/light-rail.svg"}
+{"id": "lipstick", "name": "Lipstick", "keywords": ["lipstick"], "category": "People", "license": "CC0-1.0", "file": "svg/lipstick.svg"}
+{"id": "lock", "name": "Lock", "keywords": ["lock"], "category": "Security", "license": "CC0-1.0", "file": "svg/lock.svg"}
+{"id": "lounger", "name": "Lounger", "keywords": ["lounger"], "category": "Seating", "license": "CC0-1.0", "file": "svg/lounger.svg"}
+{"id": "lounging", "name": "Lounging", "keywords": ["lounging", "seating"], "category": "People", "license": "CC0-1.0", "file": "svg/lounging.svg"}
+{"id": "manhole", "name": "Manhole", "keywords": ["manhole"], "category": "Utilities", "license": "CC0-1.0", "file": "svg/manhole.svg"}
+{"id": "manufactured-home", "name": "Manufactured home", "keywords": ["home", "manufactured-home", "manufactured"], "category": "Buildings", "license": "CC0-1.0", "file": "svg/manufactured-home.svg"}
+{"id": "mast", "name": "Mast", "keywords": ["mast"], "category": "Infrastructure", "license": "CC0-1.0", "file": "svg/mast.svg"}
+{"id": "mast-communication", "name": "Mast communication", "keywords": ["mast", "mast-communication", "communication", "telecom", "utilities"], "category": "Infrastructure", "license": "CC0-1.0", "file": "svg/mast-communication.svg"}
+{"id": "mast-lighting", "name": "Mast lighting", "keywords": ["mast", "lighting", "mast-lighting", "utilities"], "category": "Infrastructure", "license": "CC0-1.0", "file": "svg/mast-lighting.svg"}
+{"id": "maze", "name": "Maze", "keywords": ["maze"], "category": "Buildings", "license": "CC0-1.0", "file": "svg/maze.svg"}
+{"id": "meat", "name": "Meat", "keywords": ["meat"], "category": "Food", "license": "CC0-1.0", "file": "svg/meat.svg"}
+{"id": "milestone", "name": "Milestone", "keywords": ["milestone"], "category": "Highways", "license": "CC0-1.0", "file": "svg/milestone.svg"}
+{"id": "military", "name": "Military", "keywords": ["military"], "category": "Military", "license": "CC0-1.0", "file": "svg/military.svg"}
+{"id": "military-checkpoint", "name": "Military checkpoint", "keywords": ["checkpoint", "military", "military-checkpoint", "people", "security"], "category": "Barriers", "license": "CC0-1.0", "file": "svg/military-checkpoint.svg"}
+{"id": "milk-jug", "name": "Milk jug", "keywords": ["milk", "jug", "milk-jug"], "category": "Food", "license": "CC0-1.0", "file": "svg/milk-jug.svg"}
+{"id": "mineshaft-cage", "name": "Mineshaft cage", "keywords": ["mineshaft", "mineshaft-cage", "cage", "vehicles"], "category": "Infrastructure", "license": "CC0-1.0", "file": "svg/mineshaft-cage.svg"}
+{"id": "mineshaft-profile", "name": "Mineshaft profile", "keywords": ["mineshaft", "profile", "mineshaft-profile"], "category": "Infrastructure", "license": "CC0-1.0", "file": "svg/mineshaft-profile.svg"}
+{"id": "money-hand", "name": "Money hand", "keywords": ["hand", "money-hand", "money"], "category": "People", "license": "CC0-1.0", "file": "svg/money-hand.svg"}
+{"id": "monorail", "name": "Monorail", "keywords": ["monorail", "vehicles"], "category": "Railways", "license": "CC0-1.0", "file": "svg/monorail.svg"}
+{"id": "motorcycle", "name": "Motorcycle", "keywords": ["motorcycle"], "category": "Vehicles", "license": "CC0-1.0", "file": "svg/motorcycle.svg"}
+{"id": "motorcycle-parked", "name": "Motorcycle parked", "keywords": ["motorcycle", "parked", "motorcycle-parked"], "category": "Vehicles", "license": "CC0-1.0", "file": "svg/motorcycle-parked.svg"}
+{"id": "motorcycle-rental", "name": "Motorcycle rental", "keywords": ["rental", "motorcycle-rental", "motorcycle", "vehicles"], "category": "Security", "license": "CC0-1.0", "file": "svg/motorcycle-rental.svg"}
+{"id": "motorcycle-repair", "name": "Motorcycle repair", "keywords": ["repair", "motorcycle", "motorcycle-repair", "vehicles"], "category": "Tools", "license": "CC0-1.0", "file": "svg/motorcycle-repair.svg"}
+{"id": "mountain-asterisk", "name": "Mountain asterisk", "keywords": ["mountain", "mountain-asterisk", "asterisk", "landforms"], "category": "Healthcare", "license": "CC0-1.0", "file": "svg/mountain-asterisk.svg"}
+{"id": "mountain-cross", "name": "Mountain cross", "keywords": ["mountain", "cross", "mountain-cross", "landforms"], "category": "Healthcare", "license": "CC0-1.0", "file": "svg/mountain-cross.svg"}
+{"id": "mountain-range", "name": "Mountain range", "keywords": ["mountain-range", "range", "mountain", "snow"], "category": "Landforms", "license": "CC0-1.0", "file": "svg/mountain-range.svg"}
+{"id": "movie-rental", "name": "Movie rental", "keywords": ["movie", "rental", "movie-rental"], "category": "Information", "license": "CC0-1.0", "file": "svg/movie-rental.svg"}
+{"id": "museum", "name": "Museum", "keywords": ["museum"], "category": "Buildings", "license": "CC0-1.0", "file": "svg/museum.svg"}
+{"id": "natural-arch", "name": "Natural arch", "keywords": ["natural-arch", "natural", "arch"], "category": "Landforms", "license": "CC0-1.0", "file": "svg/natural-arch.svg"}
+{"id": "needle-and-spool", "name": "Needle and spool", "keywords": ["and", "needle", "spool", "needle-and-spool"], "category": "Tools", "license": "CC0-1.0", "file": "svg/needle-and-spool.svg"}
+{"id": "obelisk", "name": "Obelisk", "keywords": ["obelisk"], "category": "Buildings", "license": "CC0-1.0", "file": "svg/obelisk.svg"}
+{"id": "oil-well", "name": "Oil well", "keywords": ["oil-well", "well", "oil"], "category": "Infrastructure", "license": "CC0-1.0", "file": "svg/oil-well.svg"}
+{"id": "os-benchmark", "name": "Os benchmark", "keywords": ["os", "os-benchmark", "benchmark"], "category": "Information", "license": "CC0-1.0", "file": "svg/os-benchmark.svg"}
+{"id": "paifang", "name": "Paifang", "keywords": ["paifang", "religion"], "category": "Buildings", "license": "CC0-1.0", "file": "svg/paifang.svg"}
+{"id": "parking-space", "name": "Parking space", "keywords": ["parking-space", "parking", "space"], "category": "Highways", "license": "CC0-1.0", "file": "svg/parking-space.svg"}
+{"id": "passport-checkpoint", "name": "Passport checkpoint", "keywords": ["checkpoint", "passport-checkpoint", "passport", "people", "security"], "category": "Barriers", "license": "CC0-1.0", "file": "svg/passport-checkpoint.svg"}
+{"id": "ped-cyclist-crosswalk", "name": "Ped cyclist crosswalk", "keywords": ["crosswalk", "ped", "cyclist", "ped-cyclist-crosswalk", "cycling", "people", "vehicles"], "category": "Crossings", "license": "CC0-1.0", "file": "svg/ped-cyclist-crosswalk.svg"}
+{"id": "pedestrian", "name": "Pedestrian", "keywords": ["pedestrian"], "category": "People", "license": "CC0-1.0", "file": "svg/pedestrian.svg"}
+{"id": "pedestrian-and-cyclist", "name": "Pedestrian and cyclist", "keywords": ["and", "cyclist", "pedestrian-and-cyclist", "pedestrian", "people"], "category": "Cycling", "license": "CC0-1.0", "file": "svg/pedestrian-and-cyclist.svg"}
+{"id": "pedestrian-crosswalk", "name": "Pedestrian crosswalk", "keywords": ["crosswalk", "pedestrian-crosswalk", "pedestrian", "people"], "category": "Crossings", "license": "CC0-1.0", "file": "svg/pedestrian-crosswalk.svg"}
+{"id": "pedestrian-walled", "name": "Pedestrian walled", "keywords": ["pedestrian-walled", "walled", "pedestrian", "people"], "category": "Barriers", "license": "CC0-1.0", "file": "svg/pedestrian-walled.svg"}
+{"id": "perfume", "name": "Perfume", "keywords": ["perfume"], "category": "Clothes", "license": "CC0-1.0", "file": "svg/perfume.svg"}
+{"id": "pet-grooming", "name": "Pet grooming", "keywords": ["grooming", "pet-grooming", "pet", "tools"], "category": "Animals", "license": "CC0-1.0", "file": "svg/pet-grooming.svg"}
+{"id": "pet-store", "name": "Pet store", "keywords": ["store", "pet", "pet-store"], "category": "Animals", "license": "CC0-1.0", "file": "svg/pet-store.svg"}
+{"id": "pharmacy", "name": "Pharmacy", "keywords": ["pharmacy"], "category": "Healthcare", "license": "CC0-1.0", "file": "svg/pharmacy.svg"}
+{"id": "physiotherapist", "name": "Physiotherapist", "keywords": ["physiotherapist", "people", "sports"], "category": "Healthcare", "license": "CC0-1.0", "file": "svg/physiotherapist.svg"}
+{"id": "pick-hammer", "name": "Pick hammer", "keywords": ["pick", "pick-hammer", "hammer"], "category": "Tools", "license": "CC0-1.0", "file": "svg/pick-hammer.svg"}
+{"id": "pickleball", "name": "Pickleball", "keywords": ["pickleball"], "category": "Sports", "license": "CC0-1.0", "file": "svg/pickleball.svg"}
+{"id": "picnic-shelter", "name": "Picnic shelter", "keywords": ["picnic-shelter", "picnic", "shelter", "camping", "seating"], "category": "Buildings", "license": "CC0-1.0", "file": "svg/picnic-shelter.svg"}
+{"id": "pier-fixed", "name": "Pier fixed", "keywords": ["pier", "fixed", "pier-fixed"], "category": "Water", "license": "CC0-1.0", "file": "svg/pier-fixed.svg"}
+{"id": "pier-floating", "name": "Pier floating", "keywords": ["pier", "pier-floating", "floating"], "category": "Water", "license": "CC0-1.0", "file": "svg/pier-floating.svg"}
+{"id": "pin", "name": "Pin", "keywords": ["pin"], "category": "Shapes", "license": "CC0-1.0", "file": "svg/pin.svg"}
+{"id": "pipe", "name": "Pipe", "keywords": ["pipe"], "category": "Tools", "license": "CC0-1.0", "file": "svg/pipe.svg"}
+{"id": "plane-taxiing", "name": "Plane taxiing", "keywords": ["plane-taxiing", "plane", "taxiing", "vehicles"], "category": "Aeroways", "license": "CC0-1.0", "file": "svg/plane-taxiing.svg"}
+{"id": "planes", "name": "Planes", "keywords": ["planes", "vehicles"], "category": "Aeroways", "license": "CC0-1.0", "file": "svg/planes.svg"}
+{"id": "planes-bidirectional", "name": "Planes bidirectional", "keywords": ["bidirectional", "planes", "planes-bidirectional", "vehicles"], "category": "Aeroways", "license": "CC0-1.0", "file": "svg/planes-bidirectional.svg"}
+{"id": "plant", "name": "Plant", "keywords": ["plant"], "category": "Plants", "license": "CC0-1.0", "file": "svg/plant.svg"}
+{"id": "plaque", "name": "Plaque", "keywords": ["plaque"], "category": "Information", "license": "CC0-1.0", "file": "svg/plaque.svg"}
+{"id": "platter-lift", "name": "Platter lift", "keywords": ["platter", "platter-lift", "lift"], "category": "Aerialways", "license": "CC0-1.0", "file": "svg/platter-lift.svg"}
+{"id": "play-structure", "name": "Play structure", "keywords": ["play-structure", "play", "structure"], "category": "Sports", "license": "CC0-1.0", "file": "svg/play-structure.svg"}
+{"id": "playhouse", "name": "Playhouse", "keywords": ["playhouse"], "category": "Playground", "license": "CC0-1.0", "file": "svg/playhouse.svg"}
+{"id": "plumber", "name": "Plumber", "keywords": ["plumber", "water"], "category": "Utilities", "license": "CC0-1.0", "file": "svg/plumber.svg"}
+{"id": "police-checkpoint", "name": "Police checkpoint", "keywords": ["checkpoint", "police", "police-checkpoint", "people", "security"], "category": "Barriers", "license": "CC0-1.0", "file": "svg/police-checkpoint.svg"}
+{"id": "police-officer", "name": "Police officer", "keywords": ["police", "police-officer", "officer", "security"], "category": "People", "license": "CC0-1.0", "file": "svg/police-officer.svg"}
+{"id": "polished-nail", "name": "Polished nail", "keywords": ["polished", "nail", "polished-nail"], "category": "People", "license": "CC0-1.0", "file": "svg/polished-nail.svg"}
+{"id": "portrait", "name": "Portrait", "keywords": ["portrait", "clothes", "people"], "category": "Arts", "license": "CC0-1.0", "file": "svg/portrait.svg"}
+{"id": "portrait-framed", "name": "Portrait framed", "keywords": ["portrait", "portrait-framed", "framed", "clothes", "people"], "category": "Arts", "license": "CC0-1.0", "file": "svg/portrait-framed.svg"}
+{"id": "post-box", "name": "Post box", "keywords": ["post", "box", "post-box"], "category": "Mail", "license": "CC0-1.0", "file": "svg/post-box.svg"}
+{"id": "poster-box", "name": "Poster box", "keywords": ["poster-box", "box", "poster"], "category": "Information", "license": "CC0-1.0", "file": "svg/poster-box.svg"}
+{"id": "power", "name": "Power", "keywords": ["power", "utilities"], "category": "Power", "license": "CC0-1.0", "file": "svg/power.svg"}
+{"id": "power-cb", "name": "Power cb", "keywords": ["power", "cb", "power-cb", "utilities"], "category": "Power", "license": "CC0-1.0", "file": "svg/power-cb.svg"}
+{"id": "power-cb2", "name": "Power cb2", "keywords": ["power", "power-cb2", "cb2", "utilities"], "category": "Power", "license": "CC0-1.0", "file": "svg/power-cb2.svg"}
+{"id": "power-circuit", "name": "Power circuit", "keywords": ["power", "power-circuit", "circuit", "utilities"], "category": "Power", "license": "CC0-1.0", "file": "svg/power-circuit.svg"}
+{"id": "power-ct", "name": "Power ct", "keywords": ["power-ct", "ct", "power", "utilities"], "category": "Power", "license": "CC0-1.0", "file": "svg/power-ct.svg"}
+{"id": "power-device", "name": "Power device", "keywords": ["device", "power", "power-device", "utilities"], "category": "Power", "license": "CC0-1.0", "file": "svg/power-device.svg"}
+{"id": "power-isolator", "name": "Power isolator", "keywords": ["power-isolator", "power", "isolator", "utilities"], "category": "Power", "license": "CC0-1.0", "file": "svg/power-isolator.svg"}
+{"id": "power-la", "name": "Power la", "keywords": ["power", "la", "power-la", "utilities"], "category": "Power", "license": "CC0-1.0", "file": "svg/power-la.svg"}
+{"id": "power-manhole", "name": "Power manhole", "keywords": ["manhole", "power-manhole", "power", "utilities"], "category": "Power", "license": "CC0-1.0", "file": "svg/power-manhole.svg"}
+{"id": "power-meter", "name": "Power meter", "keywords": ["meter", "power-meter", "power", "utilities"], "category": "Power", "license": "CC0-1.0", "file": "svg/power-meter.svg"}
+{"id": "power-pole", "name": "Power pole", "keywords": ["power-pole", "power", "pole", "utilities"], "category": "Power", "license": "CC0-1.0", "file": "svg/power-pole.svg"}
+{"id": "power-shutoff", "name": "Power shutoff", "keywords": ["shutoff", "power", "power-shutoff", "utilities"], "category": "Power", "license": "CC0-1.0", "file": "svg/power-shutoff.svg"}
+{"id": "power-switch", "name": "Power switch", "keywords": ["power-switch", "power", "switch", "utilities"], "category": "Power", "license": "CC0-1.0", "file": "svg/power-switch.svg"}
+{"id": "power-tower", "name": "Power tower", "keywords": ["power-tower", "tower", "power", "utilities"], "category": "Power", "license": "CC0-1.0", "file": "svg/power-tower.svg"}
+{"id": "power-transformer", "name": "Power transformer", "keywords": ["power", "power-transformer", "transformer", "utilities"], "category": "Power", "license": "CC0-1.0", "file": "svg/power-transformer.svg"}
+{"id": "powered-pump", "name": "Powered pump", "keywords": ["powered", "powered-pump", "pump", "utilities", "water"], "category": "Power", "license": "CC0-1.0", "file": "svg/powered-pump.svg"}
+{"id": "propane-tank", "name": "Propane tank", "keywords": ["propane", "propane-tank", "tank"], "category": "Utilities", "license": "CC0-1.0", "file": "svg/propane-tank.svg"}
+{"id": "psychic", "name": "Psychic", "keywords": ["psychic", "religion"], "category": "People", "license": "CC0-1.0", "file": "svg/psychic.svg"}
+{"id": "quakerism", "name": "Quakerism", "keywords": ["quakerism"], "category": "Religion", "license": "CC0-1.0", "file": "svg/quakerism.svg"}
+{"id": "quay", "name": "Quay", "keywords": ["quay"], "category": "Water", "license": "CC0-1.0", "file": "svg/quay.svg"}
+{"id": "racetrack-oval", "name": "Racetrack oval", "keywords": ["oval", "racetrack-oval", "racetrack", "sports"], "category": "Highways", "license": "CC0-1.0", "file": "svg/racetrack-oval.svg"}
+{"id": "radiation", "name": "Radiation", "keywords": ["radiation"], "category": "Power", "license": "CC0-1.0", "file": "svg/radiation.svg"}
+{"id": "radio", "name": "Radio", "keywords": ["radio"], "category": "Home", "license": "CC0-1.0", "file": "svg/radio.svg"}
+{"id": "rafting", "name": "Rafting", "keywords": ["rafting", "sports", "water"], "category": "People", "license": "CC0-1.0", "file": "svg/rafting.svg"}
+{"id": "rail-flag", "name": "Rail flag", "keywords": ["rail", "rail-flag", "flag"], "category": "Railways", "license": "CC0-1.0", "file": "svg/rail-flag.svg"}
+{"id": "rail-profile", "name": "Rail profile", "keywords": ["rail", "rail-profile", "profile"], "category": "Railways", "license": "CC0-1.0", "file": "svg/rail-profile.svg"}
+{"id": "railing", "name": "Railing", "keywords": ["railing"], "category": "Barriers", "license": "CC0-1.0", "file": "svg/railing.svg"}
+{"id": "railway-cable-track", "name": "Railway cable track", "keywords": ["cable", "railway", "track", "railway-cable-track"], "category": "Railways", "license": "CC0-1.0", "file": "svg/railway-cable-track.svg"}
+{"id": "railway-signals", "name": "Railway signals", "keywords": ["signals", "railway", "railway-signals"], "category": "Railways", "license": "CC0-1.0", "file": "svg/railway-signals.svg"}
+{"id": "railway-track", "name": "Railway track", "keywords": ["track", "railway", "railway-track"], "category": "Railways", "license": "CC0-1.0", "file": "svg/railway-track.svg"}
+{"id": "railway-track-askew", "name": "Railway track askew", "keywords": ["railway-track-askew", "askew", "railway", "track"], "category": "Railways", "license": "CC0-1.0", "file": "svg/railway-track-askew.svg"}
+{"id": "railway-track-mini", "name": "Railway track mini", "keywords": ["track", "railway-track-mini", "mini", "railway"], "category": "Railways", "license": "CC0-1.0", "file": "svg/railway-track-mini.svg"}
+{"id": "railway-track-narrow", "name": "Railway track narrow", "keywords": ["track", "railway", "railway-track-narrow", "narrow"], "category": "Railways", "license": "CC0-1.0", "file": "svg/railway-track-narrow.svg"}
+{"id": "railway-track-partial", "name": "Railway track partial", "keywords": ["track", "partial", "railway", "railway-track-partial"], "category": "Railways", "license": "CC0-1.0", "file": "svg/railway-track-partial.svg"}
+{"id": "real-estate-agency", "name": "Real estate agency", "keywords": ["real-estate-agency", "real", "agency", "estate"], "category": "Buildings", "license": "CC0-1.0", "file": "svg/real-estate-agency.svg"}
+{"id": "rigging", "name": "Rigging", "keywords": ["rigging"], "category": "Tools", "license": "CC0-1.0", "file": "svg/rigging.svg"}
+{"id": "rocket-firework", "name": "Rocket firework", "keywords": ["rocket-firework", "firework", "rocket"], "category": "Military", "license": "CC0-1.0", "file": "svg/rocket-firework.svg"}
+{"id": "roller-coaster", "name": "Roller coaster", "keywords": ["coaster", "roller", "roller-coaster", "vehicles"], "category": "Railways", "license": "CC0-1.0", "file": "svg/roller-coaster.svg"}
+{"id": "room", "name": "Room", "keywords": ["room", "home"], "category": "Buildings", "license": "CC0-1.0", "file": "svg/room.svg"}
+{"id": "rope-fence", "name": "Rope fence", "keywords": ["rope-fence", "rope", "fence"], "category": "Barriers", "license": "CC0-1.0", "file": "svg/rope-fence.svg"}
+{"id": "row-houses", "name": "Row houses", "keywords": ["row-houses", "houses", "row"], "category": "Buildings", "license": "CC0-1.0", "file": "svg/row-houses.svg"}
+{"id": "ruins", "name": "Ruins", "keywords": ["ruins"], "category": "Buildings", "license": "CC0-1.0", "file": "svg/ruins.svg"}
+{"id": "rumble-strip", "name": "Rumble strip", "keywords": ["strip", "rumble-strip", "rumble", "highways"], "category": "Barriers", "license": "CC0-1.0", "file": "svg/rumble-strip.svg"}
+{"id": "saddle", "name": "Saddle", "keywords": ["saddle", "snow"], "category": "Landforms", "license": "CC0-1.0", "file": "svg/saddle.svg"}
+{"id": "sail", "name": "Sail", "keywords": ["sail"], "category": "Tools", "license": "CC0-1.0", "file": "svg/sail.svg"}
+{"id": "sailboat", "name": "Sailboat", "keywords": ["sailboat", "water"], "category": "Vehicles", "license": "CC0-1.0", "file": "svg/sailboat.svg"}
+{"id": "sailing", "name": "Sailing", "keywords": ["sailing", "water"], "category": "Sports", "license": "CC0-1.0", "file": "svg/sailing.svg"}
+{"id": "sandbox", "name": "Sandbox", "keywords": ["sandbox", "tools"], "category": "Sports", "license": "CC0-1.0", "file": "svg/sandbox.svg"}
+{"id": "sandwich", "name": "Sandwich", "keywords": ["sandwich"], "category": "Food", "license": "CC0-1.0", "file": "svg/sandwich.svg"}
+{"id": "scaffold", "name": "Scaffold", "keywords": ["scaffold"], "category": "Infrastructure", "license": "CC0-1.0", "file": "svg/scaffold.svg"}
+{"id": "school", "name": "School", "keywords": ["school"], "category": "Information", "license": "CC0-1.0", "file": "svg/school.svg"}
+{"id": "school-bus", "name": "School bus", "keywords": ["school-bus", "bus", "school", "vehicles"], "category": "Highways", "license": "CC0-1.0", "file": "svg/school-bus.svg"}
+{"id": "scuba-diving", "name": "Scuba diving", "keywords": ["diving", "scuba-diving", "scuba", "sports", "water"], "category": "People", "license": "CC0-1.0", "file": "svg/scuba-diving.svg"}
+{"id": "sculpture", "name": "Sculpture", "keywords": ["sculpture"], "category": "Arts", "license": "CC0-1.0", "file": "svg/sculpture.svg"}
+{"id": "security-camera", "name": "Security camera", "keywords": ["security-camera", "camera", "security"], "category": "Security", "license": "CC0-1.0", "file": "svg/security-camera.svg"}
+{"id": "seesaw", "name": "Seesaw", "keywords": ["seesaw", "playground", "sports"], "category": "People", "license": "CC0-1.0", "file": "svg/seesaw.svg"}
+{"id": "shield", "name": "Shield", "keywords": ["shield"], "category": "Security", "license": "CC0-1.0", "file": "svg/shield.svg"}
+{"id": "shinto", "name": "Shinto", "keywords": ["shinto", "religion"], "category": "Buildings", "license": "CC0-1.0", "file": "svg/shinto.svg"}
+{"id": "shopping-mall", "name": "Shopping mall", "keywords": ["shopping-mall", "mall", "shopping", "people"], "category": "Bags", "license": "CC0-1.0", "file": "svg/shopping-mall.svg"}
+{"id": "shower", "name": "Shower", "keywords": ["shower", "water"], "category": "Home", "license": "CC0-1.0", "file": "svg/shower.svg"}
+{"id": "shrub", "name": "Shrub", "keywords": ["shrub"], "category": "Plants", "license": "CC0-1.0", "file": "svg/shrub.svg"}
+{"id": "shrub-low", "name": "Shrub low", "keywords": ["shrub-low", "shrub", "low"], "category": "Plants", "license": "CC0-1.0", "file": "svg/shrub-low.svg"}
+{"id": "shuffleboard", "name": "Shuffleboard", "keywords": ["shuffleboard"], "category": "Sports", "license": "CC0-1.0", "file": "svg/shuffleboard.svg"}
+{"id": "sign-and-bench", "name": "Sign and bench", "keywords": ["sign", "bench", "sign-and-bench", "and"], "category": "Seating", "license": "CC0-1.0", "file": "svg/sign-and-bench.svg"}
+{"id": "sign-and-car", "name": "Sign and car", "keywords": ["sign", "sign-and-car", "car", "and", "vehicles"], "category": "Highways", "license": "CC0-1.0", "file": "svg/sign-and-car.svg"}
+{"id": "sign-and-pedestrian", "name": "Sign and pedestrian", "keywords": ["sign-and-pedestrian", "sign", "pedestrian", "and"], "category": "People", "license": "CC0-1.0", "file": "svg/sign-and-pedestrian.svg"}
+{"id": "sikhism", "name": "Sikhism", "keywords": ["sikhism"], "category": "Religion", "license": "CC0-1.0", "file": "svg/sikhism.svg"}
+{"id": "silo", "name": "Silo", "keywords": ["silo"], "category": "Buildings", "license": "CC0-1.0", "file": "svg/silo.svg"}
+{"id": "skateboarding", "name": "Skateboarding", "keywords": ["skateboarding", "sports"], "category": "People", "license": "CC0-1.0", "file": "svg/skateboarding.svg"}
+{"id": "ski-jumping", "name": "Ski jumping", "keywords": ["ski", "jumping", "ski-jumping", "snow", "sports"], "category": "People", "license": "CC0-1.0", "file": "svg/ski-jumping.svg"}
+{"id": "skiing", "name": "Skiing", "keywords": ["skiing", "snow", "sports"], "category": "People", "license": "CC0-1.0", "file": "svg/skiing.svg"}
+{"id": "sledding", "name": "Sledding", "keywords": ["sledding", "snow", "sports"], "category": "People", "license": "CC0-1.0", "file": "svg/sledding.svg"}
+{"id": "sleep-shelter", "name": "Sleep shelter", "keywords": ["sleep-shelter", "sleep", "shelter", "camping", "people"], "category": "Buildings", "license": "CC0-1.0", "file": "svg/sleep-shelter.svg"}
+{"id": "slide", "name": "Slide", "keywords": ["slide", "sports"], "category": "Playground", "license": "CC0-1.0", "file": "svg/slide.svg"}
+{"id": "slide2", "name": "Slide2", "keywords": ["slide2", "sports"], "category": "Playground", "license": "CC0-1.0", "file": "svg/slide2.svg"}
+{"id": "snow", "name": "Snow", "keywords": ["snow"], "category": "Snow", "license": "CC0-1.0", "file": "svg/snow.svg"}
+{"id": "snow-shoeing", "name": "Snow shoeing", "keywords": ["shoeing", "snow", "snow-shoeing", "sports"], "category": "People", "license": "CC0-1.0", "file": "svg/snow-shoeing.svg"}
+{"id": "snowboarding", "name": "Snowboarding", "keywords": ["snowboarding", "snow", "sports"], "category": "People", "license": "CC0-1.0", "file": "svg/snowboarding.svg"}
+{"id": "snowmobile", "name": "Snowmobile", "keywords": ["snowmobile", "snow", "sports", "vehicles"], "category": "People", "license": "CC0-1.0", "file": "svg/snowmobile.svg"}
+{"id": "social-facility", "name": "Social facility", "keywords": ["social", "social-facility", "facility"], "category": "People", "license": "CC0-1.0", "file": "svg/social-facility.svg"}
+{"id": "spa", "name": "Spa", "keywords": ["spa"], "category": "People", "license": "CC0-1.0", "file": "svg/spa.svg"}
+{"id": "speaker", "name": "Speaker", "keywords": ["speaker"], "category": "Home", "license": "CC0-1.0", "file": "svg/speaker.svg"}
+{"id": "speed-bump", "name": "Speed bump", "keywords": ["speed", "speed-bump", "bump", "highways"], "category": "Barriers", "license": "CC0-1.0", "file": "svg/speed-bump.svg"}
+{"id": "speed-dip", "name": "Speed dip", "keywords": ["speed-dip", "speed", "dip", "highways"], "category": "Barriers", "license": "CC0-1.0", "file": "svg/speed-dip.svg"}
+{"id": "speed-dip-double", "name": "Speed dip double", "keywords": ["speed-dip-double", "speed", "dip", "double", "highways"], "category": "Barriers", "license": "CC0-1.0", "file": "svg/speed-dip-double.svg"}
+{"id": "speed-hump", "name": "Speed hump", "keywords": ["speed-hump", "speed", "hump", "highways"], "category": "Barriers", "license": "CC0-1.0", "file": "svg/speed-hump.svg"}
+{"id": "speed-table", "name": "Speed table", "keywords": ["speed", "speed-table", "table", "highways"], "category": "Barriers", "license": "CC0-1.0", "file": "svg/speed-table.svg"}
+{"id": "speedway-8", "name": "Speedway 8", "keywords": ["speedway", "speedway-8", "8", "sports"], "category": "Highways", "license": "CC0-1.0", "file": "svg/speedway-8.svg"}
+{"id": "speedway-oval", "name": "Speedway oval", "keywords": ["speedway", "speedway-oval", "oval", "sports"], "category": "Highways", "license": "CC0-1.0", "file": "svg/speedway-oval.svg"}
+{"id": "spice-bottle", "name": "Spice bottle", "keywords": ["spice-bottle", "bottle", "spice"], "category": "Food", "license": "CC0-1.0", "file": "svg/spice-bottle.svg"}
+{"id": "spike-strip", "name": "Spike strip", "keywords": ["strip", "spike", "spike-strip"], "category": "Barriers", "license": "CC0-1.0", "file": "svg/spike-strip.svg"}
+{"id": "splash-pad", "name": "Splash pad", "keywords": ["splash", "splash-pad", "pad"], "category": "Playground", "license": "CC0-1.0", "file": "svg/splash-pad.svg"}
+{"id": "spotting-scope", "name": "Spotting scope", "keywords": ["scope", "spotting", "spotting-scope"], "category": "Tools", "license": "CC0-1.0", "file": "svg/spotting-scope.svg"}
+{"id": "spring-rider", "name": "Spring rider", "keywords": ["spring-rider", "rider", "spring", "playground", "sports"], "category": "Animals", "license": "CC0-1.0", "file": "svg/spring-rider.svg"}
+{"id": "stamp", "name": "Stamp", "keywords": ["stamp"], "category": "Mail", "license": "CC0-1.0", "file": "svg/stamp.svg"}
+{"id": "statue", "name": "Statue", "keywords": ["statue", "people"], "category": "Arts", "license": "CC0-1.0", "file": "svg/statue.svg"}
+{"id": "stile-squeezer", "name": "Stile squeezer", "keywords": ["squeezer", "stile", "stile-squeezer"], "category": "Barriers", "license": "CC0-1.0", "file": "svg/stile-squeezer.svg"}
+{"id": "stop", "name": "Stop", "keywords": ["stop", "shapes"], "category": "Highways", "license": "CC0-1.0", "file": "svg/stop.svg"}
+{"id": "storage", "name": "Storage", "keywords": ["storage"], "category": "Home", "license": "CC0-1.0", "file": "svg/storage.svg"}
+{"id": "storage-drum", "name": "Storage drum", "keywords": ["storage", "storage-drum", "drum", "utilities"], "category": "Power", "license": "CC0-1.0", "file": "svg/storage-drum.svg"}
+{"id": "storage-fermenter", "name": "Storage fermenter", "keywords": ["storage", "storage-fermenter", "fermenter"], "category": "Food", "license": "CC0-1.0", "file": "svg/storage-fermenter.svg"}
+{"id": "storage-rental", "name": "Storage rental", "keywords": ["storage", "rental", "storage-rental", "security"], "category": "Buildings", "license": "CC0-1.0", "file": "svg/storage-rental.svg"}
+{"id": "storage-tank", "name": "Storage tank", "keywords": ["storage", "tank", "storage-tank"], "category": "Infrastructure", "license": "CC0-1.0", "file": "svg/storage-tank.svg"}
+{"id": "street-lamp-arm", "name": "Street lamp arm", "keywords": ["street", "street-lamp-arm", "arm", "lamp"], "category": "Highways", "license": "CC0-1.0", "file": "svg/street-lamp-arm.svg"}
+{"id": "striped-way", "name": "Striped way", "keywords": ["striped-way", "striped", "way"], "category": "Highways", "license": "CC0-1.0", "file": "svg/striped-way.svg"}
+{"id": "striped-zone", "name": "Striped zone", "keywords": ["striped-zone", "striped", "zone"], "category": "Highways", "license": "CC0-1.0", "file": "svg/striped-zone.svg"}
+{"id": "subway", "name": "Subway", "keywords": ["subway"], "category": "Railways", "license": "CC0-1.0", "file": "svg/subway.svg"}
+{"id": "suitcase", "name": "Suitcase", "keywords": ["suitcase"], "category": "Bags", "license": "CC0-1.0", "file": "svg/suitcase.svg"}
+{"id": "suitcase-key", "name": "Suitcase key", "keywords": ["suitcase", "suitcase-key", "key", "security"], "category": "Bags", "license": "CC0-1.0", "file": "svg/suitcase-key.svg"}
+{"id": "suitcase-xray", "name": "Suitcase xray", "keywords": ["xray", "suitcase", "suitcase-xray", "bags"], "category": "Aeroways", "license": "CC0-1.0", "file": "svg/suitcase-xray.svg"}
+{"id": "surfing", "name": "Surfing", "keywords": ["surfing", "sports", "water"], "category": "People", "license": "CC0-1.0", "file": "svg/surfing.svg"}
+{"id": "swamp", "name": "Swamp", "keywords": ["swamp", "plants", "water"], "category": "Landforms", "license": "CC0-1.0", "file": "svg/swamp.svg"}
+{"id": "swing", "name": "Swing", "keywords": ["swing"], "category": "Playground", "license": "CC0-1.0", "file": "svg/swing.svg"}
+{"id": "t-bar-lift", "name": "T bar lift", "keywords": ["bar", "lift", "t-bar-lift", "t"], "category": "Aerialways", "license": "CC0-1.0", "file": "svg/t-bar-lift.svg"}
+{"id": "table-soccer", "name": "Table soccer", "keywords": ["table-soccer", "table", "soccer"], "category": "Sports", "license": "CC0-1.0", "file": "svg/table-soccer.svg"}
+{"id": "tall-gate", "name": "Tall gate", "keywords": ["gate", "tall-gate", "tall"], "category": "Barriers", "license": "CC0-1.0", "file": "svg/tall-gate.svg"}
+{"id": "tanning", "name": "Tanning", "keywords": ["tanning"], "category": "People", "license": "CC0-1.0", "file": "svg/tanning.svg"}
+{"id": "tanning2", "name": "Tanning2", "keywords": ["tanning2"], "category": "Clothes", "license": "CC0-1.0", "file": "svg/tanning2.svg"}
+{"id": "taoism", "name": "Taoism", "keywords": ["taoism"], "category": "Religion", "license": "CC0-1.0", "file": "svg/taoism.svg"}
+{"id": "tattoo-machine", "name": "Tattoo machine", "keywords": ["tattoo-machine", "machine", "tattoo"], "category": "Tools", "license": "CC0-1.0", "file": "svg/tattoo-machine.svg"}
+{"id": "taxi-stand", "name": "Taxi stand", "keywords": ["taxi-stand", "stand", "taxi"], "category": "Vehicles", "license": "CC0-1.0", "file": "svg/taxi-stand.svg"}
+{"id": "telephone", "name": "Telephone", "keywords": ["telephone", "tools"], "category": "Telecom", "license": "CC0-1.0", "file": "svg/telephone.svg"}
+{"id": "telescope", "name": "Telescope", "keywords": ["telescope"], "category": "Tools", "license": "CC0-1.0", "file": "svg/telescope.svg"}
+{"id": "temaki", "name": "Temaki", "keywords": ["temaki"], "category": "Food", "license": "CC0-1.0", "file": "svg/temaki.svg"}
+{"id": "tennis", "name": "Tennis", "keywords": ["tennis", "sports"], "category": "People", "license": "CC0-1.0", "file": "svg/tennis.svg"}
+{"id": "tents", "name": "Tents", "keywords": ["tents", "camping"], "category": "Buildings", "license": "CC0-1.0", "file": "svg/tents.svg"}
+{"id": "ticket", "name": "Ticket", "keywords": ["ticket"], "category": "Information", "license": "CC0-1.0", "file": "svg/ticket.svg"}
+{"id": "tiling", "name": "Tiling", "keywords": ["tiling", "home"], "category": "Arts", "license": "CC0-1.0", "file": "svg/tiling.svg"}
+{"id": "tire", "name": "Tire", "keywords": ["tire"], "category": "Highways", "license": "CC0-1.0", "file": "svg/tire.svg"}
+{"id": "tire-course", "name": "Tire course", "keywords": ["course", "tire", "tire-course"], "category": "Military", "license": "CC0-1.0", "file": "svg/tire-course.svg"}
+{"id": "toll-gantry", "name": "Toll gantry", "keywords": ["toll-gantry", "gantry", "toll", "highways"], "category": "Barriers", "license": "CC0-1.0", "file": "svg/toll-gantry.svg"}
+{"id": "toolbox", "name": "Toolbox", "keywords": ["toolbox"], "category": "Tools", "license": "CC0-1.0", "file": "svg/toolbox.svg"}
+{"id": "tools", "name": "Tools", "keywords": ["tools"], "category": "Tools", "license": "CC0-1.0", "file": "svg/tools.svg"}
+{"id": "tower", "name": "Tower", "keywords": ["tower"], "category": "Buildings", "license": "CC0-1.0", "file": "svg/tower.svg"}
+{"id": "tower-communication", "name": "Tower communication", "keywords": ["communication", "tower", "tower-communication", "telecom", "utilities"], "category": "Infrastructure", "license": "CC0-1.0", "file": "svg/tower-communication.svg"}
+{"id": "town-hall", "name": "Town hall", "keywords": ["hall", "town", "town-hall"], "category": "Buildings", "license": "CC0-1.0", "file": "svg/town-hall.svg"}
+{"id": "traffic-signals", "name": "Traffic signals", "keywords": ["traffic", "traffic-signals", "signals"], "category": "Highways", "license": "CC0-1.0", "file": "svg/traffic-signals.svg"}
+{"id": "train", "name": "Train", "keywords": ["train", "railways", "vehicles"], "category": "Playground", "license": "CC0-1.0", "file": "svg/train.svg"}
+{"id": "train-bullet", "name": "Train bullet", "keywords": ["bullet", "train", "train-bullet", "vehicles"], "category": "Railways", "license": "CC0-1.0", "file": "svg/train-bullet.svg"}
+{"id": "train-diesel", "name": "Train diesel", "keywords": ["train", "diesel", "train-diesel", "vehicles"], "category": "Railways", "license": "CC0-1.0", "file": "svg/train-diesel.svg"}
+{"id": "train-kids", "name": "Train kids", "keywords": ["train", "train-kids", "kids", "vehicles"], "category": "Railways", "license": "CC0-1.0", "file": "svg/train-kids.svg"}
+{"id": "train-steam", "name": "Train steam", "keywords": ["train", "train-steam", "steam", "vehicles"], "category": "Railways", "license": "CC0-1.0", "file": "svg/train-steam.svg"}
+{"id": "train-wash", "name": "Train wash", "keywords": ["train", "train-wash", "wash", "vehicles"], "category": "Railways", "license": "CC0-1.0", "file": "svg/train-wash.svg"}
+{"id": "tram", "name": "Tram", "keywords": ["tram", "vehicles"], "category": "Railways", "license": "CC0-1.0", "file": "svg/tram.svg"}
+{"id": "tram-side", "name": "Tram side", "keywords": ["tram", "side", "tram-side", "vehicles"], "category": "Railways", "license": "CC0-1.0", "file": "svg/tram-side.svg"}
+{"id": "trampoline", "name": "Trampoline", "keywords": ["trampoline"], "category": "Playground", "license": "CC0-1.0", "file": "svg/trampoline.svg"}
+{"id": "transit", "name": "Transit", "keywords": ["transit"], "category": "Vehicles", "license": "CC0-1.0", "file": "svg/transit.svg"}
+{"id": "transit-shelter", "name": "Transit shelter", "keywords": ["transit-shelter", "shelter", "transit", "seating"], "category": "Buildings", "license": "CC0-1.0", "file": "svg/transit-shelter.svg"}
+{"id": "tree-and-bench", "name": "Tree and bench", "keywords": ["and", "bench", "tree", "tree-and-bench", "seating"], "category": "Plants", "license": "CC0-1.0", "file": "svg/tree-and-bench.svg"}
+{"id": "tree-broadleaved", "name": "Tree broadleaved", "keywords": ["tree-broadleaved", "tree", "broadleaved"], "category": "Plants", "license": "CC0-1.0", "file": "svg/tree-broadleaved.svg"}
+{"id": "tree-cactus", "name": "Tree cactus", "keywords": ["cactus", "tree", "tree-cactus"], "category": "Plants", "license": "CC0-1.0", "file": "svg/tree-cactus.svg"}
+{"id": "tree-leafless", "name": "Tree leafless", "keywords": ["leafless", "tree", "tree-leafless"], "category": "Plants", "license": "CC0-1.0", "file": "svg/tree-leafless.svg"}
+{"id": "tree-needleleaved", "name": "Tree needleleaved", "keywords": ["needleleaved", "tree", "tree-needleleaved"], "category": "Plants", "license": "CC0-1.0", "file": "svg/tree-needleleaved.svg"}
+{"id": "tree-palm", "name": "Tree palm", "keywords": ["tree-palm", "palm", "tree"], "category": "Plants", "license": "CC0-1.0", "file": "svg/tree-palm.svg"}
+{"id": "tree-row", "name": "Tree row", "keywords": ["tree-row", "tree", "row"], "category": "Plants", "license": "CC0-1.0", "file": "svg/tree-row.svg"}
+{"id": "tree-stump", "name": "Tree stump", "keywords": ["tree-stump", "stump", "tree"], "category": "Plants", "license": "CC0-1.0", "file": "svg/tree-stump.svg"}
+{"id": "trench", "name": "Trench", "keywords": ["trench"], "category": "Barriers", "license": "CC0-1.0", "file": "svg/trench.svg"}
+{"id": "trolleybus", "name": "Trolleybus", "keywords": ["trolleybus", "vehicles"], "category": "Highways", "license": "CC0-1.0", "file": "svg/trolleybus.svg"}
+{"id": "truck", "name": "Truck", "keywords": ["truck", "vehicles"], "category": "Highways", "license": "CC0-1.0", "file": "svg/truck.svg"}
+{"id": "tunnel", "name": "Tunnel", "keywords": ["tunnel"], "category": "Infrastructure", "license": "CC0-1.0", "file": "svg/tunnel.svg"}
+{"id": "turnstile", "name": "Turnstile", "keywords": ["turnstile"], "category": "Barriers", "license": "CC0-1.0", "file": "svg/turnstile.svg"}
+{"id": "utility-pole", "name": "Utility pole", "keywords": ["utility-pole", "utility", "pole", "utilities"], "category": "Telecom", "license": "CC0-1.0", "file": "svg/utility-pole.svg"}
+{"id": "vacuum", "name": "Vacuum", "keywords": ["vacuum"], "category": "Tools", "license": "CC0-1.0", "file": "svg/vacuum.svg"}
+{"id": "vacuum-station", "name": "Vacuum station", "keywords": ["vacuum-station", "vacuum", "station"], "category": "Infrastructure", "license": "CC0-1.0", "file": "svg/vacuum-station.svg"}
+{"id": "valley", "name": "Valley", "keywords": ["valley", "snow"], "category": "Landforms", "license": "CC0-1.0", "file": "svg/valley.svg"}
+{"id": "vase", "name": "Vase", "keywords": ["vase", "home"], "category": "Arts", "license": "CC0-1.0", "file": "svg/vase.svg"}
+{"id": "vending-bread", "name": "Vending bread", "keywords": ["vending", "bread", "vending-bread"], "category": "Food", "license": "CC0-1.0", "file": "svg/vending-bread.svg"}
+{"id": "vending-cigarettes", "name": "Vending cigarettes", "keywords": ["vending-cigarettes", "vending", "cigarettes"], "category": "Vending", "license": "CC0-1.0", "file": "svg/vending-cigarettes.svg"}
+{"id": "vending-cold-drink", "name": "Vending cold drink", "keywords": ["drink", "vending", "cold", "vending-cold-drink"], "category": "Food", "license": "CC0-1.0", "file": "svg/vending-cold-drink.svg"}
+{"id": "vending-cold-drink2", "name": "Vending cold drink2", "keywords": ["vending", "drink2", "cold", "vending-cold-drink2"], "category": "Food", "license": "CC0-1.0", "file": "svg/vending-cold-drink2.svg"}
+{"id": "vending-eggs", "name": "Vending eggs", "keywords": ["vending", "vending-eggs", "eggs"], "category": "Food", "license": "CC0-1.0", "file": "svg/vending-eggs.svg"}
+{"id": "vending-flat-coin", "name": "Vending flat coin", "keywords": ["vending", "coin", "flat", "vending-flat-coin"], "category": "Vending", "license": "CC0-1.0", "file": "svg/vending-flat-coin.svg"}
+{"id": "vending-hot-drink", "name": "Vending hot drink", "keywords": ["drink", "vending", "vending-hot-drink", "hot"], "category": "Food", "license": "CC0-1.0", "file": "svg/vending-hot-drink.svg"}
+{"id": "vending-hot-drink2", "name": "Vending hot drink2", "keywords": ["vending-hot-drink2", "drink2", "hot", "vending"], "category": "Food", "license": "CC0-1.0", "file": "svg/vending-hot-drink2.svg"}
+{"id": "vending-ice", "name": "Vending ice", "keywords": ["vending", "vending-ice", "ice"], "category": "Food", "license": "CC0-1.0", "file": "svg/vending-ice.svg"}
+{"id": "vending-ice-cream", "name": "Vending ice cream", "keywords": ["ice", "vending", "cream", "vending-ice-cream"], "category": "Food", "license": "CC0-1.0", "file": "svg/vending-ice-cream.svg"}
+{"id": "vending-ice-cream2", "name": "Vending ice cream2", "keywords": ["cream2", "vending", "vending-ice-cream2", "ice"], "category": "Food", "license": "CC0-1.0", "file": "svg/vending-ice-cream2.svg"}
+{"id": "vending-lockers", "name": "Vending lockers", "keywords": ["lockers", "vending", "vending-lockers"], "category": "Vending", "license": "CC0-1.0", "file": "svg/vending-lockers.svg"}
+{"id": "vending-love", "name": "Vending love", "keywords": ["vending", "vending-love", "love"], "category": "Healthcare", "license": "CC0-1.0", "file": "svg/vending-love.svg"}
+{"id": "vending-machine", "name": "Vending machine", "keywords": ["vending", "machine", "vending-machine"], "category": "Vending", "license": "CC0-1.0", "file": "svg/vending-machine.svg"}
+{"id": "vending-medicine", "name": "Vending medicine", "keywords": ["vending", "vending-medicine", "medicine"], "category": "Healthcare", "license": "CC0-1.0", "file": "svg/vending-medicine.svg"}
+{"id": "vending-newspaper", "name": "Vending newspaper", "keywords": ["vending", "newspaper", "vending-newspaper"], "category": "Vending", "license": "CC0-1.0", "file": "svg/vending-newspaper.svg"}
+{"id": "vending-pet-waste", "name": "Vending pet waste", "keywords": ["vending", "vending-pet-waste", "pet", "waste"], "category": "Animals", "license": "CC0-1.0", "file": "svg/vending-pet-waste.svg"}
+{"id": "vending-stamps", "name": "Vending stamps", "keywords": ["stamps", "vending-stamps", "vending"], "category": "Mail", "license": "CC0-1.0", "file": "svg/vending-stamps.svg"}
+{"id": "vending-tickets", "name": "Vending tickets", "keywords": ["vending-tickets", "vending", "tickets"], "category": "Vending", "license": "CC0-1.0", "file": "svg/vending-tickets.svg"}
+{"id": "vending-venus", "name": "Vending venus", "keywords": ["vending", "venus", "vending-venus"], "category": "Healthcare", "license": "CC0-1.0", "file": "svg/vending-venus.svg"}
+{"id": "vertex", "name": "Vertex", "keywords": ["vertex"], "category": "Shapes", "license": "CC0-1.0", "file": "svg/vertex.svg"}
+{"id": "vertical-rotisserie", "name": "Vertical rotisserie", "keywords": ["rotisserie", "vertical-rotisserie", "vertical"], "category": "Food", "license": "CC0-1.0", "file": "svg/vertical-rotisserie.svg"}
+{"id": "veterinary-care", "name": "Veterinary care", "keywords": ["veterinary", "care", "veterinary-care", "healthcare"], "category": "Animals", "license": "CC0-1.0", "file": "svg/veterinary-care.svg"}
+{"id": "viewpoint", "name": "Viewpoint", "keywords": ["viewpoint"], "category": "Information", "license": "CC0-1.0", "file": "svg/viewpoint.svg"}
+{"id": "wall", "name": "Wall", "keywords": ["wall"], "category": "Barriers", "license": "CC0-1.0", "file": "svg/wall.svg"}
+{"id": "waste", "name": "Waste", "keywords": ["waste"], "category": "Utilities", "license": "CC0-1.0", "file": "svg/waste.svg"}
+{"id": "waste-device", "name": "Waste device", "keywords": ["device", "waste", "waste-device"], "category": "Utilities", "license": "CC0-1.0", "file": "svg/waste-device.svg"}
+{"id": "waste-manhole", "name": "Waste manhole", "keywords": ["manhole", "waste-manhole", "waste"], "category": "Utilities", "license": "CC0-1.0", "file": "svg/waste-manhole.svg"}
+{"id": "waste-meter", "name": "Waste meter", "keywords": ["meter", "waste", "waste-meter"], "category": "Utilities", "license": "CC0-1.0", "file": "svg/waste-meter.svg"}
+{"id": "waste-shutoff", "name": "Waste shutoff", "keywords": ["shutoff", "waste-shutoff", "waste"], "category": "Utilities", "license": "CC0-1.0", "file": "svg/waste-shutoff.svg"}
+{"id": "water", "name": "Water", "keywords": ["water"], "category": "Utilities", "license": "CC0-1.0", "file": "svg/water.svg"}
+{"id": "water-bottle", "name": "Water bottle", "keywords": ["water-bottle", "bottle", "water"], "category": "Food", "license": "CC0-1.0", "file": "svg/water-bottle.svg"}
+{"id": "water-device", "name": "Water device", "keywords": ["water-device", "device", "water"], "category": "Utilities", "license": "CC0-1.0", "file": "svg/water-device.svg"}
+{"id": "water-manhole", "name": "Water manhole", "keywords": ["manhole", "water-manhole", "water"], "category": "Utilities", "license": "CC0-1.0", "file": "svg/water-manhole.svg"}
+{"id": "water-meter", "name": "Water meter", "keywords": ["meter", "water-meter", "water"], "category": "Utilities", "license": "CC0-1.0", "file": "svg/water-meter.svg"}
+{"id": "water-shutoff", "name": "Water shutoff", "keywords": ["shutoff", "water", "water-shutoff"], "category": "Utilities", "license": "CC0-1.0", "file": "svg/water-shutoff.svg"}
+{"id": "water-tap", "name": "Water tap", "keywords": ["water-tap", "tap", "water", "utilities"], "category": "Camping", "license": "CC0-1.0", "file": "svg/water-tap.svg"}
+{"id": "water-tap-drinkable", "name": "Water tap drinkable", "keywords": ["tap", "drinkable", "water", "water-tap-drinkable", "utilities"], "category": "Camping", "license": "CC0-1.0", "file": "svg/water-tap-drinkable.svg"}
+{"id": "water-tower", "name": "Water tower", "keywords": ["tower", "water", "water-tower", "utilities"], "category": "Infrastructure", "license": "CC0-1.0", "file": "svg/water-tower.svg"}
+{"id": "waterskiing", "name": "Waterskiing", "keywords": ["waterskiing", "water"], "category": "People", "license": "CC0-1.0", "file": "svg/waterskiing.svg"}
+{"id": "well-pump-manual", "name": "Well pump manual", "keywords": ["pump", "manual", "well", "well-pump-manual", "utilities", "water"], "category": "Camping", "license": "CC0-1.0", "file": "svg/well-pump-manual.svg"}
+{"id": "well-pump-powered", "name": "Well pump powered", "keywords": ["pump", "powered", "well", "well-pump-powered", "utilities", "water"], "category": "Power", "license": "CC0-1.0", "file": "svg/well-pump-powered.svg"}
+{"id": "whale-watching", "name": "Whale watching", "keywords": ["whale", "whale-watching", "watching", "water"], "category": "Animals", "license": "CC0-1.0", "file": "svg/whale-watching.svg"}
+{"id": "wheel", "name": "Wheel", "keywords": ["wheel"], "category": "Tools", "license": "CC0-1.0", "file": "svg/wheel.svg"}
+{"id": "wheelchair", "name": "Wheelchair", "keywords": ["wheelchair", "people"], "category": "Accessibility", "license": "CC0-1.0", "file": "svg/wheelchair.svg"}
+{"id": "wheelchair-active", "name": "Wheelchair active", "keywords": ["active", "wheelchair", "wheelchair-active", "people"], "category": "Accessibility", "license": "CC0-1.0", "file": "svg/wheelchair-active.svg"}
+{"id": "wind-surfing", "name": "Wind surfing", "keywords": ["wind", "surfing", "wind-surfing"], "category": "Water", "license": "CC0-1.0", "file": "svg/wind-surfing.svg"}
+{"id": "wind-turbine", "name": "Wind turbine", "keywords": ["wind", "wind-turbine", "turbine", "power"], "category": "Infrastructure", "license": "CC0-1.0", "file": "svg/wind-turbine.svg"}
+{"id": "windmill", "name": "Windmill", "keywords": ["windmill"], "category": "Buildings", "license": "CC0-1.0", "file": "svg/windmill.svg"}
+{"id": "window", "name": "Window", "keywords": ["window"], "category": "Home", "license": "CC0-1.0", "file": "svg/window.svg"}
+{"id": "windpump", "name": "Windpump", "keywords": ["windpump"], "category": "Infrastructure", "license": "CC0-1.0", "file": "svg/windpump.svg"}
+{"id": "windsock", "name": "Windsock", "keywords": ["windsock"], "category": "Aeroways", "license": "CC0-1.0", "file": "svg/windsock.svg"}
+{"id": "x-oblique", "name": "X oblique", "keywords": ["x-oblique", "oblique", "x", "highways", "railways", "shapes"], "category": "Crossings", "license": "CC0-1.0", "file": "svg/x-oblique.svg"}
+{"id": "yield", "name": "Yield", "keywords": ["yield", "shapes"], "category": "Highways", "license": "CC0-1.0", "file": "svg/yield.svg"}
+{"id": "zip-wire", "name": "Zip wire", "keywords": ["zip", "zip-wire", "wire"], "category": "Playground", "license": "CC0-1.0", "file": "svg/zip-wire.svg"}
+{"id": "zoo", "name": "Zoo", "keywords": ["zoo"], "category": "Animals", "license": "CC0-1.0", "file": "svg/zoo.svg"}

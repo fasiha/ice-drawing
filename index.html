@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ice Drawing: glyph composer</title>
+<link rel="stylesheet" href="css/composer.css">
+<script type="module" src="js/main.js"></script>
+</head>
+<body>
+<header class="bar">
+  <h1>Glyph composer</h1>
+  <label><input type="checkbox" id="opt-fullwidth" checked> Full-width text</label>
+  <label>Size <input type="range" id="opt-size" min="16" max="72" value="36"></label>
+  <button id="btn-link" type="button" title="The text is kept in the page URL; this copies it">Copy link</button>
+  <button id="btn-copy" type="button" title="Copy as Unicode text (SVG-only glyphs stay as {id})">Copy text</button>
+  <button id="btn-download" type="button">Download .txt</button>
+  <button id="btn-help" type="button" aria-expanded="false">Syntax</button>
+  <a href="credits.html" target="_blank" rel="noopener">Credits</a>
+  <span id="status" class="status"></span>
+</header>
+
+<section id="help" class="help" hidden>
+  <p><code>{id}</code> inserts a glyph. Type <code>{</code> and a word to search; <kbd>↑</kbd><kbd>↓</kbd> choose, <kbd>Enter</kbd>/<kbd>Tab</kbd> insert, <kbd>Esc</kbd> close.</p>
+  <p><code>{id:mod mod}</code> modifiers:
+    colour <code>red</code> <code>#c33</code> ·
+    rotate <code>r90</code> <code>r-45</code> ·
+    mirror <code>fh</code> (horizontal) <code>fv</code> (vertical) ·
+    size <code>big</code> <code>small</code> <code>x1.5</code> ·
+    emoji gender <code>woman</code> <code>man</code> · skin <code>tone1</code>…<code>tone5</code>.</p>
+  <p><code>{a+b}</code> stacks glyphs on top of each other (e.g. <code>{prohibited+pile-of-poo}</code>). <code>{a,a}</code> or <code>{a,a,a}</code> piles 2 or 3 glyphs diagonally, shrunk, first at lower left (e.g. <code>{framed-picture,framed-picture,framed-picture}</code>). <code>{source/id}</code> picks a glyph from one source when ids clash. <code>{{</code> and <code>}}</code> are literal braces.</p>
+  <p>Other text is shown in full-width forms (Ａ，（）！) when “Full-width text” is on.</p>
+</section>
+
+<main class="layout">
+  <section class="compose">
+    <div class="editor-wrap">
+      <textarea id="editor" spellcheck="false" autocomplete="off" aria-label="Source text"></textarea>
+      <ul id="complete" class="complete" role="listbox" hidden></ul>
+    </div>
+    <div id="preview" class="preview" aria-live="polite"></div>
+  </section>
+
+  <aside class="browser" aria-label="Glyph browser">
+    <input id="browse-q" type="search" placeholder="Search glyphs…">
+    <div class="browse-body">
+      <nav id="browse-tree" class="tree"></nav>
+      <div>
+        <div id="browse-grid" class="grid"></div>
+        <div id="browse-detail" class="detail"></div>
+      </div>
+    </div>
+  </aside>
+</main>
+</body>
+</html>

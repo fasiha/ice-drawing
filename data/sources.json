@@ -1,0 +1,14 @@
+[
+ {"id": "emoji", "label": "Emoji", "url": "../sources/unicode-emoji/index.jsonl"},
+ {"id": "symbols", "label": "Unicode symbols", "url": "../sources/unicode-symbols/index.jsonl"},
+ {"id": "custom", "label": "Custom", "url": "custom.json"},
+ {"id": "mdi", "label": "Material Design Icons", "url": "../sources/mdi/index.jsonl", "license": "Apache-2.0"},
+ {"id": "openmoji", "label": "OpenMoji", "url": "../sources/openmoji/index.jsonl", "license": "CC BY-SA 4.0"},
+ {"id": "game-icons", "label": "Game-icons.net", "url": "../sources/game-icons/index.jsonl", "license": "CC BY 3.0"},
+ {"id": "ph", "label": "Phosphor Icons (regular, fill)", "url": "../sources/ph/index.jsonl", "license": "MIT"},
+ {"id": "tabler", "label": "Tabler Icons (outline, filled)", "url": "../sources/tabler/index.jsonl", "license": "MIT"},
+ {"id": "healthicons", "label": "Health Icons", "url": "../sources/healthicons/index.jsonl", "license": "MIT"},
+ {"id": "maki", "label": "Maki (Mapbox)", "url": "../sources/maki/index.jsonl", "license": "CC0-1.0"},
+ {"id": "temaki", "label": "Temaki", "url": "../sources/temaki/index.jsonl", "license": "CC0-1.0"},
+ {"id": "countries", "label": "Country outlines (Natural Earth)", "url": "../sources/naturalearth/index.jsonl", "license": "Public domain"}
+]

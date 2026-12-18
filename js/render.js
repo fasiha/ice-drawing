@@ -1,0 +1,102 @@
+// Renders tokens (from parse.js) to DOM, and to plain Unicode text for export.
+import { toFullwidth } from './parse.js';
+
+const ZWJ = '\u200d', VS16 = '\ufe0f', VS15 = '\ufe0e';
+const TONES = { tone1: 0x1f3fb, tone2: 0x1f3fc, tone3: 0x1f3fd, tone4: 0x1f3fe, tone5: 0x1f3ff };
+const GENDER = { woman: '\u2640', female: '\u2640', man: '\u2642', male: '\u2642' };
+const SIZES = { small: 0.66, big: 1.5, huge: 2 };
+
+// Parse modifier words into a style description. Unknown words are reported, not fatal.
+export function readMods(mods) {
+  const m = { transforms: [], scale: 1, colour: '', gender: '', tone: 0, unknown: [] };
+  for (const w of mods) {
+    let r;
+    if ((r = w.match(/^r(-?\d+(?:\.\d+)?)$/))) m.transforms.push(`rotate(${r[1]}deg)`);
+    else if (w === 'fh' || w === 'flipx' || w === 'mirror') m.transforms.push('scaleX(-1)');
+    else if (w === 'fv' || w === 'flipy') m.transforms.push('scaleY(-1)');
+    else if (SIZES[w]) m.scale = SIZES[w];
+    else if ((r = w.match(/^x(\d+(?:\.\d+)?)$/))) m.scale = parseFloat(r[1]);
+    else if (GENDER[w]) m.gender = GENDER[w];
+    else if (TONES[w]) m.tone = TONES[w];
+    else if (/^#[0-9a-f]{3,8}$/i.test(w) || CSS.supports('color', w)) m.colour = w;
+    else m.unknown.push(w);
+  }
+  return m;
+}
+
+// Apply emoji-sequence modifiers (skin tone after the first code point, gender via ZWJ).
+export function emojiChar(char, m) {
+  if (!char) return char;
+  let cps = [...char];
+  if (m.tone) cps.splice(1, cps[1] === VS16 ? 1 : 0, String.fromCodePoint(m.tone));
+  let s = cps.join('');
+  if (m.gender) s += ZWJ + m.gender + VS16;
+  return s;
+}
+
+export function renderTokens(tokens, registry, { fullwidth = true } = {}) {
+  const frag = document.createDocumentFragment();
+  for (const t of tokens) {
+    if (t.type === 'text') { frag.append(fullwidth ? toFullwidth(t.text) : t.text); continue; }
+    const glyphs = t.ids.map(id => registry.get(id));
+    if (!glyphs.length || glyphs.some(g => !g)) {
+      const u = document.createElement('span'); u.className = 'unknown'; u.textContent = `{${t.spec}}`;
+      u.title = 'Unknown glyph id'; frag.append(u); continue;
+    }
+    const m = readMods(t.mods);
+    const box = document.createElement('span'); box.className = 'g';
+    box.title = `{${t.spec}}  ${glyphs.map(g => g.name).join(' + ')}`;
+    if (m.unknown.length) { box.classList.add('badmod'); box.title += `\nunknown modifiers: ${m.unknown.join(' ')}`; }
+    const tf = [...m.transforms]; if (m.scale !== 1) tf.unshift(`scale(${m.scale})`);
+    if (tf.length) box.style.transform = tf.join(' ');
+    if (m.scale !== 1) box.style.margin = `0 ${(m.scale - 1) / 2}em`;
+    // {a+b}: a is drawn on top of b (so {prohibited+pile-of-poo} reads "no poo").
+    const n = glyphs.length;
+    if (t.spread && n > 1) {
+      // {a,a,a}: shrink, first at lower left, each later one up and to the right, drawn over the previous.
+      const k = n === 2 ? 0.72 : n === 3 ? 0.6 : 0.5, travel = 1 - k;
+      glyphs.forEach((g, i) => {
+        const l = layer(g, m), d = (i / (n - 1) - 0.5) * travel;
+        l.style.transform = `translate(${d}em, ${-d}em) scale(${k})`; l.style.zIndex = i + 1; box.append(l);
+      });
+    } else glyphs.forEach((g, i) => { const l = layer(g, i === 0 ? m : { ...m, gender: '', tone: 0 }); l.style.zIndex = n - i; box.append(l); });
+    frag.append(box);
+  }
+  return frag;
+}
+
+export function layer(g, m = { colour: '' }) {
+  const el = document.createElement('span');
+  if (!g.svg && !g.char && g.crop) {  // no replacement glyph yet: show the Xu Bing crop
+    el.className = 'layer crop';
+    const im = new Image(); im.src = g.crop; im.alt = g.name; el.append(im);
+    return el;
+  }
+  if (g.svg && g.multicolor) {  // colour artwork (e.g. OpenMoji colour): an image, colour modifiers don't apply
+    el.className = 'layer img';
+    const im = new Image(); im.src = g.svg; im.alt = g.name; el.append(im);
+    return el;
+  }
+  if (g.svg) {
+    el.className = 'layer svg';
+    el.style.setProperty('--src', `url("${g.svg}")`);
+    if (m.colour) el.style.background = m.colour;
+  } else {
+    el.className = 'layer';
+    let c = emojiChar(g.char, m);
+    // A colour asks for the monochrome (text) presentation so the colour can apply.
+    if (m.colour) { el.style.color = m.colour; c = c.replace(VS16, '') + VS15; }
+    el.textContent = c || '?';
+  }
+  return el;
+}
+
+// Plain-text export: Unicode where possible, {spec} for glyphs that only exist as SVG.
+export function tokensToText(tokens, registry, { fullwidth = true } = {}) {
+  return tokens.map(t => {
+    if (t.type === 'text') return fullwidth ? toFullwidth(t.text) : t.text;
+    const glyphs = t.ids.map(id => registry.get(id));
+    if (glyphs.length === 1 && glyphs[0]?.char) return emojiChar(glyphs[0].char, readMods(t.mods));
+    return `{${t.spec}}`;
+  }).join('');
+}

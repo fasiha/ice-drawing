@@ -1,0 +1,26 @@
+# Attribution
+
+Icons imported by `scripts/import_sources.py`. CC BY / CC BY-SA sets require attribution (below);
+OpenMoji is CC BY-SA 4.0 (share-alike: derivatives of its graphics stay CC BY-SA 4.0).
+
+| Set | Licence | Author | Link |
+|---|---|---|---|
+| Material Design Icons (`mdi`) | [Apache-2.0](https://www.apache.org/licenses/LICENSE-2.0) | Pictogrammers contributors | <https://pictogrammers.com/library/mdi/> |
+| OpenMoji (`openmoji`) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | OpenMoji contributors (HfG Schwäbisch Gmünd) | <https://openmoji.org> |
+| Game-icons.net (`game-icons`) | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) | Lorc, Delapouite & other game-icons.net contributors | <https://game-icons.net> |
+| Phosphor Icons (regular, fill) (`ph`) | [MIT](https://github.com/phosphor-icons/core/blob/main/LICENSE) | Phosphor Icons | <https://phosphoricons.com> |
+| Tabler Icons (outline, filled) (`tabler`) | [MIT](https://github.com/tabler/tabler-icons/blob/master/LICENSE) | Paweł Kuna | <https://tabler.io/icons> |
+| Health Icons (`healthicons`) | [MIT](https://github.com/resolvetosavelives/healthicons/blob/main/LICENSE) | Resolve to Save Lives / Health Icons contributors | <https://healthicons.org> |
+| Maki (Mapbox) (`maki`) | [CC0-1.0](https://creativecommons.org/publicdomain/zero/1.0/) | Mapbox | <https://labs.mapbox.com/maki-icons/> |
+| Temaki (`temaki`) | [CC0-1.0](https://creativecommons.org/publicdomain/zero/1.0/) | Bryan Housel / Temaki contributors | <https://github.com/rapideditor/temaki> |
+| Unicode emoji and symbols (`emoji`, `symbols`) | [Unicode License v3](https://www.unicode.org/license.txt) | Unicode, Inc. (character names, emoji groups, CLDR keywords); glyphs are drawn by your system's fonts | <https://unicode.org/emoji/charts/> |
+| Country outlines (`countries`) | Public domain | Natural Earth (1:50m Admin 0 countries) | <https://www.naturalearthdata.com> |
+| Republic of China national emblem (`custom`) | Public domain | Wikimedia Commons | <https://commons.wikimedia.org/wiki/File:National_Emblem_of_the_Republic_of_China.svg> |
+| Organisation and app logos (`custom`, category Logos) | Non-free: trademarks of their owners | Each owner; see `license` and `source_url` in `data/custom.json` | Included as pictograms for storytelling, not to suggest endorsement |
+| Connector glyphs `-(` `)-` and thought-bubble parens (`custom`) | Project's own work | this project | |
+
+Notes:
+- Material Design Icons: each record's `author` is the individual icon author from `meta.json`.
+- OpenMoji: each record's `author` is the per-emoji author from `openmoji.json`. © OpenMoji contributors, https://openmoji.org/ .
+- Game-icons.net: each record's `author` is the icon's author (directory in https://github.com/game-icons/icons); icons are CC BY 3.0, credit the author and link to https://game-icons.net .
+- Phosphor, Tabler, Health Icons: MIT; Maki, Temaki: CC0. Iconify JSON packages (`@iconify-json/*`) were used as the source.

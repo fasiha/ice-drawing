@@ -1,0 +1,54 @@
+// Source-text syntax:
+//   {id}             glyph
+//   {id:mod mod}     glyph with modifiers (see MODIFIERS in render.js)
+//   {a+b}            glyphs stacked on top of each other (first is the base)
+//   {a,a} {a,a,a}    2 or 3 glyphs piled diagonally, first at lower left (shrunk to fit)
+//   {source/id}      glyph from one source when bare ids clash, e.g. {xubing/frying-pan}
+//   {{ and }}        literal braces
+//   {sp} / {nbsp}    a real space (U+00A0); a typed U+00A0 (Option+Space on macOS) works too
+// Plain ASCII spaces are ignored (use them to lay out the source); everything else is plain text.
+
+export function tokenize(text) {
+  const out = [];
+  let buf = '';
+  const flush = () => { if (buf) { out.push({ type: 'text', text: buf }); buf = ''; } };
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (c === '{' && text[i + 1] === '{') { buf += '{'; i++; continue; }
+    if (c === '}' && text[i + 1] === '}') { buf += '}'; i++; continue; }
+    if (c === ' ') continue;
+    if (c === '{') {
+      const end = text.indexOf('}', i + 1);
+      const nl = text.indexOf('\n', i + 1);
+      if (end < 0 || (nl >= 0 && nl < end)) { buf += c; continue; } // unclosed: plain text
+      const inner = text.slice(i + 1, end).trim().toLowerCase();
+      if (inner === 'sp' || inner === 'nbsp') { buf += '\u00a0'; i = end; continue; }
+      flush();
+      out.push({ type: 'glyph', spec: text.slice(i + 1, end), ...parseSpec(text.slice(i + 1, end)) });
+      i = end;
+      continue;
+    }
+    buf += c;
+  }
+  flush();
+  return out;
+}
+
+// "src/id+id2:red r90" → {ids:["src/id","id2"], mods:["red","r90"]}. One ":" separates ids from modifiers.
+export function parseSpec(spec) {
+  const [idPart, ...rest] = spec.trim().split(':');
+  const spread = idPart.includes(',');  // {a,a,a}: side-by-side diagonal pile instead of a superposition
+  return { spread, ids: idPart.split(spread ? ',' : '+').map(x => x.trim()).filter(Boolean), mods: rest.join(':').split(/\s+/).filter(Boolean) };
+}
+
+// ASCII → full-width forms; space/NBSP → ideographic space. Newlines/tabs untouched.
+export function toFullwidth(text) {
+  let o = '';
+  for (const ch of text) {
+    const c = ch.codePointAt(0);
+    if (c >= 0x21 && c <= 0x7e) o += String.fromCodePoint(c + 0xfee0);
+    else if (c === 0x20 || c === 0xa0) o += '\u3000';
+    else o += ch;
+  }
+  return o;
+}
