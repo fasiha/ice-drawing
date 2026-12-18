@@ -4,9 +4,11 @@
 
 Open **<https://fasiha.github.io/ice-drawing>** and start writing. There is nothing to install.
 
-1. Type in the box on the left. To add a picture, type `{` and a word (like `{ice` or `{heart`) and pick from the
-   suggestions, or click any glyph in the browser on the right.
-2. Your text appears in the preview below the box.
+1. Type in the box. To add a picture, type `{` and a word (like `{ice` or `{heart`) and pick from the
+   suggestions, or click any glyph in the browser
+   (on a phone, tap **Glyphs** to swap the keyboard for it).
+2. Your text appears in the preview. Drag the dividers to resize things, double-click one to reset it, or press
+   **Hide glyphs** to make more room.
 3. **To share it, copy the page address from your browser's address bar.** Your whole text is stored inside that
    address, so anyone who opens it sees exactly what you wrote. Nothing is sent to a server or saved anywhere else.
 4. Press **Reading mode** to hide the editor and glyph browser and show only the text. The address then ends in

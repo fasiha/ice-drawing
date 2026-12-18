@@ -3,6 +3,7 @@ import { tokenize } from './parse.js';
 import { renderTokens } from './render.js';
 import { attachComplete } from './complete.js';
 import { attachBrowser } from './browser.js';
+import { attachLayout, isTabbed, keepsFocusOnPick } from './layout.js';
 import { decode, syncToUrl, isReading } from './share.js';
 
 const $ = id => document.getElementById(id);
@@ -33,10 +34,38 @@ function refresh() {
   syncUrl();
 }
 
+// Scroll the preview so the glyph at the caret is visible.
+function revealCaret() {
+  const pos = editor.selectionEnd;
+  if (!editor.value.slice(pos).trim()) { preview.scrollTop = preview.scrollHeight; return; }
+  const n = tokenize(editor.value.slice(0, pos)).filter(t => t.type === 'glyph').length;
+  const el = preview.querySelectorAll('.g, .unknown')[Math.max(0, n - 1)];
+  if (!el) return;
+  const p = preview.getBoundingClientRect(), r = el.getBoundingClientRect();
+  if (r.top < p.top) preview.scrollTop -= p.top - r.top + 12;
+  else if (r.bottom > p.bottom) preview.scrollTop += r.bottom - p.bottom + 12;
+}
+
+// On phones the keyboard opening squeezes the preview; keep the caret's glyph in sight once writing has begun.
+let begun = false;
+new ResizeObserver(() => {
+  if (begun && isTabbed() && !document.body.classList.contains('reading')) revealCaret();
+}).observe(preview);
+
+function edited() { begun = true; refresh(); revealCaret(); }
+
 function insertAtCaret(text) {
-  editor.focus();
+  if (keepsFocusOnPick()) editor.focus();
   editor.setRangeText(text, editor.selectionStart, editor.selectionEnd, 'end');
-  refresh();
+  edited();
+}
+
+// ⌫ beside the phone glyph panel, where the keyboard is hidden: removes a whole {glyph} or tag at once.
+function deleteBack() {
+  const { selectionStart: a, selectionEnd: b, value } = editor;
+  const start = a !== b ? a : a - (value.slice(0, a).match(/(?:\{[^{}\n]+\}|<[^<>\n]+>|[^])$/u)?.[0].length ?? 0);
+  editor.setRangeText('', start, b, 'end');
+  edited();
 }
 
 // A link's text wins over the last local draft.
@@ -46,7 +75,8 @@ addEventListener('hashchange', async () => {
   const t = await decode(location.hash).catch(() => null);
   if (t !== null && t !== editor.value) { editor.value = t; refresh(); }
 });
-editor.addEventListener('input', refresh);
+editor.addEventListener('input', edited);
+$('btn-del').addEventListener('click', deleteBack);
 $('opt-size').addEventListener('input', e => document.documentElement.style.setProperty('--glyph', e.target.value + 'px'));
 const setReading = on => {
   document.body.classList.toggle('reading', on);
@@ -60,7 +90,8 @@ $('btn-help').addEventListener('click', e => {
   const h = $('help'); h.hidden = !h.hidden; e.target.setAttribute('aria-expanded', !h.hidden);
 });
 
-attachComplete(editor, $('complete'), registry, refresh);
+attachComplete(editor, $('complete'), registry, edited);
+attachLayout(editor);
 attachBrowser({ input: $('browse-q'), tree: $('browse-tree'), grid: $('browse-grid'), detail: $('browse-detail') },
   registry, g => insertAtCaret(`{${registry.get(g.id) === g ? g.id : `${g.source}/${g.id}`}}`));
 refresh();

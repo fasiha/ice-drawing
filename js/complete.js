@@ -31,7 +31,7 @@ export function attachComplete(textarea, list, registry, onInsert) {
       li.onmousedown = e => { e.preventDefault(); sel = i; accept(); };
       return li;
     }));
-    mark(); place(); list.hidden = false;
+    list.hidden = false; mark(); place();
   }
 
   function mark() {
@@ -61,9 +61,13 @@ export function attachComplete(textarea, list, registry, onInsert) {
     const caret = document.createElement('span'); caret.textContent = '\u200b'; mirror.append(caret);
     document.body.append(mirror);
     const top = caret.offsetTop - textarea.scrollTop + parseFloat(cs.lineHeight);
-    const left = Math.min(caret.offsetLeft, textarea.clientWidth - 350);
+    const left = Math.min(caret.offsetLeft, textarea.clientWidth - list.offsetWidth - 10);
     mirror.remove();
-    list.style.top = `${top + 4}px`; list.style.left = `${Math.max(4, left)}px`;
+    // Below the caret line, or above it when there is no room below.
+    const room = innerHeight - textarea.getBoundingClientRect().top - top - 8, h = list.offsetHeight;
+    const above = top - parseFloat(cs.lineHeight) - h - 4;
+    const y = h > room && above + textarea.getBoundingClientRect().top > 0 ? above : top + 4;
+    list.style.top = `${y}px`; list.style.left = `${Math.max(4, left)}px`;
   }
 
   textarea.addEventListener('input', update);

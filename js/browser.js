@@ -36,8 +36,15 @@ export function attachBrowser({ input, tree, grid, detail }, registry, onPick) {
   function btn(label, f, cls) {
     const b = document.createElement('button'); b.type = 'button'; b.textContent = label; b.className = cls;
     b.setAttribute('aria-current', same(f, filter));
-    b.onclick = () => { filter = same(f, filter) && !f.category ? null : f; input.value = ''; buildTree(); show(); };
+    b.onclick = () => { filter = same(f, filter) && !f.category ? null : f; input.value = ''; buildTree(); show(); revealCurrent(); };
     return b;
+  }
+
+  // When the tree is a sideways strip (narrow browser), keep the chosen entry and its children in view.
+  function revealCurrent() {
+    const b = tree.querySelector('[aria-current="true"]');
+    if (b && tree.scrollWidth > tree.clientWidth) tree.scrollLeft = b.offsetLeft - tree.offsetLeft - 10;
+    grid.scrollTop = 0;
   }
 
   function show() {

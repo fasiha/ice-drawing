@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
 <title>Ice Drawing: glyph composer</title>
 <link rel="stylesheet" href="css/composer.css">
 <script type="module" src="js/main.js"></script>
@@ -12,6 +12,7 @@
   <h1>Glyph composer</h1>
   <label>Size <input type="range" id="opt-size" min="16" max="72" value="36"></label>
   <button id="btn-read" type="button" aria-pressed="false" title="Hide the editor and glyph browser">Reading mode</button>
+  <button id="btn-browser" type="button" title="Show or hide the glyph browser">Hide glyphs</button>
   <button id="btn-help" type="button" aria-expanded="false">Syntax</button>
   <a href="credits.html" target="_blank" rel="noopener">Credits</a>
   <span id="status" class="status"></span>
@@ -30,13 +31,22 @@
 </section>
 
 <main class="layout">
-  <section class="compose">
-    <div class="editor-wrap">
-      <textarea id="editor" spellcheck="false" autocomplete="off" aria-label="Source text"></textarea>
-      <ul id="complete" class="complete" role="listbox" hidden></ul>
-    </div>
-    <div id="preview" class="preview" aria-live="polite"></div>
-  </section>
+  <div class="editor-wrap">
+    <textarea id="editor" spellcheck="false" autocomplete="off" autocapitalize="off" aria-label="Source text"></textarea>
+    <ul id="complete" class="complete" role="listbox" hidden></ul>
+  </div>
+
+  <div id="split-a" class="split" role="separator" tabindex="0" aria-label="Resize editor and preview" title="Drag to resize, double-click to reset"></div>
+
+  <div id="preview" class="preview" aria-live="polite"></div>
+
+  <div id="split-b" class="split" role="separator" tabindex="0" aria-label="Resize glyph browser" title="Drag to resize, double-click to reset"></div>
+
+  <div class="tabs">
+    <button id="tab-text" type="button" aria-pressed="true">Text</button>
+    <button id="tab-glyphs" type="button" aria-pressed="false">Glyphs</button>
+    <button id="btn-del" type="button" aria-label="Delete the last glyph or character">⌫</button>
+  </div>
 
   <aside class="browser" aria-label="Glyph browser">
     <input id="browse-q" type="search" placeholder="Search glyphs…">
