@@ -45,7 +45,7 @@ Unknown glyph names show up in orange so you can spot typos.
 ## For developers
 
 A glyph composer for writing texts made of pictograms, emoji, dingbats, logos, arrows and full-width
-punctuation, in the spirit of Xu Bing's *Book from the Ground*. (Bing 冰 means ice.)
+punctuation, in the spirit of Xu Bing's [*Book from the Ground*](https://mitpress.mit.edu/9780262536226/book-from-the-ground/) (you can read a sample chapter at this publisher’s link). Bing 冰 means ice.
 
 Serve this folder statically (GitHub Pages works as is). Locally: `python3 -m http.server`, then open
 <http://localhost:8000/>.
