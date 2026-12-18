@@ -26,7 +26,7 @@ code, kbd { font-family: ui-monospace, Menlo, monospace; font-size: 12px; backgr
 #editor { width: 100%; height: 100%; resize: none; border: 0; border-bottom: 1px solid var(--line); padding: 12px 14px; background: var(--panel); color: inherit; font: 15px/1.6 ui-monospace, Menlo, monospace; outline: none; }
 
 .preview { overflow: auto; padding: 18px 20px; font-size: var(--glyph); line-height: 1.5; white-space: pre-wrap; word-break: break-all; }
-.preview .g { display: inline-grid; place-items: center; vertical-align: -0.15em; min-width: 1em; height: 1em; position: relative; }
+.preview .g { display: inline-grid; place-items: center; vertical-align: -0.05em; min-width: 1em; height: 1em; position: relative; }
 .preview .g > .layer { grid-area: 1 / 1; display: inline-block; line-height: 1; }
 .preview .svg { width: 1em; height: 1em; background: currentColor; -webkit-mask: var(--src) center / contain no-repeat; mask: var(--src) center / contain no-repeat; }
 .preview .img img, .pv .img img, .cell .img img { width: 1em; height: 1em; display: block; }

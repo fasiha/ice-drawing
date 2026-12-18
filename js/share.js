@@ -15,20 +15,23 @@ export async function encode(text) {
   return 'z=' + b64url(await pipe(new TextEncoder().encode(text), new CompressionStream('deflate-raw')));
 }
 
+// "&read" after the text selects reading mode (base64url and encodeURIComponent never produce a bare "&").
+export const isReading = hash => hash.replace(/^#/, '').split('&').includes('read');
+
 export async function decode(hash) {
-  const h = hash.replace(/^#/, '');
+  const h = hash.replace(/^#/, '').split('&')[0];
   if (h.startsWith('t=')) return decodeURIComponent(h.slice(2));
   if (h.startsWith('z=')) return new TextDecoder().decode(await pipe(unb64url(h.slice(2)), new DecompressionStream('deflate-raw')));
   return null;
 }
 
 // Keep location.hash in step with the text without adding history entries on every keystroke.
-export function syncToUrl(getText, delay = 300) {
+export function syncToUrl(getText, getReading, delay = 300) {
   let timer;
   return () => {
     clearTimeout(timer);
     timer = setTimeout(async () => {
-      const h = await encode(getText());
+      const h = await encode(getText()) + (getReading() ? '&read' : '');
       history.replaceState(null, '', h ? '#' + h : location.pathname + location.search);
     }, delay);
   };
