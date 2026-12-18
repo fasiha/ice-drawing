@@ -17,7 +17,9 @@ export function attachBrowser({ input, tree, grid, detail }, registry, onPick) {
     }
     tree.replaceChildren();
     for (const [src, cats] of by) {
-      tree.append(btn(src, { sourceLabel: src }, 'src'));
+      const sb = btn(src, { sourceLabel: src }, 'src');
+      sb.title = registry.sources.find(s => s.label === src)?.blurb ?? '';  // native tooltip; works everywhere
+      tree.append(sb);
       if (filter?.sourceLabel !== src) continue;
       const catNames = [...cats.keys()];
       for (const cat of catNames) {
