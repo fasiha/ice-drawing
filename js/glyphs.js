@@ -10,16 +10,21 @@ export class Registry {
   async load(manifestUrl) {
     const base = new URL(manifestUrl, location.href);
     const manifest = await (await fetch(base)).json();
-    for (const src of manifest) {
+    // Fetch every source in parallel (sequential round trips dominated load time), then add in manifest order
+    // so "first source wins a bare id" still holds.
+    const loaded = await Promise.all(manifest.map(async src => {
       const url = new URL(src.url, base);
-      let records;
       try {
         const text = await (await fetch(url)).text();
-        records = text.trimStart().startsWith('[') ? JSON.parse(text)
+        const records = text.trimStart().startsWith('[') ? JSON.parse(text)
           : text.split('\n').filter(l => l.trim()).map(l => JSON.parse(l));
-      } catch (e) { console.warn('source failed', src.id, e); continue; }
-      src.base = base.href; this.sources.push(src);
-      for (const r of records) this.add(normalize(r, src, url));
+        return { src, url, records };
+      } catch (e) { console.warn('source failed', src.id, e); return null; }
+    }));
+    for (const l of loaded) {
+      if (!l) continue;
+      l.src.base = base.href; this.sources.push(l.src);
+      for (const r of l.records) this.add(normalize(r, l.src, l.url));
     }
     return this;
   }
