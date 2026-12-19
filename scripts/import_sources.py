@@ -273,9 +273,27 @@ def imp_iconify_plain(sid, category, groups=None, license="CC0-1.0"):
         g = (groups or {}).get(n, [])
         recs.append(dict(id=n, name=human(re.sub(r"-(11|15)$", "", n)),
                          keywords=words(re.sub(r"-(11|15)$", "", n), aliases.get(n), g[1:]),
-                         category=g[0].title() if g else category, subcategory=f"{m[1]}px" if m else "", license=license))
+                         category=(g[0] if g[0][0].isupper() else g[0].title()) if g else category, subcategory=f"{m[1]}px" if m else "", license=license))
         svgs[n] = iconify_svg_of(j, v)
     write_set(sid, recs, svgs)
+
+
+def fa_categories():
+    """icon name or alias -> category labels, from Font Awesome's own metadata (Iconify's covers only half)."""
+    d = npm_pkg("@fortawesome/fontawesome-free") / "metadata"
+    cats, label = {}, []
+    # categories.yml is flat: "  icons:", "    - name" lines, then "  label: X" closing each category
+    for line in (d / "categories.yml").read_text(encoding="utf-8").splitlines():
+        if line.startswith("    - "): label.append(line[6:].strip().strip("'\""))
+        elif line.startswith("  label: "):
+            for n in label: cats.setdefault(n, []).append(line[9:].strip().strip("'\""))
+            label = []
+    for n, v in json.load(open(d / "icon-families.json")).items():
+        for a in v.get("aliases", {}).get("names", []):
+            if n in cats: cats.setdefault(a, cats[n])
+    for n in [*"0123456789", *"abcdefghijklmnopqrstuvwxyz"]:
+        cats.setdefault(n, ["Alphanumeric"])
+    return cats
 
 
 def http_get(url, tries=6):
@@ -336,7 +354,7 @@ IMPORTERS = {
     "mdi": imp_mdi, "openmoji": imp_openmoji, "game-icons": imp_game_icons, "ph": imp_ph,
     "tabler": imp_tabler, "healthicons": imp_healthicons, "aiga": imp_aiga,
     "maki": lambda: imp_iconify_plain("maki", "Map symbols"),
-    "fa7-solid": lambda: imp_iconify_plain("fa7-solid", "Font Awesome", license="CC BY 4.0"),
+    "fa7-solid": lambda: imp_iconify_plain("fa7-solid", "Other", fa_categories(), license="CC BY 4.0"),
     "temaki": lambda: imp_iconify_plain("temaki", "Other", {
         k.replace("_", "-"): v["groups"]
         for k, v in json.load(open(npm_pkg("@rapideditor/temaki") / "data/icons.json")).items()}),

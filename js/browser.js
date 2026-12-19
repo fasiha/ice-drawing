@@ -1,7 +1,7 @@
 // Browse panel: source → category → subcategory tree, a glyph grid, search, and a detail strip.
 import { layer } from './render.js';
 
-const MAX_CELLS = 600;
+const PAGE_CELLS = 600;
 
 export function attachBrowser({ input, tree, grid, detail }, registry, onPick) {
   let filter = null; // {source, category, subcategory}
@@ -47,13 +47,25 @@ export function attachBrowser({ input, tree, grid, detail }, registry, onPick) {
     grid.scrollTop = 0;
   }
 
+  // The grid renders in pages, adding the next one as the user scrolls near the bottom.
+  let shown = [];
+  function more() {
+    grid.append(...shown.slice(grid.childElementCount, grid.childElementCount + PAGE_CELLS).map(cell));
+  }
+  grid.addEventListener('scroll', () => {
+    if (grid.scrollTop + grid.clientHeight > grid.scrollHeight - 200) more();
+  }, { passive: true });
+
   function show() {
     const q = input.value.trim();
-    let list = q ? registry.search(q, MAX_CELLS)
+    let list = q ? registry.search(q, Infinity)
       : filter ? registry.all.filter(g => g.sourceLabel === filter.sourceLabel &&
         (!filter.category || g.category === filter.category) && (!filter.subcategory || g.subcategory === filter.subcategory))
       : registry.all;
-    grid.replaceChildren(...list.slice(0, MAX_CELLS).map(cell));
+    shown = list;
+    grid.replaceChildren();
+    grid.scrollTop = 0;
+    more();
   }
 
   function cell(g) {
