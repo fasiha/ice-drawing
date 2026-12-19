@@ -97,6 +97,9 @@ For proper nouns that no icon set has (the Blue Sky with a White Sun, the Imperi
 
 **Candidates** (not yet imported; verify each licence): Blue Sky with a White Sun is done. Kuomintang party emblem (`File:Emblem of the Kuomintang.svg`), flag of the ROC, Imperial Japanese flag and Rising Sun Flag, Manchukuo, Wang Jingwei regime, flags of Nazi Germany / USSR / Imperial Russia / Qing dragon flag (consider context; the book itself uses logos), Allied flags. Historical borders as shapes: Natural Earth has none; Wikimedia has some historical maps but check each licence.
 
+## Attribution file
+`sources/ATTRIBUTION.md` is maintained by hand; no import script writes it. When adding an icon set (or changing one's licence or author), update its row there.
+
 ## Country outlines (Natural Earth)
 Source `countries`, built by `scripts/import_naturalearth.py` (242 outlines, public domain, from Natural Earth 1:50m `admin_0_countries`; downloaded once into `sources/.cache/`). Ids are `country-<slug>`, e.g. `{country-taiwan}`, `{country-china}`, `{country-japan}`. Keywords include ISO codes, continent, and Chinese and Japanese names.
 - Single-colour masks; equirectangular scaled by cos(latitude) per country, so outlines are recognisable but not area-comparable. Overseas pieces far from the main landmass (French Guiana, Réunion, etc.) are dropped; the USA keeps Alaska and Hawaii (so its outline is small and wide); see `FAR` in the script.

@@ -4,8 +4,8 @@
 Usage: uv run python scripts/import_sources.py [set ...]
 Sets: mdi openmoji game-icons ph tabler healthicons aiga maki temaki fa7-solid  (default: all)
 Idempotent. Downloads go to sources/.cache/ (reused if present). Needs `npm` and network.
-Writes sources/<set>/svg/*.svg + sources/<set>/index.jsonl, updates data/sources.json
-and sources/ATTRIBUTION.md.
+Writes sources/<set>/svg/*.svg + sources/<set>/index.jsonl, updates data/sources.json.
+Does not touch sources/ATTRIBUTION.md: that file is maintained by hand.
 """
 import json, re, urllib.error, shutil, subprocess, sys, tarfile, time, urllib.parse, urllib.request
 from pathlib import Path
@@ -16,26 +16,16 @@ CACHE = SRC / ".cache"
 UA = "glyph-composer-icon-import/0.1 (open-source icon import script)"
 
 SETS = {
- "mdi": dict(label="Material Design Icons", license="Apache-2.0", author="Pictogrammers contributors",
-             link="https://pictogrammers.com/library/mdi/", licurl="https://www.apache.org/licenses/LICENSE-2.0"),
- "openmoji": dict(label="OpenMoji", license="CC BY-SA 4.0", author="OpenMoji contributors (HfG Schwäbisch Gmünd)",
-             link="https://openmoji.org", licurl="https://creativecommons.org/licenses/by-sa/4.0/"),
- "game-icons": dict(label="Game-icons.net", license="CC BY 3.0", author="Lorc, Delapouite & other game-icons.net contributors",
-             link="https://game-icons.net", licurl="https://creativecommons.org/licenses/by/3.0/"),
- "ph": dict(label="Phosphor Icons (regular, fill)", license="MIT", author="Phosphor Icons",
-             link="https://phosphoricons.com", licurl="https://github.com/phosphor-icons/core/blob/main/LICENSE"),
- "tabler": dict(label="Tabler Icons (outline, filled)", license="MIT", author="Paweł Kuna",
-             link="https://tabler.io/icons", licurl="https://github.com/tabler/tabler-icons/blob/master/LICENSE"),
- "healthicons": dict(label="Health Icons", license="MIT", author="Resolve to Save Lives / Health Icons contributors",
-             link="https://healthicons.org", licurl="https://github.com/resolvetosavelives/healthicons/blob/main/LICENSE"),
- "aiga": dict(label="AIGA/DOT symbol signs", license="Public domain", author="AIGA / U.S. Department of Transportation",
-             link="https://commons.wikimedia.org/wiki/Category:AIGA_symbol_signs", licurl=""),
- "maki": dict(label="Maki (Mapbox)", license="CC0-1.0", author="Mapbox",
-             link="https://labs.mapbox.com/maki-icons/", licurl="https://creativecommons.org/publicdomain/zero/1.0/"),
- "temaki": dict(label="Temaki", license="CC0-1.0", author="Bryan Housel / Temaki contributors",
-             link="https://github.com/rapideditor/temaki", licurl="https://creativecommons.org/publicdomain/zero/1.0/"),
- "fa7-solid": dict(label="Font Awesome 7 Free (solid)", license="CC BY 4.0", author="Fonticons, Inc. / Dave Gandy",
-             link="https://fontawesome.com", licurl="https://creativecommons.org/licenses/by/4.0/"),
+ "mdi": dict(label="Material Design Icons", license="Apache-2.0"),
+ "openmoji": dict(label="OpenMoji", license="CC BY-SA 4.0"),
+ "game-icons": dict(label="Game-icons.net", license="CC BY 3.0"),
+ "ph": dict(label="Phosphor Icons (regular, fill)", license="MIT"),
+ "tabler": dict(label="Tabler Icons (outline, filled)", license="MIT"),
+ "healthicons": dict(label="Health Icons", license="MIT"),
+ "aiga": dict(label="AIGA/DOT symbol signs", license="Public domain"),
+ "maki": dict(label="Maki (Mapbox)", license="CC0-1.0"),
+ "temaki": dict(label="Temaki", license="CC0-1.0"),
+ "fa7-solid": dict(label="Font Awesome 7 Free (solid)", license="CC BY 4.0"),
 }
 ICONIFY = {"game-icons": "game-icons", "ph": "ph", "tabler": "tabler", "healthicons": "healthicons",
            "maki": "maki", "temaki": "temaki", "fa7-solid": "fa7-solid"}
@@ -372,31 +362,13 @@ def update_sources_json():
     p.write_text("[\n" + ",\n".join(" " + json.dumps(s, ensure_ascii=False) for s in cur) + "\n]\n", encoding="utf-8")
 
 
-def write_attribution():
-    L = ["# Attribution", "",
-         "Icons imported by `scripts/import_sources.py`. CC BY / CC BY-SA sets require attribution (below);",
-         "OpenMoji is CC BY-SA 4.0 (share-alike: derivatives of its graphics stay CC BY-SA 4.0).", "",
-         "| Set | Licence | Author | Link |", "|---|---|---|---|"]
-    for sid, m in SETS.items():
-        lic = f"[{m['license']}]({m['licurl']})" if m["licurl"] else m["license"]
-        L.append(f"| {m['label']} (`{sid}`) | {lic} | {m['author']} | <{m['link']}> |")
-    L += ["", "Notes:", "- Material Design Icons: each record's `author` is the individual icon author from `meta.json`.",
-          "- OpenMoji: each record's `author` is the per-emoji author from `openmoji.json`. © OpenMoji contributors, https://openmoji.org/ .",
-          "- Game-icons.net: each record's `author` is the icon's author (directory in https://github.com/game-icons/icons); "
-          "icons are CC BY 3.0, credit the author and link to https://game-icons.net .",
-          "- AIGA/DOT symbol signs: from Wikimedia Commons, Category:AIGA symbol signs (public domain / CC0 files only; "
-          "others in the category, e.g. CC BY 2.5, were skipped).",
-          "- Phosphor, Tabler, Health Icons: MIT; Maki, Temaki: CC0. Iconify JSON packages (`@iconify-json/*`) were used as the source.", ""]
-    (SRC / "ATTRIBUTION.md").write_text("\n".join(L), encoding="utf-8")
-
-
 def main():
     want = sys.argv[1:] or list(IMPORTERS)
     for w in want:
         if w not in IMPORTERS: sys.exit(f"unknown set {w}; choose from {list(IMPORTERS)}")
     for w in want:
         IMPORTERS[w]()
-    update_sources_json(); write_attribution()
+    update_sources_json()
 
 
 if __name__ == "__main__":

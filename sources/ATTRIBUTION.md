@@ -1,6 +1,6 @@
 # Attribution
 
-Icons imported by `scripts/import_sources.py`. CC BY / CC BY-SA sets require attribution (below);
+Maintained by hand. CC BY / CC BY-SA sets require attribution (below);
 OpenMoji is CC BY-SA 4.0 (share-alike: derivatives of its graphics stay CC BY-SA 4.0).
 
 | Set | Licence | Author | Link |
