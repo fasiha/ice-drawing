@@ -24,6 +24,10 @@ OpenMoji is CC BY-SA 4.0 (share-alike: derivatives of its graphics stay CC BY-SA
 | Noun Project: Recession (local only, not published) | Noun Project licence, owner only | Andre Buand | <https://thenounproject.com/browse/collection-icon/recession-285553/> |
 | Noun Project: Economic Crisis (local only, not published) | Noun Project licence, owner only | Humam | <https://thenounproject.com/browse/collection-icon/economic-crisis-solid-293878/> |
 | Noun Project: Backpack (local only, not published) | Noun Project licence, owner only | agnesID | <https://thenounproject.com/browse/collection-icon/backpack-183592/> |
+| Noun Project: Business meeting (`custom`, `business-meeting-solid`) | Noun Project Pro licence | iconixar | <https://thenounproject.com/icon/4290259/> |
+| Noun Project: Homeless (`custom`, `homeless`) | Noun Project licence | Izwar Muis | <https://thenounproject.com/icon/7249043/> |
+| Noun Project: Piggy bank (`custom`, `piggy-bank-solid`) | Noun Project licence | Humam | <https://thenounproject.com/icon/8335864/> |
+| Noun Project: Poverty (`custom`, `poverty`) | Noun Project licence | Izwar Muis | <https://thenounproject.com/icon/7249028/> |
 
 Notes:
 - Material Design Icons: each record's `author` is the individual icon author from `meta.json`.

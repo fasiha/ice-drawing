@@ -95,7 +95,7 @@ a record has `multicolor: true`.
 
 The project's own code and glyphs carry no licence. Icon sets keep their own licences, including
 CC BY (Game-icons.net) and CC BY-SA 4.0 (OpenMoji): see [sources/ATTRIBUTION.md](sources/ATTRIBUTION.md) and
-[credits.html](credits.html). Not included for now: Noun Project icons.
+[credits.html](credits.html). Noun Project icons are not included, apart from a few in `custom.json`, each credited to its artist.
 
 Logos (apps, social media, organisations) are included on purpose, since stories need them. They are trademarks
 of their owners, not freely licensed; each record notes its source. Add them under category `Logos` in `custom.json`.
