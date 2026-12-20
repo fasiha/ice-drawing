@@ -132,6 +132,12 @@ def imp_mdi():
     write_set("mdi", recs, svgs)
 
 
+def only_dark(svg):
+    """True if the art uses nothing but black/dark grey, so it should follow the text colour."""
+    cols = re.findall(r'(?:fill|stroke)(?:="|:)\s*([^";]+)', svg)
+    return {c.strip().lower() for c in cols} <= {"none", "#000", "#000000", "black", "#3f3f3f", "currentcolor"}
+
+
 def imp_openmoji():
     p = npm_pkg("openmoji")
     data = json.load(open(p / "data" / "openmoji.json"))
@@ -152,9 +158,10 @@ def imp_openmoji():
                       subcategory=e["subgroups"], unicode=uni, license="CC BY-SA 4.0",
                       author=e.get("openmoji_author") or "OpenMoji")
         if fc.exists():
-            recs.append(dict(id=base, multicolor=True, **common)); svgs[base] = fc.read_text(encoding="utf-8")
+            svgs[base] = fc.read_text(encoding="utf-8")
+            recs.append(dict(id=base, **({} if only_dark(svgs[base]) else {"multicolor": True}), **common))
         if fb.exists():
-            recs.append(dict(id=base + "-black", **{**common, "name": common["name"] + " (black)"}))
+            recs.append(dict(id=base + "-black", **{**common, "name": common["name"] + " (outline)"}))
             svgs[base + "-black"] = fb.read_text(encoding="utf-8")
     write_set("openmoji", recs, svgs)
 
