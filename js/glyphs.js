@@ -53,6 +53,13 @@ export class Registry {
       if (s > 0) scored.push([s + (g.char || g.svg ? 0.5 : 0), g]);
     }
     scored.sort((a, b) => b[0] - a[0] || a[1].id.length - b[1].id.length);
+    // Within a score, sources take turns, so one with dozens of "thinking-N" doesn't bury the others.
+    const taken = new Map();
+    for (const x of scored) {
+      const key = `${x[0]} ${x[1].source}`, n = taken.get(key) || 0;
+      taken.set(key, n + 1); x.push(n);
+    }
+    scored.sort((a, b) => b[0] - a[0] || a[2] - b[2]);
     return scored.slice(0, limit).map(x => x[1]);
   }
 }
