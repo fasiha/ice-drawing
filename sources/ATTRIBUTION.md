@@ -23,6 +23,7 @@ OpenMoji is CC BY-SA 4.0 (share-alike: derivatives of its graphics stay CC BY-SA
 | Noun Project: People Problem (local only, not published) | Noun Project licence, owner only | Izwar Muis | <https://thenounproject.com/browse/collection-icon/people-problem-243748/> |
 | Noun Project: Recession (local only, not published) | Noun Project licence, owner only | Andre Buand | <https://thenounproject.com/browse/collection-icon/recession-285553/> |
 | Noun Project: Economic Crisis (local only, not published) | Noun Project licence, owner only | Humam | <https://thenounproject.com/browse/collection-icon/economic-crisis-solid-293878/> |
+| Noun Project: Backpack (local only, not published) | Noun Project licence, owner only | agnesID | <https://thenounproject.com/browse/collection-icon/backpack-183592/> |
 
 Notes:
 - Material Design Icons: each record's `author` is the individual icon author from `meta.json`.
