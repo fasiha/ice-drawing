@@ -67,6 +67,7 @@ function normalize(r, src, url) {
     svg: r.svg ? new URL(r.svg, url).href : r.file ? new URL(r.file, url).href : '',
     crop: r.seen?.[0] && src.crops ? new URL(`${src.crops}${r.seen[0].cell}.png`, src.base).href : '',
     multicolor: !!r.multicolor,
+    author: r.author || '', license: r.license || '', sourceUrl: r.source_url || '',
     kind: r.source_kind || (r.svg || r.file ? 'svg' : 'char'),
   };
   g.hay = [g.id, g.name, g.description, ...keywords, g.category, g.subcategory].join(' ').toLowerCase();

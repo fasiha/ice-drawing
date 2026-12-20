@@ -4,6 +4,7 @@ import { renderTokens } from './render.js';
 import { attachComplete } from './complete.js';
 import { attachBrowser } from './browser.js';
 import { attachLayout, isTabbed, keepsFocusOnPick } from './layout.js';
+import { renderCredits } from './credits.js';
 import { decode, syncToUrl, isReading } from './share.js';
 
 const $ = id => document.getElementById(id);
@@ -29,7 +30,8 @@ status.title = registry.sources.map(s => s.label).join('\n') + `\nloaded in ${Ma
 const syncUrl = syncToUrl(() => editor.value, () => document.body.classList.contains('reading'));
 
 function refresh() {
-  preview.replaceChildren(renderTokens(tokenize(editor.value), registry));
+  const tokens = tokenize(editor.value);
+  preview.replaceChildren(renderTokens(tokens, registry), renderCredits(tokens, registry));
   localStorage.setItem(STORE, editor.value);
   syncUrl();
 }
@@ -86,6 +88,7 @@ const setReading = on => {
 };
 setReading(isReading(location.hash));
 $('btn-read').addEventListener('click', () => setReading(!document.body.classList.contains('reading')));
+$('btn-print').addEventListener('click', () => print());
 $('btn-help').addEventListener('click', e => {
   const h = $('help'); h.hidden = !h.hidden; e.target.setAttribute('aria-expanded', !h.hidden);
 });

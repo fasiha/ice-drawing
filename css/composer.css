@@ -148,3 +148,25 @@ body.no-browser :is(.browser, #split-b) { display: none; }
 body.reading :is(.editor-wrap, .browser, .help, .split, .tabs, #btn-browser) { display: none !important; }
 body.reading .layout { grid-template: "preview" minmax(0, 1fr) / minmax(0, 1fr) !important; }
 body.reading .preview { max-width: 60em; width: 100%; margin: 0 auto; }
+
+/* Acknowledgements under the text (credits.js): reading mode and print only. */
+.credits { display: none; margin-top: 3em; padding-top: 0.8em; border-top: 1px solid var(--line); color: var(--mute); font: 12px/1.5 system-ui, sans-serif; white-space: normal; word-break: normal; overflow-wrap: anywhere; }
+.credits p, .credits ul { margin: 0; }
+.credits ul { padding-left: 1.2em; }
+.preview .credits a { color: inherit; }
+.credits:empty { display: none !important; }
+body.reading .credits { display: block; }
+
+/* Print / save as PDF: just the text and its acknowledgements, always in light colours. */
+@media print {
+  :root { --bg: #fff; --panel: #fff; --fg: #000; --mute: #555; --line: #ccc; --acc: #1d46a8; --warn: #c2410c; }
+  @page { margin: 16mm; }
+  html, body { height: auto; }
+  body { display: block; position: static; overflow: visible; }  /* paper is narrow enough to match the phone rules */
+  body :is(.bar, .help, .editor-wrap, .browser, .split, .tabs) { display: none !important; }
+  body .layout { display: block !important; }
+  body .preview { overflow: visible; max-width: none; padding: 0; print-color-adjust: exact; -webkit-print-color-adjust: exact; }  /* SVG glyphs are masked backgrounds */
+  .preview .g, .preview ruby, .credits li { break-inside: avoid; }
+  .credits { display: block; }
+  .credits li > a:first-child::after { content: " <" attr(href) ">"; }
+}
