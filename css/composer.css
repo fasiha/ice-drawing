@@ -146,8 +146,11 @@ body.no-browser :is(.browser, #split-b) { display: none; }
 }
 
 body.reading :is(.editor-wrap, .browser, .help, .split, .tabs, #btn-browser) { display: none !important; }
-body.reading .layout { grid-template: "preview" minmax(0, 1fr) / minmax(0, 1fr) !important; }
-body.reading .preview { max-width: 60em; width: 100%; margin: 0 auto; }
+/* Reading mode scrolls the whole page, not the preview box, so iOS Safari's "Full Page" screenshot gets everything. */
+html:has(> body.reading) { height: auto; }
+body.reading { display: block; position: static; height: auto; min-height: 100dvh; overflow: visible; }
+body.reading .layout { display: block; }
+body.reading .preview { overflow: visible; max-width: 60em; margin: 0 auto; }
 
 /* Acknowledgements under the text (credits.js): reading mode and print only. */
 .credits { display: none; margin-top: 3em; padding-top: 0.8em; border-top: 1px solid var(--line); color: var(--mute); font: 12px/1.5 system-ui, sans-serif; white-space: normal; word-break: normal; overflow-wrap: anywhere; }
