@@ -60,6 +60,8 @@ export function renderTokens(tokens, registry, { fullwidth = true } = {}) {
     const box = document.createElement('span'); box.className = 'g';
     box.title = `{${t.spec}}  ${glyphs.map(g => g.name).join(' + ')}`;
     if (m.unknown.length) { box.classList.add('badmod'); box.title += `\nunknown modifiers: ${m.unknown.join(' ')}`; }
+    // Always last, since the spec only names the source when it was needed to disambiguate.
+    box.title += ` (From: ${[...new Set(glyphs.map(g => g.source))].join(' + ')})`;
     const tf = [...m.transforms]; if (m.scale !== 1) tf.unshift(`scale(${m.scale})`);
     if (tf.length) box.style.transform = tf.join(' ');
     if (m.scale !== 1) box.style.margin = `0 ${(m.scale - 1) / 2}em`;
