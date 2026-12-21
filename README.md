@@ -2,7 +2,7 @@
 
 ## Just want to use it?
 
-Open **<https://fasiha.github.io/ice-drawing>** and start writing. There is nothing to install.
+Open **<https://ice-drawing.github.io>** and start writing. There is nothing to install.
 
 1. Type in the box. To add a picture, type `{` and a word (like `{ice` or `{heart`) and pick from the
    suggestions, or click any glyph in the browser
