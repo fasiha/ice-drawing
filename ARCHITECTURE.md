@@ -24,6 +24,12 @@ upstream artwork hard-codes.
   `fill`, `stroke` and `stop-color` (attributes, `style`, `<style>`) rewritten to `currentColor`, and ids
   prefixed so icons can't clash. This keeps the mask's semantics (only alpha matters) while avoiding the
   mask. The mask shows until the inline copy has loaded.
+  Exception: SVGs that make their own alpha with a filter (AIGA, via `scripts/aiga_mask.py`: luminance to
+  alpha over a white backdrop) keep their colours and get one more filter that floods the result with
+  `currentColor`. Recolouring them would paint the backdrop and the cut-outs solid. Without a `viewBox`, one is
+  made from `width`/`height` with units converted (pt, mm…) to CSS px.
+  Checked by rendering all ~44.5k monochrome SVGs both ways in Chromium and diffing alpha: apart from
+  antialiasing, the only real differences were AIGA (fixed as above).
   *Why:* iOS Safari's "Full Page" screenshot (PNG and PDF) ignores CSS masks, drawing a solid square with the
   icon's black artwork on top. Live Safari is fine; only the export breaks.
 - `multicolor: true` records are plain `<img>`s and are never recoloured.

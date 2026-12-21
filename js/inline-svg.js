@@ -24,25 +24,42 @@ export function prepareSvg(text) {
   const fixRefs = v => ids.size ? v.replace(/url\(\s*(['"]?)#([^'")]+)\1\s*\)/g,
     (all, q, id) => ids.has(id) ? `url(#${prefix}${id})` : all) : v;
 
+  // Artwork that builds its own alpha with a filter (AIGA: a luminance-to-alpha filter over a white backdrop, see
+  // scripts/aiga_mask.py) must keep its colours, or the backdrop and cut-outs would be painted solid. Instead the
+  // finished alpha is filled with currentColor by one more filter, which is exactly what the mask did.
+  const filtered = !!svg.querySelector('filter');
+
   for (const el of [svg, ...svg.querySelectorAll('*')]) {
     for (const a of [...el.attributes]) {
       const n = a.name.toLowerCase();
       if (n.startsWith('on')) { el.removeAttribute(a.name); continue; }
       let v = a.value;
-      if (PAINT.includes(n) && !keep(v)) v = 'currentColor';
+      if (filtered) { /* keep paints */ }
+      else if (PAINT.includes(n) && !keep(v)) v = 'currentColor';
       else if (n === 'style') v = recolourCss(v);
       else if ((n === 'href' || n === 'xlink:href') && v.startsWith('#') && ids.has(v.slice(1))) v = '#' + prefix + v.slice(1);
       v = fixRefs(v);
       if (v !== a.value) el.setAttribute(a.name, v);
     }
-    if (el.nodeName === 'style') el.textContent = fixRefs(recolourCss(el.textContent));
+    if (el.nodeName === 'style') el.textContent = fixRefs(filtered ? el.textContent : recolourCss(el.textContent));
   }
-  // Unpainted shapes default to black fill: make that currentColor too.
-  if (!svg.hasAttribute('fill')) svg.setAttribute('fill', 'currentColor');
+  if (filtered) {
+    const NS = 'http://www.w3.org/2000/svg', mk = (tag, attrs) => {
+      const e = doc.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); return e;
+    };
+    const f = mk('filter', { id: prefix + 'tint', x: '-50%', y: '-50%', width: '200%', height: '200%', 'color-interpolation-filters': 'sRGB' });
+    f.append(mk('feFlood', { 'flood-color': 'currentColor' }), mk('feComposite', { in2: 'SourceGraphic', operator: 'in' }));
+    const g = mk('g', { filter: `url(#${prefix}tint)` });
+    g.append(...[...svg.childNodes].filter(n => n.nodeName !== 'defs' && n.nodeName !== 'style'));
+    svg.append(f, g);
+  } else if (!svg.hasAttribute('fill')) svg.setAttribute('fill', 'currentColor');  // unpainted shapes default to black
 
   // Fit the 1em box like the mask did (centred, contained).
   if (!svg.hasAttribute('viewBox')) {
-    const w = parseFloat(svg.getAttribute('width')), h = parseFloat(svg.getAttribute('height'));
+    // Without a viewBox, user units are CSS px, so "1036pt" spans 1036 × 4/3 units.
+    const UNIT = { '': 1, px: 1, pt: 4 / 3, pc: 16, mm: 96 / 25.4, cm: 96 / 2.54, in: 96 };
+    const len = a => { const m = /^\s*([\d.]+)\s*([a-z]*)\s*$/i.exec(svg.getAttribute(a) || ''); return m ? m[1] * (UNIT[m[2].toLowerCase()] ?? NaN) : NaN; };
+    const w = len('width'), h = len('height');
     if (w > 0 && h > 0) svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
   }
   svg.setAttribute('width', '100%'); svg.setAttribute('height', '100%');
