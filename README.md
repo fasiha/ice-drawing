@@ -122,9 +122,19 @@ DevTools network throttling (or `--kbps` to slow every response).
 
 ## Licences
 
-The project's own code and glyphs carry no licence. Icon sets keep their own licences, including
-CC BY (Game-icons.net) and CC BY-SA 4.0 (OpenMoji): see [sources/ATTRIBUTION.md](sources/ATTRIBUTION.md) and
-[credits.html](credits.html). Noun Project icons are not included, apart from a few in `custom.json`, each credited to its artist.
+The project's own code and glyphs are released into the public domain (see
+[UNLICENSE](./UNLICENSE)), but do note the AI disclosure below.
+
+Icon sets keep their own licences, including CC BY (Game-icons.net) and CC BY-SA 4.0
+(OpenMoji): see [sources/ATTRIBUTION.md](sources/ATTRIBUTION.md) and
+[credits.html](credits.html). Noun Project icons are not included, apart from a few in
+`custom.json`, each credited to its artist.
 
 Logos (apps, social media, organisations) are included on purpose, since stories need them. They are trademarks
 of their owners, not freely licensed; each record notes its source. Add them under category `Logos` in `custom.json`.
+
+## AI Disclosure
+
+The _code_ for this web app (JavaScript, HTML, Python, etc.) was written using Claude Code (Haiku/Sonnet/Opus 5.5).
+
+AI was _not_ used to produce any artwork.
