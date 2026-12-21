@@ -54,8 +54,10 @@ export function renderTokens(tokens, registry, { fullwidth = true } = {}) {
     if (t.type === 'text') { add(fullwidth && !inRt ? toFullwidth(t.text) : t.text); continue; }
     const glyphs = t.ids.map(id => registry.get(id));
     if (!glyphs.length || glyphs.some(g => !g)) {
-      const u = document.createElement('span'); u.className = 'unknown'; u.textContent = `{${t.spec}}`;
-      u.title = 'Unknown glyph id'; add(u); continue;
+      // While glyph sets are still arriving, a missing id may just not be loaded yet: show it quietly.
+      const u = document.createElement('span'); u.className = registry.loading ? 'unknown pending' : 'unknown';
+      u.textContent = `{${t.spec}}`;
+      u.title = registry.loading ? 'Loading glyphs…' : 'Unknown glyph id'; add(u); continue;
     }
     const m = readMods(t.mods);
     const box = document.createElement('span'); box.className = 'g';

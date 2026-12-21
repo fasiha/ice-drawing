@@ -1,4 +1,4 @@
-// "Loading glyphs: N of M" in a corner, for any glyph download we can watch (inline SVGs for the story, bundles
+// "Loading glyphs N/M" in the top bar (#glyph-progress), for any glyph download we can watch (inline SVGs for the story, bundles
 // and SVG files for the browser grid). Shows only after a short delay, so cached or local loads never flash it.
 // Counts reset once everything has arrived.
 
@@ -6,12 +6,11 @@ const DELAY = 300;
 let done = 0, total = 0, timer = 0, el = null;
 
 function render() {
-  if (!el) {
-    el = document.createElement('div'); el.className = 'glyph-progress';
-    el.setAttribute('role', 'status'); el.setAttribute('aria-live', 'polite');
-    document.body.append(el);
-  }
-  el.textContent = `Loading glyphs: ${done} of ${total}`;
+  el ??= document.getElementById('glyph-progress');
+  if (!el) return;
+  // On phones the words are hidden by CSS and only N/M shows.
+  el.innerHTML = `<span class="words">Loading glyphs </span>${done}/${total}`;
+  el.title = `Loading glyphs: ${done} of ${total}`;
   el.hidden = false;
 }
 

@@ -58,6 +58,7 @@ body.no-browser :is(.browser, #split-b) { display: none; }
 .preview .img img, .pv .img img, .cell .img img { width: 1em; height: 1em; display: block; }
 .preview .crop img, .pv .crop img { height: 1em; max-width: 1.6em; object-fit: contain; background: #fff; border-radius: 2px; }
 .preview .unknown { color: var(--warn); font-size: 0.4em; font-family: ui-monospace, monospace; border: 1px dashed var(--warn); border-radius: 4px; padding: 0 3px; vertical-align: middle; }
+.preview .unknown.pending { color: var(--mute); border-color: var(--line); }
 .preview .g.badmod { outline: 1px dashed var(--warn); }
 
 .complete { position: absolute; z-index: 5; margin: 0; padding: 4px; list-style: none; width: min(340px, 100% - 8px); max-height: 320px; overflow: auto; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 6px 24px rgb(0 0 0 / .14); }
@@ -109,6 +110,8 @@ body.no-browser :is(.browser, #split-b) { display: none; }
   body { position: fixed; top: var(--vvt, 0); left: 0; right: 0; }  /* stops iOS scrolling the page under the keyboard */
   .bar { flex-wrap: nowrap; gap: 10px; padding: 6px 10px; white-space: nowrap; }
   .bar h1, .bar .status, #btn-browser { display: none; }
+  .glyph-progress { flex: none; }
+  .glyph-progress .words { display: none; }
   .bar label { flex: 1; min-width: 0; }
   .bar input { flex: 1; min-width: 40px; max-width: 160px; }
   .help { max-height: 40vh; overflow: auto; }
@@ -176,6 +179,8 @@ body.reading .credits { display: block; }
   .credits li > a:first-child::after { content: " <" attr(href) ">"; }
 }
 
-/* "Loading glyphs: N of M" (js/progress.js) */
-.glyph-progress { position: fixed; right: 10px; bottom: 10px; z-index: 20; padding: 4px 10px; font-size: 12px; color: var(--mute); background: var(--panel); border: 1px solid var(--line); border-radius: 99px; box-shadow: 0 2px 8px rgb(0 0 0 / .1); pointer-events: none; }
+/* "Loading glyphs N/M" in the top bar (js/progress.js), just left of the glyph count */
+.glyph-progress { margin-left: auto; padding: 2px 9px; font-size: 12px; font-weight: 600; color: var(--acc); border: 1px solid var(--acc); border-radius: 99px; }
+.glyph-progress[hidden] { display: none; }
+.glyph-progress:not([hidden]) + .status { margin-left: 0; }
 @media print { .glyph-progress { display: none !important; } }

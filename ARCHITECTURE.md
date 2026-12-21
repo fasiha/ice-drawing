@@ -29,8 +29,8 @@ page of the grid is a contiguous run of one to three shards. Search results are 
 the rest load file by file. The grid draws every SVG from a `blob:` URL, whether it came from a shard or its
 own file.
 
-Any glyph download the app can watch (shards, grid files, the story's inline SVGs) feeds a "Loading glyphs: N
-of M" badge in the corner (`js/progress.js`), shown only after 300 ms so local or cached loads never flash it.
+Any glyph download the app can watch (shards, grid files, the story's inline SVGs) feeds a "Loading glyphs N/M"
+badge in the top bar (`js/progress.js`), shown only after 300 ms so local or cached loads never flash it.
 
 Both outputs are gitignored. Without `data/bundles.json` (e.g. `python3 -m http.server` on a fresh checkout)
 everything loads file by file. To try bundles locally, run the script; `--clean` removes them. `python3 scripts/serve_pages.py` builds them

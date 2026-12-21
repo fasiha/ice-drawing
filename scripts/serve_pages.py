@@ -6,15 +6,19 @@
 - Sends Cache-Control: max-age=600 plus ETag/Last-Modified, like Pages, so reloads revalidate after 10 minutes.
 - Hides gitignored files (e.g. sources/nounproject), which a Pages deploy doesn't have.
 
-Usage: python3 scripts/serve_pages.py [port]   (default 8001, so it can run beside http.server on 8000)
+Usage: python3 scripts/serve_pages.py [port] [--kbps N]
+  port defaults to 8001, so it can run beside http.server on 8000.
+  --kbps N delays each response as if it came over an N kbit/s link (plus 150 ms latency), to simulate a slow
+  network for tools without DevTools throttling. Requests run in parallel, so it's optimistic for many files.
 Stop it, then run `python3 scripts/bundle_svgs.py --clean` to go back to plain file-by-file loading.
 """
-import gzip, hashlib, mimetypes, os, subprocess, sys
+import gzip, hashlib, mimetypes, subprocess, sys, time
 from email.utils import formatdate
 from functools import lru_cache
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
+KBPS = 0
 ROOT = Path(__file__).resolve().parent.parent
 GZIP_TYPES = ("text/", "application/javascript", "application/json", "image/svg+xml")
 mimetypes.add_type("application/json", ".jsonl")
@@ -57,13 +61,17 @@ class Handler(SimpleHTTPRequestHandler):
         self.send_header("Cache-Control", "max-age=600")
         self.send_header("ETag", etag)
         self.send_header("Last-Modified", formatdate(st.st_mtime, usegmt=True))
+        if KBPS: time.sleep(0.15 + len(body) * 8 / (KBPS * 1000))
         self.end_headers()
         from io import BytesIO
         return BytesIO(body)
 
 
 if __name__ == "__main__":
-    port = int(sys.argv[1]) if len(sys.argv) > 1 else 8001
+    args = sys.argv[1:]
+    KBPS = float(args.pop(args.index("--kbps") + 1)) if "--kbps" in args else 0
+    if "--kbps" in args: args.remove("--kbps")
+    port = int(args[0]) if args else 8001
     subprocess.run([sys.executable, str(ROOT / "scripts/bundle_svgs.py"), "--pages"], check=True)
     print(f"Serving like GitHub Pages at http://localhost:{port}/")
     ThreadingHTTPServer(("", port), Handler).serve_forever()

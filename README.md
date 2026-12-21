@@ -13,7 +13,7 @@ Open **<https://fasiha.github.io/ice-drawing>** and start writing. There is noth
    address, so anyone who opens it sees exactly what you wrote. Nothing is sent to a server or saved anywhere else.
 4. Press **Reading mode** to hide the editor and glyph browser and show only the text. The address then ends in
    `&read`, so a link copied in this mode opens as a clean reading page for your reader.
-5. Press **Print** (or your browser's print command) for paper or a PDF of just the text. Reading mode and print
+5. Use your browser's print command for paper or a PDF of just the text. Reading mode and print
    both end with acknowledgements for the glyph sets the text uses.
 
 ### How to write

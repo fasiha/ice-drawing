@@ -30,8 +30,9 @@ export function attachBrowser({ input, tree, grid, detail }, registry, onPick) {
 
   // A set or category lists its glyphs in tree order (category, then subcategory, each in order of first
   // appearance), not file order, so every view is one contiguous run, matching scripts/bundle_svgs.py's shards.
-  const treeRank = new Map();
-  {
+  let treeRank = new Map();
+  function rankTree() {
+    treeRank = new Map();
     const cats = new Map();  // "source\0category" -> [category index, Map(subcategory -> index)]
     const rank = [];
     registry.all.forEach((g, i) => {
@@ -44,8 +45,6 @@ export function attachBrowser({ input, tree, grid, detail }, registry, onPick) {
     rank.sort((a, b) => a[0] - b[0] || a[1] - b[1] || a[2] - b[2]).forEach((x, i) => treeRank.set(x[3], i));
   }
 
-  // Three levels, like the macOS Character Viewer: source › category › subcategory.
-  // Only the path to the current selection is expanded.
   function buildTree() {
     const by = new Map();
     for (const g of registry.all) {
@@ -145,5 +144,14 @@ export function attachBrowser({ input, tree, grid, detail }, registry, onPick) {
   }
 
   input.addEventListener('input', show);
-  buildTree(); show();
+  rankTree(); buildTree(); show();
+  // Glyph sets arrive in the background: refresh the tree, and the grid unless the user has scrolled into it.
+  let pending = 0;
+  registry.addEventListener('change', () => {
+    if (pending) return;
+    pending = requestAnimationFrame(() => {
+      pending = 0; rankTree(); buildTree();
+      if (grid.scrollTop < 50) show();
+    });
+  });
 }

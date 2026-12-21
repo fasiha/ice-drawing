@@ -23,9 +23,16 @@ const SAMPLE = `{human-greeting}!
 <ruby>{link-check}<rt>URL</rt></ruby>={tabler/share}{share-2}{share-3}`;
 
 const t0 = performance.now();
+// The page works as soon as the manifests are in; glyph sets arrive in the background and each one re-renders
+// the story, so a shared link shows its glyphs as their sets load instead of after all of them.
 const registry = await new Registry().load('data/sources.json');
-status.textContent = `${registry.all.length.toLocaleString()} glyphs · ${registry.sources.length} sources`;
-status.title = registry.sources.map(s => s.label).join('\n') + `\nloaded in ${Math.round(performance.now() - t0)} ms`;
+function showStatus() {
+  status.textContent = `${registry.all.length.toLocaleString()} glyphs · ${registry.sources.length} sources` +
+    (registry.loading ? ' (loading…)' : '');
+  status.title = registry.sources.map(s => s.label).join('\n') +
+    (registry.loading ? '' : `\nloaded in ${Math.round(performance.now() - t0)} ms`);
+}
+showStatus();
 
 const syncUrl = syncToUrl(() => editor.value, () => document.body.classList.contains('reading'));
 
@@ -88,7 +95,6 @@ const setReading = on => {
 };
 setReading(isReading(location.hash));
 $('btn-read').addEventListener('click', () => setReading(!document.body.classList.contains('reading')));
-$('btn-print').addEventListener('click', () => print());
 $('btn-help').addEventListener('click', e => {
   const h = $('help'); h.hidden = !h.hidden; e.target.setAttribute('aria-expanded', !h.hidden);
 });
@@ -98,3 +104,9 @@ attachLayout(editor);
 attachBrowser({ input: $('browse-q'), tree: $('browse-tree'), grid: $('browse-grid'), detail: $('browse-detail') },
   registry, g => insertAtCaret(`{${registry.get(g.id) === g ? g.id : `${g.source}/${g.id}`}}`));
 refresh();
+// Re-render as sets arrive, at most once per frame (several can land together).
+let pending = 0;
+registry.addEventListener('change', () => {
+  if (pending) return;
+  pending = requestAnimationFrame(() => { pending = 0; showStatus(); refresh(); });
+});

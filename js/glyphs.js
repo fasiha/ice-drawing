@@ -4,45 +4,48 @@
 // description, keywords|tags, category, subcategory, unicode ("U+1F373 🍳"), char, svg (path relative to
 // the source file), seen [{cell,part}] (Xu Bing crops).
 
-export class Registry {
-  constructor() { this.all = []; this.byKey = new Map(); this.sources = []; }
+// Sources arrive in any order; the registry fires 'change' as each one is added and sets loading = false
+// (and resolves `ready`) when all are in. A bare id still resolves by manifest priority, not arrival order.
+export class Registry extends EventTarget {
+  constructor() { super(); this.all = []; this.byKey = new Map(); this.sources = []; this.loading = true; this.bySource = []; }
 
+  // Resolves once the manifests are read (fast); glyphs then arrive in the background, see `ready`.
   async load(manifestUrl) {
     const base = new URL(manifestUrl, location.href);
     // data/bundles.json only exists when scripts/bundle_svgs.py has run (the Pages deploy); see ARCHITECTURE.md.
     const bundlesUrl = new URL('bundles.json', base);
     const bundlesP = fetch(bundlesUrl).then(r => r.ok ? r.json() : null).catch(() => null);
     const manifest = await (await fetch(base)).json();
-    // Fetch every source in parallel (sequential round trips dominated load time), then add in manifest order
-    // so "first source wins a bare id" still holds.
-    const loaded = await Promise.all(manifest.map(async src => {
+    const bundles = await bundlesP;
+    this.ready = Promise.all(manifest.map(async (src, prio) => {
       const url = new URL(src.url, base);
+      let records;
       try {
         const text = await (await fetch(url)).text();
-        const records = text.trimStart().startsWith('[') ? JSON.parse(text)
+        records = text.trimStart().startsWith('[') ? JSON.parse(text)
           : text.split('\n').filter(l => l.trim()).map(l => JSON.parse(l));
-        return { src, url, records };
-      } catch (e) { console.warn('source failed', src.id, e); return null; }
-    }));
-    const bundles = await bundlesP;
-    for (const l of loaded) {
-      if (!l) continue;
-      l.src.base = base.href; this.sources.push(l.src);
-      const b = bundles?.[l.src.id];
-      l.records.forEach((r, i) => {
-        const g = normalize(r, l.src, l.url), c = b?.of.charCodeAt(i);
+      } catch (e) { console.warn('source failed', src.id, e); return; }
+      src.base = base.href; src.prio = prio;
+      const b = bundles?.[src.id], glyphs = records.map((r, i) => {
+        const g = normalize(r, src, url), c = b?.of.charCodeAt(i);
+        g.prio = prio;
         // The JSON shard holding this glyph's SVG (keys are paths from the site root, i.e. the parent of data/)
         if (g.svg && c >= 0x100) g.shard = { url: new URL(`../${b.urls[c - 0x100]}`, bundlesUrl).href, root: new URL('..', bundlesUrl).href };
-        this.add(g);
+        return g;
       });
-    }
+      this.bySource[prio] = { src, glyphs };
+      for (const g of glyphs) this.index(g);
+      this.sources = this.bySource.filter(Boolean).map(x => x.src);
+      this.all = this.bySource.filter(Boolean).flatMap(x => x.glyphs);
+      this.dispatchEvent(new Event('change'));
+    })).then(() => { this.loading = false; this.dispatchEvent(new Event('change')); return this; });
     return this;
   }
 
-  add(g) {
-    this.all.push(g);
+  index(g) {
     this.byKey.set(`${g.source}/${g.id}`, g);
-    if (!this.byKey.has(g.id)) this.byKey.set(g.id, g); // bare id: first source in the manifest wins
+    const prev = this.byKey.get(g.id);  // bare id: the first source in the manifest wins
+    if (!prev || prev.prio > g.prio) this.byKey.set(g.id, g);
   }
 
   get(key) { return this.byKey.get(key); }
