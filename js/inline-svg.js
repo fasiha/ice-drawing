@@ -4,6 +4,8 @@
 // Recolouring matches the mask exactly: a mask keeps only alpha, so every painted fill, stroke and gradient
 // stop becomes currentColor, and only "none"/"transparent" stay unpainted.
 
+import { track } from './progress.js';
+
 const cache = new Map();  // url -> Promise<string | null>
 let serial = 0;
 
@@ -68,7 +70,7 @@ export function prepareSvg(text) {
 }
 
 function load(url) {
-  if (!cache.has(url)) cache.set(url, fetch(url).then(r => r.ok ? r.text() : null).catch(() => null));
+  if (!cache.has(url)) cache.set(url, track(fetch(url).then(r => r.ok ? r.text() : null).catch(() => null)));
   return cache.get(url);
 }
 

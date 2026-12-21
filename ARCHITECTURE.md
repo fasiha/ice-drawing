@@ -6,12 +6,36 @@ Design decisions for Ice Drawing, and why. Setup and usage are in [README.md](RE
 ## Static app, no build step
 
 Plain ES modules (`js/`) and one stylesheet (`css/composer.css`), served as static files (GitHub Pages). The
-composition lives only in the URL fragment and `localStorage`; nothing is sent to a server.
+composition lives only in the URL fragment and `localStorage`; nothing is sent to a server. The one optional
+build step is the SVG bundles below; the app works the same without them.
 
 ## Glyph registry
 
 `data/sources.json` lists sources in priority order; `js/glyphs.js` loads them all in parallel and indexes
 them. A bare `{id}` resolves to the first source that has it; `{source/id}` picks one explicitly.
+
+## SVG bundles for the glyph browser
+
+Opening a section of the browser shows up to 600 glyphs, each its own SVG file. On GitHub Pages hundreds of
+small uncached requests are slow (seconds each), so the Pages deploy (`.github/workflows/pages.yml`) runs
+`scripts/bundle_svgs.py`, which packs the SVGs into JSON shards of a few hundred glyphs (`bundles/`), plus a
+small index (`data/bundles.json`: one character per record saying which shard has its SVG). Gzipped together, a
+shard is 2 to 5 times smaller than its files gzipped one by one.
+
+Shards follow the browser tree (category, then subcategory, each in order of first appearance) and break at
+section boundaries, and the grid lists a set or category in that same order rather than file order. So any
+page of the grid is a contiguous run of one to three shards. Search results are scattered: a page of them is
+100 cells rather than 600, and a shard is fetched only if it holds at least 8 of them (or is already loaded);
+the rest load file by file. The grid draws every SVG from a `blob:` URL, whether it came from a shard or its
+own file.
+
+Any glyph download the app can watch (shards, grid files, the story's inline SVGs) feeds a "Loading glyphs: N
+of M" badge in the corner (`js/progress.js`), shown only after 300 ms so local or cached loads never flash it.
+
+Both outputs are gitignored. Without `data/bundles.json` (e.g. `python3 -m http.server` on a fresh checkout)
+everything loads file by file. To try bundles locally, run the script; `--clean` removes them. `python3 scripts/serve_pages.py` builds them
+and serves the folder roughly as Pages does (gzip, 10-minute caching, no gitignored files), for throttled tests. Only the
+browser grid uses them: the story preview and autocomplete show few glyphs and fetch them directly.
 
 ## Drawing monochrome SVG glyphs
 

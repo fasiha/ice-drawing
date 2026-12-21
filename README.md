@@ -49,7 +49,7 @@ Unknown glyph names show up in orange so you can spot typos.
 A glyph composer for writing texts made of pictograms, emoji, dingbats, logos, arrows and full-width
 punctuation, in the spirit of Xu Bing's [*Book from the Ground*](https://mitpress.mit.edu/9780262536226/book-from-the-ground/) (you can read a sample chapter at this publisher’s link). Bing 冰 means ice.
 
-Serve this folder statically (GitHub Pages works as is). Locally: `python3 -m http.server`, then open
+Serve this folder statically (see Deployment below). Locally: `python3 -m http.server`, then open
 <http://localhost:8000/>.
 
 ### Source syntax (reference)
@@ -81,7 +81,8 @@ data/sources.json   glyph sources in priority order (first wins a bare id)
 data/custom.json    hand-made glyphs; glyphs/*.svg
 credits.html      human-readable attribution (from sources/ATTRIBUTION.md)
 sources/<name>/   icon sets: index.jsonl + svg/ per set
-scripts/          import_*.py: rebuild sources/ from upstream (needs network; caches in sources/.cache)
+scripts/          import_*.py: rebuild sources/ from upstream (needs network; caches in sources/.cache);
+                  bundle_svgs.py, serve_pages.py: see Deployment
 ```
 
 Adding a source: put files under `sources/<name>/`, write an `index.jsonl` of glyph records
@@ -90,6 +91,20 @@ Adding a source: put files under `sources/<name>/`, write an `index.jsonl` of gl
 
 SVGs are single-colour (painted in `currentColor`, so colour modifiers work) unless a record has
 `multicolor: true`. How and why they are drawn, and other design decisions, are in [ARCHITECTURE.md](ARCHITECTURE.md).
+
+## Deployment
+
+GitHub Pages, deployed by `.github/workflows/pages.yml` on every push to `main` (repository Settings → Pages →
+Source: "GitHub Actions"). The workflow runs `scripts/bundle_svgs.py` and publishes the folder.
+
+- `python3 scripts/bundle_svgs.py` packs the glyph SVGs into JSON shards (`bundles/`, indexed by
+  `data/bundles.json`, both gitignored) so the glyph browser makes a few requests instead of hundreds. The app
+  works without them, file by file. `--pages` leaves out gitignored sources such as Noun Project (as the deploy
+  does); `--clean` removes the bundles. Details in [ARCHITECTURE.md](ARCHITECTURE.md).
+- `python3 scripts/serve_pages.py [port]` builds the bundles (`--pages`) and serves the folder at
+  <http://localhost:8001/> roughly as Pages does: gzip, `Cache-Control: max-age=600` with ETags, and gitignored
+  files hidden. Use it with DevTools network throttling to test loading speed. Afterwards, run
+  `bundle_svgs.py --clean` (or without `--pages`) so `http.server` on port 8000 goes back to how it was.
 
 ## Licences
 

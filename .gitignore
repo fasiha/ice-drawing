@@ -1,3 +1,5 @@
 .DS_Store
 sources/.cache/
 sources/nounproject
+bundles/
+data/bundles.json

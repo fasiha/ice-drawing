@@ -9,6 +9,9 @@ export class Registry {
 
   async load(manifestUrl) {
     const base = new URL(manifestUrl, location.href);
+    // data/bundles.json only exists when scripts/bundle_svgs.py has run (the Pages deploy); see ARCHITECTURE.md.
+    const bundlesUrl = new URL('bundles.json', base);
+    const bundlesP = fetch(bundlesUrl).then(r => r.ok ? r.json() : null).catch(() => null);
     const manifest = await (await fetch(base)).json();
     // Fetch every source in parallel (sequential round trips dominated load time), then add in manifest order
     // so "first source wins a bare id" still holds.
@@ -21,10 +24,17 @@ export class Registry {
         return { src, url, records };
       } catch (e) { console.warn('source failed', src.id, e); return null; }
     }));
+    const bundles = await bundlesP;
     for (const l of loaded) {
       if (!l) continue;
       l.src.base = base.href; this.sources.push(l.src);
-      for (const r of l.records) this.add(normalize(r, l.src, l.url));
+      const b = bundles?.[l.src.id];
+      l.records.forEach((r, i) => {
+        const g = normalize(r, l.src, l.url), c = b?.of.charCodeAt(i);
+        // The JSON shard holding this glyph's SVG (keys are paths from the site root, i.e. the parent of data/)
+        if (g.svg && c >= 0x100) g.shard = { url: new URL(`../${b.urls[c - 0x100]}`, bundlesUrl).href, root: new URL('..', bundlesUrl).href };
+        this.add(g);
+      });
     }
     return this;
   }
