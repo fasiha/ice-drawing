@@ -127,7 +127,7 @@ export function attachBrowser({ input, tree, grid, detail }, registry, onPick) {
     if (g.char || g.svg) { if (art) b.append(layer(g)); }
     else if (g.crop) { const im = new Image(); im.src = g.crop; im.alt = g.name; im.loading = 'lazy'; b.append(im); }
     else { const s = document.createElement('span'); s.className = 'noart'; s.textContent = g.id; b.append(s); }
-    b.onclick = () => onPick(g);
+    b.onclick = e => onPick(g, e.shiftKey);
     b.onmouseenter = b.onfocus = () => describe(g);
     return b;
   }

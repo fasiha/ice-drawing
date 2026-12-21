@@ -6,7 +6,8 @@ Open **<https://fasiha.github.io/ice-drawing>** and start writing. There is noth
 
 1. Type in the box. To add a picture, type `{` and a word (like `{ice` or `{heart`) and pick from the
    suggestions, or click any glyph in the browser
-   (on a phone, tap **Glyphs** to swap the keyboard for it).
+   (on a phone, tap **Glyphs** to swap the keyboard for it). Emoji and Unicode symbols go in as the character
+   itself (🍎, →); hold Shift while picking to write the name (`{apple}`) instead.
 2. Your text appears in the preview. Drag the dividers to resize things, double-click one to reset it, or press
    **Hide glyphs** to make more room.
 3. **To share it, copy the page address from your browser's address bar.** Your whole text is stored inside that
@@ -23,9 +24,11 @@ Glyphs go in curly braces; everything else is ordinary text (letters and punctua
 | Write | You get |
 |---|---|
 | `{heart}` | a glyph, here a heart |
+| `❤️` or `→` | emoji and symbols can be typed or pasted as they are; hover in the preview to see their names |
 | `{heart:red}` | the glyph with a tweak (see "Tweaks" below) |
 | `{prohibited+pile-of-poo}` | glyphs stacked, the first on top of the second |
 | `{apple,apple}` or `{apple,apple,apple}` | a little pile of 2 or 3, the first at lower left |
+| `{❤️:red}` `{🍎,🍎}` | an emoji or symbol character works anywhere a name does |
 | `{openmoji/ice}` | a glyph from a specific set, when two sets use the same name |
 | `{sp}` | a real space (ordinary spaces are ignored, so you can space your source out) |
 | `{{` and `}}` | a literal `{` and `}` |
@@ -57,6 +60,8 @@ Serve this folder statically (see Deployment below). Locally: `python3 -m http.s
 | Write | Gets |
 |---|---|
 | `{id}` | a glyph |
+| `🍎` `→` | an emoji or Unicode-symbol character as plain text: drawn by the system font, with the glyph's name as tooltip and credited like `{red-apple}` |
+| `{🍎:big}` | such a character in place of an id (variation selectors ignored; a skin tone falls back to the base glyph) |
 | `{id:mod mod}` | glyph with modifiers: colour `red` `#c33`; rotate `r90` `r-45`; mirror `fh` `fv`; size `big` `small` `x1.5`; emoji gender `woman` `man`; skin `tone1`…`tone5` |
 | `{a+b}` | stack: `a` drawn on top of `b` (`{prohibited+pile-of-poo}`) |
 | `{a,a}` `{a,a,a}` | a pile of 2 or 3, shrunk, first at lower left and the rest up and to the right |

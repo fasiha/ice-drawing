@@ -1,6 +1,7 @@
 // Acknowledgements for the glyphs a composition actually uses, shown under the text in reading mode and print.
 // Set-wide details (by, link, license, licenseUrl) come from data/sources.json; a record's own author,
 // license and source_url refine them.
+import { graphemes } from './glyphs.js';
 
 const el = (tag, ...children) => { const e = document.createElement(tag); e.append(...children); return e; };
 const link = (text, href) => {
@@ -19,7 +20,10 @@ function osName() {
 const list = items => [...new Set(items.filter(Boolean))].sort((a, b) => a.localeCompare(b));
 
 export function renderCredits(tokens, registry) {
-  const used = new Set(tokens.filter(t => t.type === 'glyph').flatMap(t => t.ids.map(id => registry.get(id))).filter(Boolean));
+  const used = new Set([
+    ...tokens.filter(t => t.type === 'glyph').flatMap(t => t.ids.map(id => registry.get(id))),
+    ...tokens.filter(t => t.type === 'text').flatMap(t => graphemes(t.text).map(ch => registry.forChar(ch))),
+  ].filter(Boolean));
   const footer = el('footer'); footer.className = 'credits';
   if (!used.size) return footer;
   const items = el('ul');

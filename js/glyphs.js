@@ -7,7 +7,7 @@
 // Sources arrive in any order; the registry fires 'change' as each one is added and sets loading = false
 // (and resolves `ready`) when all are in. A bare id still resolves by manifest priority, not arrival order.
 export class Registry extends EventTarget {
-  constructor() { super(); this.all = []; this.byKey = new Map(); this.sources = []; this.loading = true; this.bySource = []; }
+  constructor() { super(); this.all = []; this.byKey = new Map(); this.sources = []; this.loading = true; this.bySource = []; this.byChar = new Map(); }
 
   // Resolves once the manifests are read (fast); glyphs then arrive in the background, see `ready`.
   async load(manifestUrl) {
@@ -46,9 +46,21 @@ export class Registry extends EventTarget {
     this.byKey.set(`${g.source}/${g.id}`, g);
     const prev = this.byKey.get(g.id);  // bare id: the first source in the manifest wins
     if (!prev || prev.prio > g.prio) this.byKey.set(g.id, g);
+    // Text glyphs (emoji, Unicode symbols) can also be written as the character itself, in the text or as an id.
+    if (g.char && !g.svg && !isAscii(g.char)) {
+      const k = charKey(g.char), p = this.byChar.get(k);
+      if (!p || p.prio > g.prio) this.byChar.set(k, g);
+    }
   }
 
-  get(key) { return this.byKey.get(key); }
+  // The text glyph a character (one grapheme) stands for: exact, else ignoring a skin tone. ASCII never matches.
+  forChar(ch) {
+    if (!ch || isAscii(ch)) return undefined;
+    const k = charKey(ch);
+    return this.byChar.get(k) ?? this.byChar.get(k.replace(TONE, ''));
+  }
+
+  get(key) { return this.byKey.get(key) ?? this.forChar(key); }
 
   search(query, limit = 40) {
     const terms = query.toLowerCase().split(/[\s-]+/).filter(Boolean);
@@ -100,4 +112,18 @@ export function charFromUnicode(u) {
   const hex = String(u).match(/U\+([0-9A-Fa-f]{4,6})/g);
   if (!hex) return '';
   try { return hex.map(h => String.fromCodePoint(parseInt(h.slice(2), 16))).join(''); } catch { return ''; }
+}
+
+// Characters compare without variation selectors (text vs emoji presentation is the writer's choice).
+const charKey = ch => ch.replace(/[\ufe0e\ufe0f]/g, '');
+const TONE = /[\u{1f3fb}-\u{1f3ff}]/gu;
+const isAscii = s => /^[\x00-\x7f]*$/.test(s);
+const segmenter = new Intl.Segmenter(undefined, { granularity: 'grapheme' });
+export const graphemes = s => Array.from(segmenter.segment(s), x => x.segment);
+
+// What to write for a picked glyph: the character itself for text glyphs, else its {id} (with its source when
+// the bare id belongs to another source). asName forces the {id} form.
+export function glyphRef(registry, g, asName = false) {
+  if (!asName && g.char && !g.svg && registry.forChar(g.char) === g) return { char: g.char };
+  return { id: registry.get(g.id) === g ? g.id : `${g.source}/${g.id}` };
 }

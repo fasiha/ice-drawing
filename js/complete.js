@@ -1,5 +1,6 @@
 // Autocomplete for "{word" in the textarea: a dropdown at the caret, keyboard-driven.
 import { layer } from './render.js';
+import { glyphRef } from './glyphs.js';
 
 export function attachComplete(textarea, list, registry, onInsert) {
   let items = [], sel = 0, range = null;
@@ -28,7 +29,7 @@ export function attachComplete(textarea, list, registry, onInsert) {
       tx.firstChild.textContent = g.id + (g.source !== 'xubing' ? `  ·${g.source}` : '');
       tx.lastChild.textContent = g.name + (g.description ? ` — ${g.description}` : '');
       li.append(pv, tx);
-      li.onmousedown = e => { e.preventDefault(); sel = i; accept(); };
+      li.onmousedown = e => { e.preventDefault(); sel = i; accept(e.shiftKey); };
       return li;
     }));
     list.hidden = false; mark(); place();
@@ -41,13 +42,21 @@ export function attachComplete(textarea, list, registry, onInsert) {
 
   function hide() { list.hidden = true; items = []; }
 
-  function accept() {
+  // A text glyph (emoji, Unicode symbol) goes in as the character itself: "{appl" becomes "🍎", and inside a
+  // spec with others or modifiers ("{x+appl", "{appl:red}") just the id part is replaced. Shift writes the {id}.
+  function accept(asName = false) {
     const g = items[sel]; if (!g || !range) return;
-    const v = textarea.value;
-    const id = registry.get(g.id) === g ? g.id : `${g.source}/${g.id}`;
+    const v = textarea.value, ref = glyphRef(registry, g, asName);
+    const start = range.start - (v.slice(0, range.start).match(/[\w-]+\/$/)?.[0].length || 0);
     const after = v.slice(range.end);
-    const close = /^[^{}\n]*\}/.test(after) ? '' : '}';
-    textarea.setRangeText(id + close, range.start - (v.slice(0, range.start).match(/[\w-]+\/$/)?.[0].length || 0), range.end, 'end');
+    const alone = v[start - 1] === '{' && v[start - 2] !== '{';  // the word is the whole id part so far
+    if (ref.char && alone && !/^[^{}\n]*:/.test(after.match(/^[^{}\n]*\}/)?.[0] ?? '')) {
+      const close = after.match(/^\s*\}/)?.[0].length ?? 0;  // drop "{" and a "}" right after the word
+      textarea.setRangeText(ref.char, start - 1, range.end + close, 'end');
+    } else {
+      const close = /^[^{}\n]*\}/.test(after) ? '' : '}';
+      textarea.setRangeText((ref.char ?? ref.id) + close, start, range.end, 'end');
+    }
     hide(); onInsert();
   }
 
@@ -77,7 +86,7 @@ export function attachComplete(textarea, list, registry, onInsert) {
     if (list.hidden) return;
     if (e.key === 'ArrowDown') { sel = (sel + 1) % items.length; mark(); }
     else if (e.key === 'ArrowUp') { sel = (sel - 1 + items.length) % items.length; mark(); }
-    else if (e.key === 'Enter' || e.key === 'Tab') accept();
+    else if (e.key === 'Enter' || e.key === 'Tab') accept(e.shiftKey);
     else if (e.key === 'Escape') hide();
     else return;
     e.preventDefault();

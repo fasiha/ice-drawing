@@ -14,6 +14,15 @@ build step is the SVG bundles below; the app works the same without them.
 `data/sources.json` lists sources in priority order; `js/glyphs.js` loads them all in parallel and indexes
 them. A bare `{id}` resolves to the first source that has it; `{source/id}` picks one explicitly.
 
+## Text glyphs as characters
+
+Emoji and Unicode symbols are characters, so the text can hold them directly: no lookup or download is needed
+to draw them, and links get shorter. Autocomplete and the glyph browser insert the character for these sets
+(Shift inserts `{id}`), and a character may stand in for an id inside braces (`{❤️:red}`). The registry indexes
+them by character (`forChar`, ignoring variation selectors, then skin tone); the preview wraps each matching
+grapheme of plain text in a span with the glyph's tooltip, and credits count them. ASCII never matches, so `$`
+stays text. Glyphs with SVG artwork (OpenMoji etc.) are always written as `{id}`.
+
 ## SVG bundles for the glyph browser
 
 Opening a section of the browser shows up to 600 glyphs, each its own SVG file. On GitHub Pages hundreds of

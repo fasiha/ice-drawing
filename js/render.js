@@ -1,6 +1,7 @@
 // Renders tokens (from parse.js) to DOM, and to plain Unicode text for export.
 import { toFullwidth } from './parse.js';
 import { inlineInto } from './inline-svg.js';
+import { graphemes } from './glyphs.js';
 
 const ZWJ = '\u200d', VS16 = '\ufe0f', VS15 = '\ufe0e';
 const TONES = { tone1: 0x1f3fb, tone2: 0x1f3fc, tone3: 0x1f3fd, tone4: 0x1f3fe, tone5: 0x1f3ff };
@@ -39,6 +40,20 @@ export function renderTokens(tokens, registry, { fullwidth = true } = {}) {
   const frag = document.createDocumentFragment();
   const stack = [];  // open <a>/<ruby>/<rt> elements; content is appended to the innermost
   const add = n => (stack.length ? stack[stack.length - 1].el : frag).append(n);
+  // Characters that are text glyphs (a pasted 🍎 or →) get the same tooltip as {apple}; the rest is plain text.
+  const addText = (text, inRt) => {
+    let buf = '';
+    const flush = () => { if (buf) add(fullwidth && !inRt ? toFullwidth(buf) : buf); buf = ''; };
+    for (const ch of graphemes(text)) {
+      const g = !inRt && registry.forChar(ch);
+      if (!g) { buf += ch; continue; }
+      flush();
+      const s = document.createElement('span'); s.className = 'ch'; s.textContent = ch;
+      s.title = `${ch}  ${g.name} (From: ${g.source})`;
+      add(s);
+    }
+    flush();
+  };
   for (const t of tokens) {
     if (t.type === 'tag') {
       if (!t.close) {
@@ -51,7 +66,7 @@ export function renderTokens(tokens, registry, { fullwidth = true } = {}) {
       continue;
     }
     const inRt = stack.some(s => s.tag === 'rt');
-    if (t.type === 'text') { add(fullwidth && !inRt ? toFullwidth(t.text) : t.text); continue; }
+    if (t.type === 'text') { addText(t.text, inRt); continue; }
     const glyphs = t.ids.map(id => registry.get(id));
     if (!glyphs.length || glyphs.some(g => !g)) {
       // While glyph sets are still arriving, a missing id may just not be loaded yet: show it quietly.

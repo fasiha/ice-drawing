@@ -1,4 +1,4 @@
-import { Registry } from './glyphs.js';
+import { Registry, glyphRef } from './glyphs.js';
 import { tokenize } from './parse.js';
 import { renderTokens } from './render.js';
 import { attachComplete } from './complete.js';
@@ -102,7 +102,8 @@ $('btn-help').addEventListener('click', e => {
 attachComplete(editor, $('complete'), registry, edited);
 attachLayout(editor);
 attachBrowser({ input: $('browse-q'), tree: $('browse-tree'), grid: $('browse-grid'), detail: $('browse-detail') },
-  registry, g => insertAtCaret(`{${registry.get(g.id) === g ? g.id : `${g.source}/${g.id}`}}`));
+  // Text glyphs go in as the character itself; shift-click writes {id}.
+  registry, (g, asName) => { const r = glyphRef(registry, g, asName); insertAtCaret(r.char ?? `{${r.id}}`); });
 refresh();
 // Re-render as sets arrive, at most once per frame (several can land together).
 let pending = 0;
