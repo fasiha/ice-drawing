@@ -16,6 +16,15 @@ button { font: inherit; padding: 4px 10px; border: 1px solid var(--line); border
 button:hover { border-color: var(--acc); }
 .status { color: var(--mute); margin-left: auto; font-size: 12px; }
 
+/* The ⋮ menu in the top bar */
+.menu { position: relative; }
+.menu > summary { list-style: none; cursor: pointer; padding: 4px 9px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); line-height: 1.2; }
+.menu > summary::-webkit-details-marker { display: none; }
+.menu > summary:hover, .menu[open] > summary { border-color: var(--acc); }
+.menu-items { position: absolute; z-index: 30; top: calc(100% + 4px); left: 0; display: flex; flex-direction: column; gap: 2px; padding: 4px; min-width: 14em; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 6px 24px rgb(0 0 0 / .16); }
+.menu-items button { border: 0; text-align: left; white-space: nowrap; }
+.menu-items button:hover { background: var(--bg); }
+
 .help { padding: 6px 14px; border-bottom: 1px solid var(--line); color: var(--mute); font-size: 13px; }
 .help p { margin: 4px 0; }
 code, kbd { font-family: ui-monospace, Menlo, monospace; font-size: 12px; background: var(--panel); border: 1px solid var(--line); border-radius: 4px; padding: 0 4px; color: var(--fg); }
@@ -111,6 +120,7 @@ body.no-browser :is(.browser, #split-b) { display: none; }
   .bar { flex-wrap: nowrap; gap: 10px; padding: 6px 10px; white-space: nowrap; }
   .bar h1, .bar .status, #btn-browser { display: none; }
   .glyph-progress { flex: none; }
+  .menu-items { left: auto; right: 0; }
   .glyph-progress .words { display: none; }
   .bar label { flex: 1; min-width: 0; }
   .bar input { flex: 1; min-width: 40px; max-width: 160px; }
@@ -150,7 +160,7 @@ body.no-browser :is(.browser, #split-b) { display: none; }
   .editor-wrap, .browser { border-right: 1px solid var(--line); }
 }
 
-body.reading :is(.editor-wrap, .browser, .help, .split, .tabs, #btn-browser) { display: none !important; }
+body.reading :is(.editor-wrap, .browser, .help, .split, .tabs, #btn-browser, #btn-tochars) { display: none !important; }
 /* Reading mode scrolls the whole page, not the preview box, so iOS Safari's "Full Page" screenshot gets everything. */
 html:has(> body.reading) { height: auto; }
 body.reading { display: block; position: static; height: auto; min-height: 100dvh; overflow: visible; }

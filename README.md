@@ -7,14 +7,15 @@ Open **<https://fasiha.github.io/ice-drawing>** and start writing. There is noth
 1. Type in the box. To add a picture, type `{` and a word (like `{ice` or `{heart`) and pick from the
    suggestions, or click any glyph in the browser
    (on a phone, tap **Glyphs** to swap the keyboard for it). Emoji and Unicode symbols go in as the character
-   itself (🍎, →); hold Shift while picking to write the name (`{apple}`) instead.
-2. Your text appears in the preview. Drag the dividers to resize things, double-click one to reset it, or press
-   **Hide glyphs** to make more room.
+   itself (🍎, →); hold Shift while picking to write the name (`{apple}`) instead. To rewrite an older text's
+   names this way, choose **Names → emoji & symbols** from the **⋮** menu (Undo reverts it).
+2. Your text appears in the preview. Drag the dividers to resize things, double-click one to reset it, or choose
+   **Hide glyphs** from the **⋮** menu to make more room.
 3. **To share it, copy the page address from your browser's address bar.** Your whole text is stored inside that
    address, so anyone who opens it sees exactly what you wrote. Nothing is sent to a server or saved anywhere else.
 4. Press **Reading mode** to hide the editor and glyph browser and show only the text. The address then ends in
    `&read`, so a link copied in this mode opens as a clean reading page for your reader.
-5. Use your browser's print command for paper or a PDF of just the text. Reading mode and print
+5. Choose **Print** from the **⋮** menu (or use your browser's print command) for paper or a PDF of just the text. Reading mode and print
    both end with acknowledgements for the glyph sets the text uses.
 
 ### How to write

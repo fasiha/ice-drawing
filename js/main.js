@@ -1,5 +1,5 @@
 import { Registry, glyphRef } from './glyphs.js';
-import { tokenize } from './parse.js';
+import { tokenize, namesToChars } from './parse.js';
 import { renderTokens } from './render.js';
 import { attachComplete } from './complete.js';
 import { attachBrowser } from './browser.js';
@@ -11,14 +11,14 @@ const $ = id => document.getElementById(id);
 const editor = $('editor'), preview = $('preview'), status = $('status');
 const STORE = 'glyph-composer:text';
 const SAMPLE = `{human-greeting}!
-{ice}{writing-hand} = {framed-picture,framed-picture}{rightwards-arrow}{scroll}.   {framed-picture,framed-picture,framed-picture}{rightwards-arrow}{books}.
+🧊✍️ = {🖼️,🖼️}→📜.   {🖼️,🖼️,🖼️}→📚.
 
-{telescope:fh}<a href="https://mitpress.mit.edu/9780262536226/book-from-the-ground/">Xu　Bing,“Book　from　the　Ground”</a>
+{🔭:fh}<a href="https://mitpress.mit.edu/9780262536226/book-from-the-ground/">Xu　Bing,“Book　from　the　Ground”</a>
 
-{check-mark-button} {framed-picture}
-{ok-hand} ABC123
-{flexed-biceps}{new-box}
-{thumbs-up} {national-palace-museum-logo}
+✅ 🖼️
+👌 ABC123
+💪{new-box}
+👍 {national-palace-museum-logo}
 
 <ruby>{link-check}<rt>URL</rt></ruby>={tabler/share}{share-2}{share-3}`;
 
@@ -95,6 +95,20 @@ const setReading = on => {
 };
 setReading(isReading(location.hash));
 $('btn-read').addEventListener('click', () => setReading(!document.body.classList.contains('reading')));
+// ⋮ menu: closes after a choice or a click elsewhere.
+const menu = $('menu');
+menu.addEventListener('click', e => { if (e.target.closest('.menu-items button')) menu.open = false; });
+document.addEventListener('click', e => { if (!menu.contains(e.target)) menu.open = false; });
+$('btn-print').addEventListener('click', () => print());
+$('btn-tochars').addEventListener('click', async () => {
+  await registry.ready;  // every name must be known before rewriting
+  const out = namesToChars(editor.value, registry);
+  if (out === editor.value) return;
+  // Through the editing machinery where possible, so Undo restores the names.
+  editor.focus(); editor.select();
+  if (!document.execCommand?.('insertText', false, out)) editor.value = out;
+  edited();
+});
 $('btn-help').addEventListener('click', e => {
   const h = $('help'); h.hidden = !h.hidden; e.target.setAttribute('aria-expanded', !h.hidden);
 });
