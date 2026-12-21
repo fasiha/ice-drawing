@@ -53,6 +53,8 @@ body.no-browser :is(.browser, #split-b) { display: none; }
 .preview .g { display: inline-grid; place-items: center; vertical-align: -0.05em; min-width: 1em; height: 1em; position: relative; }
 .preview .g > .layer { grid-area: 1 / 1; display: inline-block; line-height: 1; }
 .preview .svg { width: 1em; height: 1em; background: currentColor; -webkit-mask: var(--src) center / contain no-repeat; mask: var(--src) center / contain no-repeat; }
+.preview .svg.inline { background: none !important; -webkit-mask: none; mask: none; }
+.preview .svg.inline > svg { display: block; width: 1em; height: 1em; overflow: visible; }
 .preview .img img, .pv .img img, .cell .img img { width: 1em; height: 1em; display: block; }
 .preview .crop img, .pv .crop img { height: 1em; max-width: 1.6em; object-fit: contain; background: #fff; border-radius: 2px; }
 .preview .unknown { color: var(--warn); font-size: 0.4em; font-family: ui-monospace, monospace; border: 1px dashed var(--warn); border-radius: 4px; padding: 0 3px; vertical-align: middle; }

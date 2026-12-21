@@ -88,8 +88,8 @@ Adding a source: put files under `sources/<name>/`, write an `index.jsonl` of gl
 (`id`, `name`, `description`, `keywords`, `category`, `subcategory`, `svg`/`char`, `license`, `author`), add
 `{"id","label","url","license"}` to `data/sources.json`.
 
-SVGs are drawn as CSS masks filled with `currentColor` (so colour modifiers work); single-colour only unless
-a record has `multicolor: true`.
+SVGs are single-colour (painted in `currentColor`, so colour modifiers work) unless a record has
+`multicolor: true`. How and why they are drawn, and other design decisions, are in [ARCHITECTURE.md](ARCHITECTURE.md).
 
 ## Licences
 

@@ -1,5 +1,6 @@
 // Renders tokens (from parse.js) to DOM, and to plain Unicode text for export.
 import { toFullwidth } from './parse.js';
+import { inlineInto } from './inline-svg.js';
 
 const ZWJ = '\u200d', VS16 = '\ufe0f', VS15 = '\ufe0e';
 const TONES = { tone1: 0x1f3fb, tone2: 0x1f3fc, tone3: 0x1f3fd, tone4: 0x1f3fe, tone5: 0x1f3ff };
@@ -71,10 +72,10 @@ export function renderTokens(tokens, registry, { fullwidth = true } = {}) {
       // {a,a,a}: shrink, first at lower left, each later one up and to the right, drawn over the previous.
       const k = n === 2 ? 0.72 : n === 3 ? 0.6 : 0.5, travel = 1 - k;
       glyphs.forEach((g, i) => {
-        const l = layer(g, m), d = (i / (n - 1) - 0.5) * travel;
+        const l = layer(g, m, true), d = (i / (n - 1) - 0.5) * travel;
         l.style.transform = `translate(${d}em, ${-d}em) scale(${k})`; l.style.zIndex = i + 1; box.append(l);
       });
-    } else glyphs.forEach((g, i) => { const l = layer(g, i === 0 ? m : { ...m, gender: '', tone: 0 }); l.style.zIndex = n - i; box.append(l); });
+    } else glyphs.forEach((g, i) => { const l = layer(g, i === 0 ? m : { ...m, gender: '', tone: 0 }, true); l.style.zIndex = n - i; box.append(l); });
     add(box);
   }
   return frag;
@@ -91,7 +92,8 @@ function makeTag(t) {
   return document.createElement(t.tag);  // ruby, rt
 }
 
-export function layer(g, m = { colour: '' }) {
+// inline: draw monochrome SVGs as inline <svg> (the story preview; see inline-svg.js) rather than a CSS mask.
+export function layer(g, m = { colour: '' }, inline = false) {
   const el = document.createElement('span');
   if (!g.svg && !g.char && g.crop) {  // no replacement glyph yet: show the Xu Bing crop
     el.className = 'layer crop';
@@ -106,7 +108,8 @@ export function layer(g, m = { colour: '' }) {
   if (g.svg) {
     el.className = 'layer svg';
     el.style.setProperty('--src', `url("${g.svg}")`);
-    if (m.colour) el.style.background = m.colour;
+    if (m.colour) { el.style.background = m.colour; el.style.color = m.colour; }
+    if (inline) inlineInto(el, g.svg);
   } else {
     el.className = 'layer';
     let c = emojiChar(g.char, m);
