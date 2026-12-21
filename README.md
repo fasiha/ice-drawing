@@ -1,5 +1,13 @@
 # Ice Drawing 🧊✍️
 
+| Sample page by Xu Bing | Website screenshot |
+|---|---|
+| ![A page from Xu Bing's book: rows of emoji and icons with no letters. The first paragraph (the first two lines) reads: ⏰: “music notes!!” 👂! [closed eye] → 👁! 👉 ⏰ (crossed out), 👁➝[window showing rainy weather outside], 😞 👁 → [closed eye]. The rest of the page follows one morning: a cat with glowing eyes leaps onto a bed, then walks off; a surprised face and a sad face; a person walks to the toilet and sits on it, with straining faces and a crossed-out 💩; a phone with Twitter, Google+, RSS and Facebook icons; toilet paper; then a shower 🚿, hair dryer, shaving foam and razor, a glass, and a return to the toilet. The page ends with a person walking to a wardrobe for underwear, a T-shirt, trousers and a zip shirt.](./background-data/xu-bing-book-from-the-ground-sample-page.png) | ![Screenshot of the Ice Drawing webpage, showing on the left an editor pane, underneath that a glyph browser similar to an emoji picker, and on the right a preview pane. The document is a short introduction to the app using just symbols.](./background-data/ice-drawing-screenshot.png) |
+
+TLDR: In 2012 Xu Bing published a novella with no letters, only pictograms, emoji, dingbats, logos, arrows and full-width punctuation, called [*Book from the Ground*](https://mitpress.mit.edu/9780262536226/book-from-the-ground/). You can read the first chapter at this publisher’s link. (Bīng 冰 means ice.)
+
+This experimental web app lets _you_ write like this!
+
 ## Just want to use it?
 
 Open **<https://ice-drawing.github.io>** and start writing. There is nothing to install.
@@ -49,9 +57,6 @@ Unknown glyph names show up in orange so you can spot typos.
 ---
 
 ## For developers
-
-A glyph composer for writing texts made of pictograms, emoji, dingbats, logos, arrows and full-width
-punctuation, in the spirit of Xu Bing's [*Book from the Ground*](https://mitpress.mit.edu/9780262536226/book-from-the-ground/) (you can read a sample chapter at this publisher’s link). Bing 冰 means ice.
 
 Serve this folder statically (see Deployment below; run `python3 scripts/bundle_svgs.py` before committing). Locally: `python3 -m http.server`, then open
 <http://localhost:8000/>.
