@@ -39,6 +39,8 @@ const syncUrl = syncToUrl(() => editor.value, () => document.body.classList.cont
 function refresh() {
   const tokens = tokenize(editor.value);
   preview.replaceChildren(renderTokens(tokens, registry), renderCredits(tokens, registry));
+  // Re-rendered as each glyph set arrives; busy tells screen readers to wait for the finished text.
+  preview.setAttribute('aria-busy', registry.loading);
   localStorage.setItem(STORE, editor.value);
   syncUrl();
 }

@@ -76,6 +76,9 @@ export function renderTokens(tokens, registry, { fullwidth = true } = {}) {
     }
     const m = readMods(t.mods);
     const box = document.createElement('span'); box.className = 'g';
+    // Screen readers get the names only; inline SVGs and masks have no text, and a title on a span isn't read.
+    box.setAttribute('role', 'img');
+    box.setAttribute('aria-label', glyphs.map(g => g.name).join(', '));
     box.title = `{${t.spec}}  ${glyphs.map(g => g.name).join(' + ')}`;
     if (m.unknown.length) { box.classList.add('badmod'); box.title += `\nunknown modifiers: ${m.unknown.join(' ')}`; }
     // Always last, since the spec only names the source when it was needed to disambiguate.
@@ -93,6 +96,7 @@ export function renderTokens(tokens, registry, { fullwidth = true } = {}) {
         l.style.transform = `translate(${d}em, ${-d}em) scale(${k})`; l.style.zIndex = i + 1; box.append(l);
       });
     } else glyphs.forEach((g, i) => { const l = layer(g, i === 0 ? m : { ...m, gender: '', tone: 0 }, true); l.style.zIndex = n - i; box.append(l); });
+    for (const l of box.children) l.setAttribute('aria-hidden', 'true');  // the box's label speaks for them
     add(box);
   }
   return frag;
