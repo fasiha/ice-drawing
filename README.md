@@ -53,7 +53,7 @@ Unknown glyph names show up in orange so you can spot typos.
 A glyph composer for writing texts made of pictograms, emoji, dingbats, logos, arrows and full-width
 punctuation, in the spirit of Xu Bing's [*Book from the Ground*](https://mitpress.mit.edu/9780262536226/book-from-the-ground/) (you can read a sample chapter at this publisher’s link). Bing 冰 means ice.
 
-Serve this folder statically (see Deployment below). Locally: `python3 -m http.server`, then open
+Serve this folder statically (see Deployment below; run `python3 scripts/bundle_svgs.py` before committing). Locally: `python3 -m http.server`, then open
 <http://localhost:8000/>.
 
 ### Source syntax (reference)
@@ -100,17 +100,20 @@ SVGs are single-colour (painted in `currentColor`, so colour modifiers work) unl
 
 ## Deployment
 
-GitHub Pages, deployed by `.github/workflows/pages.yml` on every push to `main` (repository Settings → Pages →
-Source: "GitHub Actions"). The workflow runs `scripts/bundle_svgs.py` and publishes the folder.
+Copy or serve this folder as static files; there is no build step. GitHub Pages: Settings → Pages → "Deploy
+from a branch", `main`, `/ (root)`. A university web server or any other static host works the same way.
 
-- `python3 scripts/bundle_svgs.py` packs the glyph SVGs into JSON shards (`bundles/`, indexed by
-  `data/bundles.json`, both gitignored) so the glyph browser makes a few requests instead of hundreds. The app
-  works without them, file by file. `--pages` leaves out gitignored sources such as Noun Project (as the deploy
-  does); `--clean` removes the bundles. Details in [ARCHITECTURE.md](ARCHITECTURE.md).
-- `python3 scripts/serve_pages.py [port]` builds the bundles (`--pages`) and serves the folder at
-  <http://localhost:8001/> roughly as Pages does: gzip, `Cache-Control: max-age=600` with ETags, and gitignored
-  files hidden. Use it with DevTools network throttling to test loading speed. Afterwards, run
-  `bundle_svgs.py --clean` (or without `--pages`) so `http.server` on port 8000 goes back to how it was.
+**Before every commit, run `python3 scripts/bundle_svgs.py`** (a few seconds) and commit what it changes in
+`bundles/` and `data/bundles.json`. These pack the glyph SVGs into a few hundred JSON files so the glyph browser
+loads quickly online; see [ARCHITECTURE.md](ARCHITECTURE.md). Unchanged glyphs give identical files, so running
+it when nothing changed is harmless. If you forget, nothing breaks: the app notices bundles that don't match a
+glyph set's index and loads that set's SVGs one by one, just more slowly. (An SVG redrawn in place without
+any index change would still show its old drawing in the browser grid until you rerun it.) Gitignored files,
+such as a local Noun Project download, are never bundled.
+
+To test loading speed locally as a static host would serve it (gzip, 10-minute caching, gitignored files
+hidden): `python3 scripts/serve_pages.py [port] [--kbps N]`, then <http://localhost:8001/>, ideally with
+DevTools network throttling (or `--kbps` to slow every response).
 
 ## Licences
 

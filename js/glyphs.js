@@ -19,14 +19,15 @@ export class Registry extends EventTarget {
     const bundles = await bundlesP;
     this.ready = Promise.all(manifest.map(async (src, prio) => {
       const url = new URL(src.url, base);
-      let records;
+      let records, text;
       try {
-        const text = await (await fetch(url)).text();
+        text = await (await fetch(url)).text();
         records = text.trimStart().startsWith('[') ? JSON.parse(text)
           : text.split('\n').filter(l => l.trim()).map(l => JSON.parse(l));
       } catch (e) { console.warn('source failed', src.id, e); return; }
       src.base = base.href; src.prio = prio;
-      const b = bundles?.[src.id], glyphs = records.map((r, i) => {
+      // A shard index for a different version of this source's file (stale bundles) is ignored: file by file.
+      const b = bundles?.[src.id]?.len === text.length ? bundles[src.id] : null, glyphs = records.map((r, i) => {
         const g = normalize(r, src, url), c = b?.of.charCodeAt(i);
         g.prio = prio;
         // The JSON shard holding this glyph's SVG (keys are paths from the site root, i.e. the parent of data/)

@@ -6,8 +6,8 @@ Design decisions for Ice Drawing, and why. Setup and usage are in [README.md](RE
 ## Static app, no build step
 
 Plain ES modules (`js/`) and one stylesheet (`css/composer.css`), served as static files (GitHub Pages). The
-composition lives only in the URL fragment and `localStorage`; nothing is sent to a server. The one optional
-build step is the SVG bundles below; the app works the same without them.
+composition lives only in the URL fragment and `localStorage`; nothing is sent to a server. The SVG bundles
+below are generated but committed, so hosting needs no build step; the app works the same without them.
 
 ## Glyph registry
 
@@ -26,8 +26,7 @@ stays text. Glyphs with SVG artwork (OpenMoji etc.) are always written as `{id}`
 ## SVG bundles for the glyph browser
 
 Opening a section of the browser shows up to 600 glyphs, each its own SVG file. On GitHub Pages hundreds of
-small uncached requests are slow (seconds each), so the Pages deploy (`.github/workflows/pages.yml`) runs
-`scripts/bundle_svgs.py`, which packs the SVGs into JSON shards of a few hundred glyphs (`bundles/`), plus a
+small uncached requests are slow (seconds each), so `scripts/bundle_svgs.py`, run before every commit, packs the SVGs into JSON shards of a few hundred glyphs (`bundles/`), plus a
 small index (`data/bundles.json`: one character per record saying which shard has its SVG). Gzipped together, a
 shard is 2 to 5 times smaller than its files gzipped one by one.
 
@@ -41,10 +40,14 @@ own file.
 Any glyph download the app can watch (shards, grid files, the story's inline SVGs) feeds a "Loading glyphs N/M"
 badge in the top bar (`js/progress.js`), shown only after 300 ms so local or cached loads never flash it.
 
-Both outputs are gitignored. Without `data/bundles.json` (e.g. `python3 -m http.server` on a fresh checkout)
-everything loads file by file. To try bundles locally, run the script; `--clean` removes them. `python3 scripts/serve_pages.py` builds them
-and serves the folder roughly as Pages does (gzip, 10-minute caching, no gitignored files), for throttled tests. Only the
-browser grid uses them: the story preview and autocomplete show few glyphs and fetch them directly.
+Both outputs are committed rather than built at deploy time, so that deploying stays "copy the folder" for
+anyone. The costs: about 46 MB that duplicates the SVGs, and history that grows whenever a bundle changes. A
+forgotten rebuild is caught per source: `data/bundles.json` records each index file's length, and the app
+ignores a source's shards if the index it loaded differs, falling back to one request per SVG. Gitignored files
+(a local Noun Project download) are never bundled, so they can't reach the repository; locally they load file
+by file. `python3 scripts/serve_pages.py` serves the folder roughly as Pages does (gzip, 10-minute caching, no
+gitignored files) for throttled tests. Only the browser grid uses bundles: the story preview and autocomplete
+show few glyphs and fetch them directly.
 
 ## Drawing monochrome SVG glyphs
 
