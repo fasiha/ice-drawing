@@ -122,9 +122,12 @@ const isAscii = s => /^[\x00-\x7f]*$/.test(s);
 const segmenter = new Intl.Segmenter(undefined, { granularity: 'grapheme' });
 export const graphemes = s => Array.from(segmenter.segment(s), x => x.segment);
 
-// What to write for a picked glyph: the character itself for text glyphs, else its {id} (with its source when
-// the bare id belongs to another source). asName forces the {id} form.
+// What to write for a picked glyph: the character itself for text glyphs, else {source/id}. Picture glyphs always
+// carry their source: a bare id resolves by which sources are present, and that differs between deployments
+// (e.g. the local-only Noun Project set), so the same text could draw differently. asName forces the {id} form;
+// a text glyph's name stays bare when it is the one the bare name resolves to.
 export function glyphRef(registry, g, asName = false) {
   if (!asName && g.char && !g.svg && registry.forChar(g.char) === g) return { char: g.char };
-  return { id: registry.get(g.id) === g ? g.id : `${g.source}/${g.id}` };
+  const text = g.char && !g.svg;
+  return { id: text && registry.get(g.id) === g ? g.id : `${g.source}/${g.id}` };
 }

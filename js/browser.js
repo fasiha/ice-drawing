@@ -137,7 +137,7 @@ export function attachBrowser({ input, tree, grid, detail }, registry, onPick) {
     if (g.crop) { const im = new Image(); im.src = g.crop; im.alt = 'reference crop'; detail.append(im); } else detail.append(document.createElement('span'));
     const t = document.createElement('div');
     t.innerHTML = '<b></b><div class="d"></div><div class="k"></div>';
-    t.querySelector('b').textContent = `{${g.id}}  ${g.name}`;
+    t.querySelector('b').textContent = `{${g.char && !g.svg ? g.id : `${g.source}/${g.id}`}}  ${g.name}`;
     t.querySelector('.d').textContent = [g.description, `${g.category}${g.subcategory ? ' › ' + g.subcategory : ''}`, g.sourceLabel].filter(Boolean).join(' · ');
     t.querySelector('.k').textContent = g.keywords.join(', ');
     detail.append(t);

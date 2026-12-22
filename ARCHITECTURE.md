@@ -14,6 +14,10 @@ below are generated but committed, so hosting needs no build step; the app works
 `data/sources.json` lists sources in priority order; `js/glyphs.js` loads them all in parallel and indexes
 them. A bare `{id}` resolves to the first source that has it; `{source/id}` picks one explicitly.
 
+Picking a picture glyph (autocomplete or browser) always writes `{source/id}`, never a bare id: which source
+wins a bare id depends on which sources a deployment has (the Noun Project set is local-only), so a bare id
+could draw differently on different machines. Text glyphs still go in as the character itself.
+
 ## Text glyphs as characters
 
 Emoji and Unicode symbols are characters, so the text can hold them directly: no lookup or download is needed
