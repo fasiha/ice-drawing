@@ -1,6 +1,6 @@
 import { Registry, glyphRef } from './glyphs.js';
-import { tokenize, namesToChars } from './parse.js';
-import { renderTokens } from './render.js';
+import { tokenize } from './parse.js';
+import { renderTokens, namesToChars } from './render.js';
 import { attachComplete } from './complete.js';
 import { attachBrowser } from './browser.js';
 import { attachLayout, isTabbed, keepsFocusOnPick } from './layout.js';

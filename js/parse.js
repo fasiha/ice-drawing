@@ -66,22 +66,3 @@ export function toFullwidth(text) {
   }
   return o;
 }
-
-// Rewrite text-glyph names as their characters: "{rightwards-arrow}" → "→", "{red-apple:big}" → "{🍎:big}",
-// "{heart+no-entry}" → "{❤️+⛔}". Names of SVG glyphs, unknown names, {sp} and {{ }} escapes are kept.
-export function namesToChars(text, registry) {
-  return text.replace(/\{\{|\}\}|\{([^{}\n]+)\}/g, (all, inner) => {
-    if (inner === undefined || /^\s*(sp|nbsp)\s*$/i.test(inner)) return all;
-    const colon = inner.indexOf(':'), idPart = colon < 0 ? inner : inner.slice(0, colon);
-    const sep = idPart.includes(',') ? ',' : '+';
-    let changed = false;
-    const ids = idPart.split(sep).map(raw => {
-      const id = raw.trim(), g = registry.get(id);
-      if (!g || !g.char || g.svg || registry.forChar(g.char) !== g || id === g.char) return raw;
-      changed = true; return g.char;
-    });
-    if (!changed) return all;
-    if (colon < 0 && ids.length === 1) return ids[0];
-    return `{${ids.join(sep)}${colon < 0 ? '' : inner.slice(colon)}}`;
-  });
-}

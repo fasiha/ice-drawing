@@ -141,6 +141,31 @@ export function layer(g, m = { colour: '' }, inline = false) {
   return el;
 }
 
+// Rewrite text-glyph names as their characters: "{rightwards-arrow}" → "→", "{red-apple:big}" → "{🍎:big}",
+// "{heart+no-entry}" → "{❤️+⛔}". A lone glyph whose only modifiers are skin tone or
+// gender becomes the emoji sequence itself: "{🧑:tone5}" → "🧑🏿". Names of SVG glyphs, unknown names, {sp} and {{ }} escapes are kept.
+export function namesToChars(text, registry) {
+  return text.replace(/\{\{|\}\}|\{([^{}\n]+)\}/g, (all, inner) => {
+    if (inner === undefined || /^\s*(sp|nbsp)\s*$/i.test(inner)) return all;
+    const colon = inner.indexOf(':'), idPart = colon < 0 ? inner : inner.slice(0, colon);
+    const sep = idPart.includes(',') ? ',' : '+';
+    let changed = false;
+    const ids = idPart.split(sep).map(raw => {
+      const id = raw.trim(), g = registry.get(id);
+      if (!g || !g.char || g.svg || registry.forChar(g.char) !== g || id === g.char) return raw;
+      changed = true; return g.char;
+    });
+    const mods = colon < 0 ? [] : inner.slice(colon + 1).split(/\s+/).filter(Boolean);
+    if (ids.length === 1 && mods.length && mods.every(w => TONES[w] || GENDER[w])) {
+      const g = registry.get(ids[0].trim());
+      if (g?.char && !g.svg) return emojiChar(g.char, readMods(mods));
+    }
+    if (!changed) return all;
+    if (colon < 0 && ids.length === 1) return ids[0];
+    return `{${ids.join(sep)}${colon < 0 ? '' : inner.slice(colon)}}`;
+  });
+}
+
 // Plain-text export: Unicode where possible, {spec} for glyphs that only exist as SVG.
 export function tokensToText(tokens, registry, { fullwidth = true } = {}) {
   return tokens.map(t => {
