@@ -2,7 +2,8 @@
 """Import open-licensed icon sets as composer sources.
 
 Usage: uv run python scripts/import_sources.py [set ...]
-Sets: mdi openmoji game-icons ph tabler healthicons aiga maki temaki fa7-solid  (default: all)
+Sets: mdi openmoji game-icons ph tabler healthicons aiga maki temaki fa7-solid iconoven uix-solid
+(default: all)
 Idempotent. Downloads go to sources/.cache/ (reused if present). Needs `npm` and network.
 Writes sources/<set>/svg/*.svg + sources/<set>/index.jsonl, updates data/sources.json.
 Does not touch sources/ATTRIBUTION.md: that file is maintained by hand.
@@ -26,9 +27,12 @@ SETS = {
  "maki": dict(label="Maki (Mapbox)", license="CC0-1.0"),
  "temaki": dict(label="Temaki", license="CC0-1.0"),
  "fa7-solid": dict(label="Font Awesome 7 Free (solid)", license="CC BY 4.0"),
+ "iconoven": dict(label="IconOven (rounded, sharp)", license="MIT"),
+ "uix-solid": dict(label="UIX Icons (solid)", license="MIT"),
 }
 ICONIFY = {"game-icons": "game-icons", "ph": "ph", "tabler": "tabler", "healthicons": "healthicons",
-           "maki": "maki", "temaki": "temaki", "fa7-solid": "fa7-solid"}
+           "maki": "maki", "temaki": "temaki", "fa7-solid": "fa7-solid",
+           "iconoven": "iconoven", "uix-solid": "uix-solid"}
 
 
 def log(*a): print(*a, flush=True)
@@ -347,7 +351,65 @@ def imp_aiga():
     write_set("aiga", recs, svgs)
 
 
+def category(c):
+    return {"ai": "AI", "home-iot": "Home IoT"}.get(c) or c.replace("-", " ").capitalize()
+
+
+def imp_iconoven():
+    """Categories and tags come from @iconoven/icons, read as text (its code is not run). Iconify still lists
+    names that upstream has renamed; one drawn identically to its new name becomes a keyword of that icon."""
+    j, _, _ = iconify_load("iconoven")
+    d = npm_pkg("@iconoven/icons")
+    js = "".join(f.read_text(encoding="utf-8") for f in sorted(d.glob("dist/**/*.js")))
+    # tags are JavaScript string literals (with escapes JSON rejects), so take the quoted words
+    meta = {n: (c, re.findall(r'"([^"\\]*)"', t)) for n, c, t in
+            re.findall(r'"name": "([a-z0-9-]+)", "category": "([^"]+)", "tags": (\[[^\]]*\])', js)}
+    pascal = lambda n: "".join(w[:1].upper() + w[1:] for w in n.split("-"))
+    by_pascal = {pascal(n): n for n in meta}
+    renamed = json.load(open(d / "RENAMED.json"))["renamed"]
+    icons = j["icons"]
+    body = lambda n: icons.get(n, {}).get("body")
+    bases = [n for n in icons if not n.endswith("-sharp")]
+    target, old_names = {}, {}
+    for n in bases:
+        t = None if n in meta else by_pascal.get(renamed.get(pascal(n)))
+        if not t: continue
+        target[n] = t
+        if t in icons and body(n) == body(t) and body(n + "-sharp") == body(t + "-sharp"):
+            old_names.setdefault(t, []).append(n)
+    dropped = {n for ns in old_names.values() for n in ns}
+    recs, svgs = [], {}
+    for base in bases:
+        if base in dropped: continue
+        cat, tags = meta.get(base) or meta.get(target.get(base), ("other", []))
+        for n, style in ((base, "rounded"), (base + "-sharp", "sharp")):
+            if n not in icons: continue
+            recs.append(dict(id=n, name=human(base) + (" (sharp)" if style == "sharp" else ""),
+                             keywords=words(base, tags, old_names.get(base)), category=category(cat),
+                             subcategory=style, license="MIT"))
+            svgs[n] = iconify_svg_of(j, icons[n])
+    log(f"iconoven: {len(dropped)} renamed duplicates (per style) folded into keywords")
+    write_set("iconoven", recs, svgs)
+
+
+def imp_uix_solid():
+    j, aliases, _ = iconify_load("uix-solid")
+    f = CACHE / "uix-icons-v0.2.0.json"
+    if not f.exists():
+        f.write_bytes(http_get("https://raw.githubusercontent.com/mdrakibshekh/uix-icons/v0.2.0/icons.json"))
+    meta = {m["name"]: m for m in json.load(open(f))}
+    recs, svgs = [], {}
+    for n, v in j["icons"].items():
+        m = meta.get(n, {})
+        recs.append(dict(id=n, name=human(n),
+                         keywords=words(n, aliases.get(n), m.get("tags"), m.get("synonyms")),
+                         category=category(m.get("category") or "other"), subcategory="", license="MIT"))
+        svgs[n] = iconify_svg_of(j, v)
+    write_set("uix-solid", recs, svgs)
+
+
 IMPORTERS = {
+    "iconoven": imp_iconoven, "uix-solid": imp_uix_solid,
     "mdi": imp_mdi, "openmoji": imp_openmoji, "game-icons": imp_game_icons, "ph": imp_ph,
     "tabler": imp_tabler, "healthicons": imp_healthicons, "aiga": imp_aiga,
     "maki": lambda: imp_iconify_plain("maki", "Map symbols"),

@@ -15,6 +15,8 @@ OpenMoji is CC BY-SA 4.0 (share-alike: derivatives of its graphics stay CC BY-SA
 | Temaki (`temaki`) | [CC0-1.0](https://creativecommons.org/publicdomain/zero/1.0/) | Bryan Housel / Temaki contributors | <https://github.com/rapideditor/temaki> |
 | AIGA/DOT symbol signs (`aiga`) | Public domain | AIGA / U.S. Department of Transportation; SVGs via Wikimedia Commons | <https://commons.wikimedia.org/wiki/Category:AIGA_symbol_signs> |
 | Font Awesome 7 Free (solid) (`fa7-solid`) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | Fonticons, Inc. / Dave Gandy | <https://fontawesome.com> |
+| IconOven (rounded, sharp) (`iconoven`) | [MIT](https://opensource.org/license/mit) | Appic Marketing LLC | <https://iconoven.com> |
+| UIX Icons (solid) (`uix-solid`) | [MIT](https://github.com/mdrakibshekh/uix-icons/blob/main/LICENSE) | MD Rakib Shekh | <https://uixicons.com> |
 | Unicode emoji and symbols (`emoji`, `symbols`) | [Unicode License v3](https://www.unicode.org/license.txt) | Unicode, Inc. (character names, emoji groups, CLDR keywords); glyphs are drawn by your system's fonts | <https://unicode.org/emoji/charts/> |
 | Country outlines (`countries`) | Public domain | Natural Earth (1:50m Admin 0 countries) | <https://www.naturalearthdata.com> |
 | Republic of China national emblem (`custom`) | Public domain | Wikimedia Commons | <https://commons.wikimedia.org/wiki/File:National_Emblem_of_the_Republic_of_China.svg> |
@@ -24,6 +26,7 @@ OpenMoji is CC BY-SA 4.0 (share-alike: derivatives of its graphics stay CC BY-SA
 | Noun Project: Recession (local only, not published) | Noun Project licence, owner only | Andre Buand | <https://thenounproject.com/browse/collection-icon/recession-285553/> |
 | Noun Project: Economic Crisis (local only, not published) | Noun Project licence, owner only | Humam | <https://thenounproject.com/browse/collection-icon/economic-crisis-solid-293878/> |
 | Noun Project: Backpack (local only, not published) | Noun Project licence, owner only | agnesID | <https://thenounproject.com/browse/collection-icon/backpack-183592/> |
+| Noun Project: Space exploration (local only, not published) | Noun Project Pro licence, owner only | Side Project | <https://thenounproject.com/browse/collection-icon/space-exploration-glyph-285283/> |
 | Noun Project: Business meeting (`custom`, `business-meeting-solid`) | Noun Project Pro licence | iconixar | <https://thenounproject.com/icon/4290259/> |
 | Noun Project: Homeless (`custom`, `homeless`) | Noun Project licence | Izwar Muis | <https://thenounproject.com/icon/7249043/> |
 | Noun Project: Piggy bank (`custom`, `piggy-bank-solid`) | Noun Project licence | Humam | <https://thenounproject.com/icon/8335864/> |
