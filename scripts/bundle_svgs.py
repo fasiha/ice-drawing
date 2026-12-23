@@ -11,17 +11,25 @@ URLs; "of", one character per record of its index file in file order, chr(0x100 
 shard n, "-" if in none; and "len", the index file's length in UTF-16 units. The app ignores a source's shards
 when "len" doesn't match the index it loaded (a stale bundle), and anything not in a shard loads file by file.
 
+data/bundles.json also has "files": {path: [first 16 hex digits of its SHA-256, size in bytes]} for every index
+file and shard. The site ignores it; the Obsidian plugin uses it to download only what changed.
+
 Gitignored files (e.g. sources/nounproject) are never bundled, so they can't reach the repository; locally
 they load file by file.
 
 Shards follow the browser's tree order and break at section boundaries, so any view of a set, category or
 subcategory is a contiguous run of shards.
 """
-import json, shutil, subprocess, sys
+import hashlib, json, shutil, subprocess, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 MAX_GLYPHS, MAX_BYTES, MIN_GLYPHS = 400, 400_000, 150  # per shard, before gzip
+
+
+def stamp(path):
+    b = path.read_bytes()
+    return [hashlib.sha256(b).hexdigest()[:16], len(b)]
 
 
 def records(text):
@@ -45,11 +53,12 @@ def build(out):
     (out / "bundles").mkdir(parents=True)
     (out / "data").mkdir(exist_ok=True)
     sources = json.loads((ROOT / "data/sources.json").read_text(encoding="utf-8"))
-    manifest = {}
+    manifest, files = {}, {}
     for src in sources:
         url = (ROOT / "data" / src["url"]).resolve()
         rel_url = url.relative_to(ROOT).as_posix()
         if not url.exists() or ignored([rel_url]): continue  # local-only sources, e.g. Noun Project
+        files[rel_url] = stamp(url)
         text = url.read_bytes().decode("utf-8-sig")  # as a browser sees it: newlines kept, BOM dropped
         recs = records(text)
         # Browser-tree order (js/browser.js treeRank): categories by first appearance, then subcategories within
@@ -74,6 +83,7 @@ def build(out):
             name = f"bundles/{src['id']}-{len(urls)}.json"
             (out / name).write_text(json.dumps(shard, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
             for i in idx: which[i] = chr(0x100 + len(urls))
+            files[name] = stamp(out / name)
             urls.append(name); shard, idx, size = {}, [], 0
         for i in order:
             key = paths.get(i)
@@ -86,8 +96,9 @@ def build(out):
         flush()
         if urls:
             manifest[src["id"]] = {"len": len(text.encode("utf-16-le")) // 2, "urls": urls, "of": "".join(which)}
-    (out / "data/bundles.json").write_text(json.dumps(manifest, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-    return sum(len(m["urls"]) for m in manifest.values())
+    count = sum(len(m["urls"]) for m in manifest.values())
+    (out / "data/bundles.json").write_text(json.dumps({**manifest, "files": files}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    return count
 
 
 def main():

@@ -1,15 +1,8 @@
 import Plugin from '../src/main.js';
 import { MarkdownView, notices } from './obsidian-shim.js';
+import { memoryAdapter, packTests } from './packs.js';
+import './measure.js';
 import { iceBlockAt, blockSource } from '../src/fences.js';
-
-const files = new Map(), dirs = new Set(['p']);
-const adapter = {
-  async read(p) { if (!files.has(p)) throw new Error('missing ' + p); return files.get(p); },
-  async write(p, t) { if (!dirs.has(p.slice(0, p.lastIndexOf('/')))) throw new Error('no dir ' + p); files.set(p, t); },
-  async exists(p) { return files.has(p) || dirs.has(p); },
-  async mkdir(p) { dirs.add(p); },
-  async remove(p) { files.delete(p); },
-};
 
 function editorFor(text) {
   let lines = text.split('\n'), cur = { line: 0, ch: 0 };
@@ -31,13 +24,13 @@ const results = [];
 const check = (name, ok, extra = '') => results.push(`${ok ? 'ok ' : 'FAIL'} ${name} ${extra}`);
 
 window.run = async () => {
+  const adapter = memoryAdapter(), files = adapter.files;
   const editor = editorFor('intro\n```ice\n{maki/cafe} 🍎→ {openmoji/ice:fh}\n\n```\nafter');
   const view = Object.assign(new MarkdownView(), { editor, getMode: () => 'source' });
   const app = { vault: { adapter }, workspace: { getActiveViewOfType: () => view, getMostRecentLeaf: () => null, on: () => null } };
   const plugin = new Plugin(app, { dir: 'p' });
   await plugin.onload();
 
-  const g = (i, n) => editorFor(n).getLine(i);
   const doc = ['````md', '```ice', 'x', '```', '````', '> ```ice', '> {a}', '> ```', '~~~ice', 'y'];
   const at = l => iceBlockAt(doc.length, i => doc[i], l);
   check('fences', !at(2) && at(6)?.open === 5 && at(9)?.close === 10 && blockSource(i => doc[i], at(6)) === '{a}');
@@ -48,8 +41,8 @@ window.run = async () => {
   check('no pack: prompt', el.textContent.includes('Download glyph pack'));
 
   await plugin.download();
-  check('download', files.has('p/pack/installed.json'), `${files.size} files; ${notices.at(-1)}`);
-  check('lazy registry', plugin.loaded?.all.length > 4000, `${plugin.loaded?.all.length}`);
+  check('download', files.has('p/pack/installed.json'), `${files.size} files; ${notices.at(-1).textContent}`);
+  check('lazy registry', plugin.loaded?.all.length > 79000, `${plugin.loaded?.all.length}`);
   await wait(() => el.querySelector('.layer.svg.inline svg') && el.querySelector('.layer.img img'));
   check('block renders', !el.querySelector('.unknown, button'));
 
@@ -81,7 +74,7 @@ window.run = async () => {
   const cell = await wait(() => [...m.querySelectorAll('.cell')].find(c => c.title.startsWith('cafe ·')));
   cell.click(); cell.click();
   const picked = editor.getLine(3);
-  check('multi-pick at cursor', /^\{maki\/cafe\}🍎(\{[a-z]+\/cafe\}){2}$/.test(picked), picked);
+  check('multi-pick at cursor', /^\{maki\/cafe\}🍎(\{[\w-]+\/cafe\}){2}$/.test(picked), picked);
   m.querySelector('.ice-del').click();
   check('⌫ removes whole glyph', editor.getLine(3).match(/cafe/g).length === 2, editor.getLine(3));
   check('explorer preview + credits', m.querySelectorAll('.ice-preview .g').length >= 3 && !!m.querySelector('.ice-preview .credits li'));
@@ -90,6 +83,11 @@ window.run = async () => {
   editor.setCursor({ line: 1, ch: 0 });
   const before = editor.getValue(); cell.click();
   check('no insert on fence line', editor.getValue() === before);
-  window.shot = () => { el.hidden = true; editor.setCursor({ line: 3, ch: 0 }); q.value = ''; q.dispatchEvent(new Event('input')); [...m.querySelectorAll('.tree button.src')].find(b => b.textContent === 'OpenMoji').click(); };
+  plugin.modal.close();
+  await packTests(plugin, check);
+  plugin.openExplorer();
+  await wait(() => plugin.modal.modalEl.querySelector('.cell'));
+  const m2 = plugin.modal.modalEl, q2 = m2.querySelector('.ice-search');
+  window.shot = () => { el.hidden = true; editor.setCursor({ line: 3, ch: 0 }); q2.value = ''; q2.dispatchEvent(new Event('input')); [...m2.querySelectorAll('.tree button.src')].find(b => b.textContent === 'OpenMoji').click(); };
   return results.join('\n');
 };

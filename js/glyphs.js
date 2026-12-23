@@ -10,15 +10,16 @@ export class Registry extends EventTarget {
   constructor() { super(); this.all = []; this.byKey = new Map(); this.sources = []; this.loading = true; this.bySource = []; this.byChar = new Map(); }
 
   // Resolves once the manifests are read (fast); glyphs then arrive in the background, see `ready`.
-  // `get` and `page` let another host (the Obsidian plugin) serve the same files from somewhere else.
-  async load(manifestUrl, { get = url => fetch(url), page = globalThis.location?.href } = {}) {
+  // `get` and `page` let another host (the Obsidian plugin) serve the same files from somewhere else. With `pause`,
+  // sources are read and parsed one at a time with `await pause()` before each, so a slow device stays responsive.
+  async load(manifestUrl, { get = url => fetch(url), page = globalThis.location?.href, pause } = {}) {
     const base = new URL(manifestUrl, page);
     // data/bundles.json only exists when scripts/bundle_svgs.py has run (the Pages deploy); see ARCHITECTURE.md.
     const bundlesUrl = new URL('bundles.json', base);
     const bundlesP = get(bundlesUrl).then(r => r.ok ? r.json() : null).catch(() => null);
     const manifest = await (await get(base)).json();
     const bundles = await bundlesP;
-    this.ready = Promise.all(manifest.map(async (src, prio) => {
+    const add = async (src, prio) => {
       const url = new URL(src.url, base);
       let records, text;
       try {
@@ -28,11 +29,13 @@ export class Registry extends EventTarget {
       } catch (e) { console.warn('source failed', src.id, e); return; }
       src.base = base.href; src.prio = prio;
       // A shard index for a different version of this source's file (stale bundles) is ignored: file by file.
-      const b = bundles?.[src.id]?.len === text.length ? bundles[src.id] : null, glyphs = records.map((r, i) => {
-        const g = normalize(r, src, url), c = b?.of.charCodeAt(i);
+      const b = bundles?.[src.id]?.len === text.length ? bundles[src.id] : null;
+      // The JSON shards holding the SVGs (keys are paths from the site root, i.e. the parent of data/)
+      const root = b && new URL('..', bundlesUrl).href, shards = b?.urls.map(u => ({ url: new URL(`../${u}`, bundlesUrl).href, root }));
+      const dir = new URL('.', url).href, glyphs = records.map((r, i) => {
+        const g = normalize(r, src, url, dir), c = b?.of.charCodeAt(i);
         g.prio = prio;
-        // The JSON shard holding this glyph's SVG (keys are paths from the site root, i.e. the parent of data/)
-        if (g.svg && c >= 0x100) g.shard = { url: new URL(`../${b.urls[c - 0x100]}`, bundlesUrl).href, root: new URL('..', bundlesUrl).href };
+        if (g.svg && c >= 0x100) g.shard = shards[c - 0x100];
         return g;
       });
       this.bySource[prio] = { src, glyphs };
@@ -40,7 +43,9 @@ export class Registry extends EventTarget {
       this.sources = this.bySource.filter(Boolean).map(x => x.src);
       this.all = this.bySource.filter(Boolean).flatMap(x => x.glyphs);
       this.dispatchEvent(new Event('change'));
-    })).then(() => { this.loading = false; this.dispatchEvent(new Event('change')); return this; });
+    };
+    let turn = Promise.resolve();
+    this.ready = Promise.all(manifest.map(pause ? (src, prio) => turn = turn.then(pause).then(() => add(src, prio)) : add)).then(() => { this.loading = false; this.dispatchEvent(new Event('change')); return this; });
     return this;
   }
 
@@ -67,45 +72,63 @@ export class Registry extends EventTarget {
   search(query, limit = 40) {
     const terms = query.toLowerCase().split(/[\s-]+/).filter(Boolean);
     if (!terms.length) return [];
-    const scored = [];
+    // Matches are filed by score, then id length (shorter first), rather than sorted: one letter matches most of
+    // ~80k glyphs, on every keystroke.
+    const scores = new Map();  // score -> [glyphs with an id of length 1, of length 2, …]
     for (const g of this.all) {
       let s = 0;
       for (const t of terms) {
         if (g.id === t) s += 6;
         else if (g.id.startsWith(t)) s += 4;
-        else if (g.words.has(t)) s += 3;
-        else if (g.hay.includes(t)) s += 1;
-        else { s = -1; break; }
+        else {
+          const at = g.hay.indexOf(t);
+          if (at < 0) { s = -1; break; }
+          s += hasWord(g.hay, t, at) ? 3 : 1;
+        }
       }
-      if (s > 0) scored.push([s + (g.char || g.svg ? 0.5 : 0), g]);
+      if (s <= 0) continue;
+      if (g.char || g.svg) s += 0.5;
+      let lengths = scores.get(s);
+      if (!lengths) scores.set(s, lengths = []);
+      (lengths[g.id.length] ??= []).push(g);
     }
-    scored.sort((a, b) => b[0] - a[0] || a[1].id.length - b[1].id.length);
     // Within a score, sources take turns, so one with dozens of "thinking-N" doesn't bury the others.
-    const taken = new Map();
-    for (const x of scored) {
-      const key = `${x[0]} ${x[1].source}`, n = taken.get(key) || 0;
-      taken.set(key, n + 1); x.push(n);
+    const found = [];
+    for (const s of [...scores.keys()].sort((a, b) => b - a)) {
+      const taken = new Map(), rounds = [];
+      for (const list of scores.get(s)) for (const g of list ?? []) {
+        const n = taken.get(g.source) || 0;
+        taken.set(g.source, n + 1); (rounds[n] ??= []).push(g);
+      }
+      for (const round of rounds) for (const g of round) found.push(g);
+      if (found.length >= limit) break;
     }
-    scored.sort((a, b) => b[0] - a[0] || a[2] - b[2]);
-    return scored.slice(0, limit).map(x => x[1]);
+    return found.length > limit ? found.slice(0, limit) : found;
   }
 }
 
-function normalize(r, src, url) {
+// A plain relative path appends to the folder; anything else (.., spaces, a full URL) is resolved properly.
+// Far cheaper than new URL() for each of tens of thousands of records.
+const PLAIN = /^[\w-][\w.-]*(\/[\w-][\w.-]*)*$/;
+const fileUrl = (path, url, dir) => PLAIN.test(path) ? dir + path : new URL(path, url).href;
+
+const shared = new Map();  // one copy of each string that repeats across thousands of records
+const share = s => shared.get(s) ?? (shared.set(s, s), s);
+
+function normalize(r, src, url, dir) {
   const keywords = r.keywords || r.tags || [];
   const g = {
     id: String(r.id), source: src.id, sourceLabel: src.label || src.id,
     name: r.name || r.id, description: r.description || '', keywords,
-    category: r.category || src.label || src.id, subcategory: r.subcategory || r.collection || '',
+    category: share(r.category || src.label || src.id), subcategory: share(r.subcategory || r.collection || ''),
     char: r.char || charFromUnicode(r.unicode),
-    svg: r.svg ? new URL(r.svg, url).href : r.file ? new URL(r.file, url).href : '',
+    svg: r.svg ? fileUrl(r.svg, url, dir) : r.file ? fileUrl(r.file, url, dir) : '',
     crop: r.seen?.[0] && src.crops ? new URL(`${src.crops}${r.seen[0].cell}.png`, src.base).href : '',
     multicolor: !!r.multicolor,
-    author: r.author || '', license: r.license || '', sourceUrl: r.source_url || '',
+    author: share(r.author || ''), license: share(r.license || ''), sourceUrl: r.source_url || '',
     kind: r.source_kind || (r.svg || r.file ? 'svg' : 'char'),
   };
   g.hay = [g.id, g.name, g.description, ...keywords, g.category, g.subcategory].join(' ').toLowerCase();
-  g.words = new Set(g.hay.split(/[^a-z0-9]+/));
   return g;
 }
 
@@ -115,6 +138,16 @@ export function charFromUnicode(u) {
   if (!hex) return '';
   try { return hex.map(h => String.fromCodePoint(parseInt(h.slice(2), 16))).join(''); } catch { return ''; }
 }
+
+// Whether t occurs in hay as a whole word (a run of a-z0-9), from its first occurrence `at`. Scanning costs far
+// less memory than a set of words per glyph.
+function hasWord(hay, t, at) {
+  if (!/^[a-z0-9]+$/.test(t)) return false;
+  for (; at >= 0; at = hay.indexOf(t, at + 1))
+    if (!isWordChar(hay.charCodeAt(at - 1)) && !isWordChar(hay.charCodeAt(at + t.length))) return true;
+  return false;
+}
+const isWordChar = c => (c >= 97 && c <= 122) || (c >= 48 && c <= 57);  // NaN past either end is not
 
 // Characters compare without variation selectors (text vs emoji presentation is the writer's choice).
 const charKey = ch => ch.replace(/[\ufe0e\ufe0f]/g, '');

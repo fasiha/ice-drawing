@@ -30,6 +30,15 @@ await new Promise(r => server.listen(8765, r));
 const ab = async (...args) => (await promisify(execFile)('agent-browser', ['--session', 'ice-test', ...args], { maxBuffer: 1e7 })).stdout;
 try {
   await ab('set', 'viewport', '390', '750');
+  if (process.env.MEASURE) for (const which of ['step1', 'all']) {
+    await ab('close');  // a fresh browser, with exact heap figures
+    await ab('set', 'viewport', '390', '750', '--args', '--enable-precise-memory-info,--js-flags=--expose-gc');
+    await ab('open', 'http://localhost:8765/');
+    await ab('eval', `window.startMeasure('${which}')`);
+    let result = 'null';
+    while (result.trim() === 'null') { await new Promise(r => setTimeout(r, 2000)); result = await ab('eval', 'window.measured'); }
+    console.log(result);
+  }
   await ab('open', 'http://localhost:8765/');
   const result = await ab('eval', 'window.run()');
   console.log(JSON.parse(result));

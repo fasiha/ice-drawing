@@ -12,20 +12,27 @@ Object.assign(HTMLElement.prototype, {
   createEl(tag, o) { return make(this, tag, o); }, createDiv(o) { return make(this, 'div', o); }, createSpan(o) { return make(this, 'span', o); },
   empty() { this.replaceChildren(); }, addClass(...c) { this.classList.add(...c); }, setText(t) { this.textContent = t; }, hide() { this.style.display = 'none'; },
 });
-export const notices = [];
-export class Notice { constructor(t) { this.setMessage(t); } setMessage(t) { notices.push(t); } hide() {} }
+export const notices = [];  // elements, so their current text can be read
+export class Notice { constructor(content) { this.el = document.createElement('div'); this.el.append(content); notices.push(this.el); } hide() {} }
 export const Platform = { isPhone: true };
 export const debounce = f => { let t; return () => { clearTimeout(t); t = setTimeout(f, 10); }; };
+// Tests can watch or interfere: net.handle(path, fetchIt) returns the response bytes, or throws.
+export const net = { log: [], handle: null };
 export async function requestUrl({ url }) {
-  const r = await fetch(url.replace('https://ice-drawing.github.io/', '/'));
-  if (!r.ok) throw new Error(r.status);
-  return { text: await r.text() };
+  const path = url.replace('https://ice-drawing.github.io/', '');
+  net.log.push(path);
+  const fetchIt = async () => {
+    const r = await fetch('/' + path);
+    if (!r.ok) throw new Error(r.status);
+    return r.arrayBuffer();
+  };
+  return { arrayBuffer: await (net.handle ? net.handle(path, fetchIt) : fetchIt()) };
 }
 export class Plugin {
   constructor(app, manifest) { this.app = app; this.manifest = manifest; this.commands = {}; }
   async loadData() { return this.data; } async saveData(d) { this.data = structuredClone(d); }
   registerMarkdownCodeBlockProcessor(_, f) { this.processor = f; } registerEditorSuggest(s) { this.suggest = s; }
-  registerView() {} addSettingTab() {} addCommand(c) { this.commands[c.id] = c; } addRibbonIcon() {} registerEditorExtension() {} registerEvent() {}
+  registerView() {} addSettingTab(t) { this.tab = t; } addCommand(c) { this.commands[c.id] = c; } addRibbonIcon() {} registerEditorExtension() {} registerEvent() {}
 }
 export class ItemView {}
 export class Modal {
@@ -35,6 +42,15 @@ export class Modal {
 }
 export class MarkdownView {}
 export class MarkdownRenderChild { constructor(el) { this.containerEl = el; } }
-export class PluginSettingTab {}
-export class Setting {}
+export class PluginSettingTab { constructor(app) { this.app = app; this.containerEl = document.createElement('div'); } }
+export class Setting {
+  constructor(parent) { this.el = make(parent, 'div', { cls: 'setting' }); this.name = make(this.el, 'b'); this.desc = make(this.el, 'span'); }
+  setName(t) { this.name.textContent = t; return this; }
+  setDesc(t) { this.desc.textContent = t; return this; }
+  addButton(f) {
+    const el = make(this.el, 'button');
+    const b = { setButtonText(t) { el.textContent = t; return b; }, onClick(g) { el.onclick = g; return b; } };
+    f(b); return this;
+  }
+}
 export class EditorSuggest { constructor() { this.scope = { register() {} }; this.context = null; } close() {} }

@@ -3,7 +3,7 @@ import { EditorView } from '@codemirror/view';
 import { tokenize } from '../../js/parse.js';
 import { renderTokens, setArtLoader } from '../../js/render.js';
 import { Registry } from '../../js/glyphs.js';
-import { Pack } from './pack.js';
+import { Pack, Cancelled } from './pack.js';
 import { GlyphSuggest } from './suggest.js';
 import { mountExplorer } from './explorer.js';
 
@@ -19,7 +19,10 @@ export default class IceDrawingPlugin extends Plugin {
     this.explorers = new Set();
     this.loaded = null;
     this.loadingPromise = null;
-    setArtLoader((el, g, inline) => this.pack.art(el, g, inline).catch(e => console.warn('ice-drawing: art', g.id, e)));
+    this.job = null;  // the download in progress: {text, controller}
+    this.jobListeners = new Set();
+    this.stats = {};
+    setArtLoader((el, g, inline) => this.pack.art(el, g, inline));
 
     this.registerMarkdownCodeBlockProcessor('ice', (source, el, ctx) => {
       const child = new MarkdownRenderChild(el);
@@ -35,6 +38,11 @@ export default class IceDrawingPlugin extends Plugin {
 
     this.addCommand({ id: 'open-explorer', name: 'Open glyph explorer', icon: 'shapes', callback: () => this.openExplorer() });
     this.addCommand({ id: 'download-pack', name: 'Download glyph pack', icon: 'download', callback: () => this.download() });
+    this.addCommand({ id: 'check-updates', name: 'Check for glyph updates', icon: 'refresh-cw', callback: () => this.download() });
+    this.addCommand({
+      id: 'cancel-download', name: 'Cancel glyph download', icon: 'x',
+      checkCallback: checking => { if (!this.job) return false; if (!checking) this.cancel(); return true; },
+    });
     this.addCommand({
       id: 'insert-block', name: 'Insert ice block', icon: 'snowflake',
       editorCallback: editor => {
@@ -52,14 +60,28 @@ export default class IceDrawingPlugin extends Plugin {
     this.registerEvent(this.app.workspace.on('file-open', update));
   }
 
-  onunload() { setArtLoader(null); this.modal?.close(); }
+  onunload() { this.cancel(); setArtLoader(null); this.pack.dispose(); this.modal?.close(); }
 
   // The glyph registry, loading it on first use; null when the pack isn't downloaded (or is unreadable).
   registry() {
     this.loadingPromise ??= (async () => {
-      if (!(await this.pack.installed())) return null;
-      try { return (this.loaded = await this.pack.loadRegistry()); }
-      catch (e) { console.error('ice-drawing: pack', e); this.notice(`Ice Drawing: couldn't read the glyph pack (${e.message})`); return null; }
+      if (!(await this.pack.current())) return null;
+      try {
+        const start = performance.now();
+        const registry = await this.pack.loadRegistry();
+        this.stats = { loadMs: performance.now() - start, count: registry.all.length };
+        const search = registry.search.bind(registry);
+        registry.search = (query, limit) => {
+          const t = performance.now(), found = search(query, limit);
+          this.stats.searchMs = performance.now() - t; this.stats.query = query;
+          return found;
+        };
+        return (this.loaded = registry);
+      } catch (e) {
+        console.error('ice-drawing: pack', e);
+        this.notice(`Ice Drawing: couldn't read the glyph pack (${e.message}). Try "Download again" in settings.`);
+        return null;
+      }
     })();
     const p = this.loadingPromise;
     p.then(r => { if (!r && this.loadingPromise === p) this.loadingPromise = null; });
@@ -82,28 +104,56 @@ export default class IceDrawingPlugin extends Plugin {
     const div = parent.createDiv({ cls: 'ice-drawing ice-prompt' });
     div.createSpan({ text: 'Ice Drawing needs its glyphs (one download per device). ' });
     const button = div.createEl('button', { text: 'Download glyph pack' });
+    button.title = 'About 115 MB. Interrupted downloads continue where they stopped.';
     button.onclick = e => { e.preventDefault(); e.stopPropagation(); this.download(); };
   }
 
-  async download() {
-    if (this.downloading) return;
-    this.downloading = true;
-    const notice = new Notice('Ice Drawing: starting download…', 0);
+  // Downloads, resumes or updates the pack; only what's missing or changed is fetched. `force`: everything.
+  async download({ force = false } = {}) {
+    if (this.job) return;
+    const controller = new AbortController();
+    const job = this.job = { controller, text: 'Starting…' };
+    // Tapping a notice dismisses it; the settings tab and the explorer also show progress and Cancel.
+    const content = document.createDocumentFragment();
+    const label = content.appendChild(document.createElement('span'));
+    const cancel = content.appendChild(document.createElement('button'));
+    cancel.textContent = 'Cancel'; cancel.className = 'ice-cancel';
+    cancel.onclick = () => this.cancel();
+    const notice = new Notice(content, 0);
+    const say = text => { job.text = text; label.textContent = `Ice Drawing: ${text} `; this.jobChanged(); };
+    say(job.text);
+    const mb = n => (n / 1e6).toFixed(n < 1e7 ? 1 : 0);
+    let end;
     try {
-      await this.pack.download((n, total) => notice.setMessage(`Ice Drawing: downloading ${n}/${total}. Keep Obsidian open.`));
-      this.loaded = null; this.loadingPromise = null;
-      if (!(await this.registry())) throw new Error('downloaded pack could not be read');
-      notice.setMessage('Ice Drawing: glyphs ready.');
-      for (const b of this.blocks) b.draw();
-      for (const x of this.explorers) x.remount();
+      const had = await this.pack.current();
+      const result = await this.pack.sync({
+        force, signal: controller.signal,
+        onProgress: p => say(p.step ? `${p.step}…`
+          : `${p.done}/${p.total} files, ${p.totalBytes ? `${mb(p.bytesDone)} of ${mb(p.totalBytes)} MB` : `${mb(p.fetchedBytes)} MB downloaded`}. Keep Obsidian open.`),
+      });
+      if (result.changed) {
+        await this.loadingPromise;  // a load of the previous pack mustn't finish after the new one's
+        this.loaded = null; this.loadingPromise = null;
+        if (!(await this.registry())) throw new Error('the downloaded pack could not be read');
+        for (const b of this.blocks) b.draw();
+        for (const x of this.explorers) x.remount();
+      }
+      await this.pack.collect();
+      end = !result.changed ? 'glyphs are up to date.' : had?.format === 2 ? `glyphs updated (${mb(result.fetchedBytes)} MB).` : 'glyphs ready.';
     } catch (e) {
-      console.error('ice-drawing: download', e);
-      notice.setMessage(`Ice Drawing: download failed. ${e.message}`);
-    } finally {
-      this.downloading = false;
-      setTimeout(() => notice.hide(), 6000);
+      if (e instanceof Cancelled) end = 'download cancelled. Finished files are kept.';
+      else { console.error('ice-drawing: download', e); end = `download failed. ${e.message}. Finished files are kept.`; }
     }
+    this.job = null;
+    cancel.remove();
+    label.textContent = `Ice Drawing: ${end}`;
+    this.jobChanged();
+    setTimeout(() => notice.hide(), 6000);
   }
+
+  cancel() { this.job?.controller.abort(); }
+  onJob(f) { this.jobListeners.add(f); return () => this.jobListeners.delete(f); }
+  jobChanged() { for (const f of this.jobListeners) f(); }
 
   notice(text) { new Notice(text); }
 
@@ -177,14 +227,48 @@ class ExplorerModal extends Modal {
 
 class IceSettings extends PluginSettingTab {
   constructor(app, plugin) { super(app, plugin); this.plugin = plugin; }
+
+  hide() { this.unsubscribe?.(); this.unsubscribe = null; }
+
   async display() {
-    const { containerEl } = this;
+    const { containerEl, plugin } = this;
+    this.hide();
+    const turn = this.turn = (this.turn ?? 0) + 1;
+    const { info, partial } = await plugin.pack.status();
+    if (turn !== this.turn) return;
     containerEl.empty();
-    const info = await this.plugin.pack.installed();
-    containerEl.empty();
-    new Setting(containerEl).setName('Glyph pack')
-      .setDesc(info ? `Downloaded on this device ${new Date(info.at).toLocaleString()} (${info.sets.join(', ')}).` : 'Not downloaded on this device.')
-      .addButton(b => b.setButtonText(info ? 'Download again' : 'Download').onClick(async () => { await this.plugin.download(); this.display(); }));
-    containerEl.createEl('p', { text: 'Artwork: OpenMoji (CC BY-SA 4.0, openmoji.org), Maki by Mapbox (CC0), Unicode emoji and symbols.' });
+    let running = !!plugin.job;
+    const old = info?.format === 1;
+    const state = !info ? 'Not downloaded on this device (about 115 MB).'
+      : `${info.sets.length} sets, ${(info.bytes / 1e6).toFixed(0)} MB, downloaded on this device ${new Date(info.at).toLocaleString()}.`;
+    const extra = partial ? ' A download was interrupted; it continues where it stopped.'
+      : old ? ' More glyph sets are available.' : '';
+    const pack = new Setting(containerEl).setName('Glyph pack').setDesc(plugin.job?.text ?? state + extra);
+    if (running) pack.addButton(b => b.setButtonText('Cancel').onClick(() => plugin.cancel()));
+    else {
+      const run = options => { plugin.download(options); };
+      const label = partial ? 'Resume download' : !info ? 'Download' : old ? 'Download all sets' : 'Check for updates';
+      pack.addButton(b => b.setButtonText(label).onClick(() => run()));
+      if (info) new Setting(containerEl).setName('Download everything again')
+        .setDesc('If glyphs look wrong. The current pack stays usable meanwhile.')
+        .addButton(b => b.setButtonText('Download again').onClick(() => run({ force: true })));
+    }
+    this.unsubscribe = plugin.onJob(() => {
+      if (!!plugin.job !== running) { running = !!plugin.job; this.display(); }
+      else pack.setDesc(plugin.job?.text ?? state);
+    });
+
+    if (info) {
+      const { loadMs, count, searchMs, query } = plugin.stats;
+      const timing = new Setting(containerEl).setName('Speed on this device').setDesc(
+        !plugin.loaded ? 'Glyphs not loaded yet.'
+          : `${count.toLocaleString()} glyphs, loaded in ${Math.round(loadMs)} ms.`
+            + (searchMs === undefined ? '' : ` Last search (“${query}”): ${Math.round(searchMs)} ms.`));
+      if (!plugin.loaded) timing.addButton(b => b.setButtonText('Load now').onClick(async () => { await plugin.registry(); this.display(); }));
+      // Several of the sets' licences ask for attribution.
+      containerEl.createEl('p', { text: 'Artwork in the pack:' });
+      const list = containerEl.createEl('ul', { cls: 'ice-sets' });
+      for (const s of info.sources) list.createEl('li', { text: [s.credit || s.label, s.by?.replace('{os}', 'your device'), s.license, s.link].filter(Boolean).join(' · ') });
+    }
   }
 }

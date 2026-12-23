@@ -44,6 +44,9 @@ own file.
 Any glyph download the app can watch (shards, grid files, the story's inline SVGs) feeds a "Loading glyphs N/M"
 badge in the top bar (`js/progress.js`), shown only after 300 ms so local or cached loads never flash it.
 
+`data/bundles.json` also lists a hash and size for every index file and shard (`"files"`). The site ignores it;
+the Obsidian plugin downloads by it.
+
 Both outputs are committed rather than built at deploy time, so that deploying stays "copy the folder" for
 anyone. The costs: about 46 MB that duplicates the SVGs, and history that grows whenever a bundle changes. A
 forgotten rebuild is caught per source: `data/bundles.json` records each index file's length, and the app
@@ -92,7 +95,19 @@ and `setArtLoader` in `render.js`.
 
 - **Glyph pack = the site's files**, downloaded from ice-drawing.github.io into the plugin folder, where Obsidian
   Sync leaves them alone. Install state lives there too (`pack/installed.json`), never in the synced `data.json`.
-- **All artwork comes from the SVG shards**, so the pack is tens of files, not thousands. The registry's URLs point
+  Every set in the live `data/sources.json` is included except the Noun Project, which `pack.js` excludes by name.
+- **Updates never overwrite.** New files are stored by hash (`pack/files/<hash>`), and `installed.json`, which maps
+  the site's paths to local files, is rewritten only when everything is in. A cancelled or failed download leaves
+  the old pack whole; `pending.json` lists what is already here. Old files are deleted after the new pack loads.
+- **Change detection** uses the hashes in `data/bundles.json`, so a forgotten `bundle_svgs.py` run makes plugin
+  downloads fail (the site still works). A deployment without hashes: a source's shards are kept if its entry in
+  the shard index and its index file are unchanged, and every index is fetched on each check. An SVG redrawn in
+  place goes unnoticed there; "Download again" picks it up.
+- **The registry takes all or nothing:** a source that can't be read fails the load, since bare ids would
+  silently resolve differently.
+- **Memory:** parsed shards are an LRU cache bounded by file size; grid and suggestion artwork loads only when it
+  scrolls into view (search results are spread over dozens of shards).
+- **All artwork comes from the SVG shards**, so the pack is hundreds of files, not tens of thousands. The registry's URLs point
   at a fake host (`pack.invalid`) that only names files within the pack; they must never reach CSS or `<img>`.
 - **`data:` URLs and inline SVG, not blob URLs**, so there is nothing to free when views close.
 - **The phone explorer is a modal** that holds the editor it was opened from, and inserts with `replaceRange`

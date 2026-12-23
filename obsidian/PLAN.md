@@ -1,7 +1,7 @@
 # Ice Drawing for Obsidian: work plan
 
-Written 2026-12-23 after a planning session. **Step 1 is built** (see "Step 1: what was built" at the end) and awaits the
-user's try on the iPhone. This records the goal, the decisions and what
+Written 2026-12-23 after a planning session. **Steps 1 and 2 are built** (see the sections at the end);
+step 1 works on the user's iPhone, step 2 awaits a try. This records the goal, the decisions and what
 we learned. Implementation details are suggestions: if you find something better, do that and update this file.
 
 ## Goal
@@ -147,5 +147,26 @@ Live Preview, and Tab / Shift+Enter in suggestions on the Mac.
 Open UX question: the explorer's ⌫ feels a little destructive, since it can delete text the user didn't just insert.
 Experiment before deciding.
 
-Known gaps: no custom or other sets (bare ids can resolve differently from the site, which searches custom and MDI
-first); no update check for the pack; no resume or cancel for downloads; reading-mode blocks don't show credits.
+Known gap: reading-mode blocks don't show credits.
+
+## Step 2: what was built
+
+All sets (16, ~79,400 glyphs, 377 files, 115 MB, stored uncompressed), resumable and cancellable download,
+update check, format 1 upgrade that reuses its shards. Design: [ARCHITECTURE.md](../ARCHITECTURE.md#obsidian-plugin).
+The settings tab shows pack size, glyph count, load time and last search time.
+
+Measured on the Mac, headless Chromium (`MEASURE=1 npm test`); step 1's four sets in brackets:
+
+| | all sets | step 1 sets |
+|---|---|---|
+| Registry load | 290 ms (longest stall 85 ms) | 85 ms |
+| Heap after load | 53 MB | 10 MB |
+| Search keystroke in the explorer, median / max | 15 / 28 ms | 6 / 22 ms |
+| Open the explorer's grid | 100 ms | 70 ms |
+
+Changes to `js/glyphs.js` (also used by the site) halved all-sets load time and heap (in Node: 580 → 260 ms,
+136 → 78 MB) and search's worst case (52 → 28 ms).
+
+To do / check on the iPhone: the upgrade and its time, the speed line in settings, and scrolling far through a big
+set (headless scroll timings are too noisy to say anything). Hashes reach the plugin only after this is pushed and
+deployed.

@@ -11,6 +11,23 @@ import { iceBlockAt, blockSource } from './fences.js';
 export function mountExplorer(root, plugin, target) {
   root.empty();
   root.addClass('ice-drawing', 'ice-explorer');
+  // Download progress, or an offer to resume or to get the sets an older pack lacks.
+  const banner = root.createDiv({ cls: 'ice-banner' });
+  let turn = 0;
+  async function drawBanner() {
+    const mine = ++turn;
+    const job = plugin.job;
+    const { info, partial } = job ? {} : await plugin.pack.status();
+    if (dead || mine !== turn) return;
+    const text = job ? job.text : !info ? '' : partial ? 'A download was interrupted.' : info.format === 1 ? 'More glyph sets are available.' : '';
+    banner.hidden = !text;
+    banner.empty();
+    if (!text) return;
+    banner.createSpan({ text });
+    const button = banner.createEl('button', { text: job ? 'Cancel' : partial ? 'Resume' : 'Download (about 115 MB)' });
+    button.onclick = () => job ? plugin.cancel() : void plugin.download();
+  }
+  let unsubscribe = null;
   const preview = root.createDiv({ cls: 'ice-preview' });
   const bar = root.createDiv({ cls: 'ice-bar' });
   const status = bar.createSpan({ cls: 'ice-status' });
@@ -86,6 +103,9 @@ export function mountExplorer(root, plugin, target) {
     edit(editor, '', from, to);
   };
 
+  unsubscribe = plugin.onJob(drawBanner);
+  drawBanner();
+
   (async () => {
     status.setText('Loading glyphs…');
     registry = await plugin.registry();
@@ -107,5 +127,5 @@ export function mountExplorer(root, plugin, target) {
     refresh();
   })();
 
-  return { refresh, destroy() { dead = true; root.empty(); } };
+  return { refresh, destroy() { dead = true; unsubscribe(); root.empty(); } };
 }
