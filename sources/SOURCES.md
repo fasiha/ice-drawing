@@ -97,6 +97,11 @@ For proper nouns that no icon set has (the Blue Sky with a White Sun, the Imperi
 
 **Candidates** (not yet imported; verify each licence): Blue Sky with a White Sun is done. Kuomintang party emblem (`File:Emblem of the Kuomintang.svg`), flag of the ROC, Imperial Japanese flag and Rising Sun Flag, Manchukuo, Wang Jingwei regime, flags of Nazi Germany / USSR / Imperial Russia / Qing dragon flag (consider context; the book itself uses logos), Allied flags. Historical borders as shapes: Natural Earth has none; Wikimedia has some historical maps but check each licence.
 
+## Policy: importing Noun Project icons
+Only from files the user downloaded; never fetch or scrape the site (see *3. Noun Project*).
+- Collections are local only: put them in `sources/nounproject/` (gitignored) and add records to its `composer.jsonl`, following the existing ones. Note them in `sources/ATTRIBUTION.md`; they don't need `credits.html`.
+- Publish an icon only if the user picks it: it goes in Custom (`glyphs/noun-project/`, `data/custom.json`), credited in both `ATTRIBUTION.md` and `credits.html`.
+
 ## Space and science (2026-12-22)
 - Imported whole: `iconoven` (MIT free stroke style, rounded and sharp) and `uix-solid` (MIT). Both are very new (2026). UIX also has regular and sharp outline styles, not imported.
 - IconOven: Iconify still lists renamed icons under their old names. Where the art is identical, the old name is only a keyword (`scripts/import_sources.py`).
