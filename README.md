@@ -86,6 +86,7 @@ nothing reaches a server. Plain text is always shown in full-width forms.
 ## Layout
 
 ```
+obsidian/         Obsidian plugin (its own README); shares js/
 index.html        the composer app: static files, ES modules, no build step
 css/ js/          styles and modules
 data/sources.json   glyph sources in priority order (first wins a bare id)

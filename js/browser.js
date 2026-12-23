@@ -1,5 +1,5 @@
 // Browse panel: source → category → subcategory tree, a glyph grid, search, and a detail strip.
-import { layer } from './render.js';
+import { layer, hasArtLoader } from './render.js';
 import { track } from './progress.js';
 
 const PAGE_CELLS = 600, SEARCH_CELLS = 100;  // search results are scattered, so fewer at a time
@@ -94,7 +94,7 @@ export function attachBrowser({ input, tree, grid, detail }, registry, onPick) {
     const use = new Set([...count].filter(([url, n]) => shards.has(url) || n >= MIN_SHARD_HITS).map(x => x[0]));
     const waits = new Map();  // promise -> glyphs waiting on it, for the progress indicator
     grid.append(...page.map(g => {
-      if (!g.svg) return cell(g);
+      if (!g.svg || hasArtLoader()) return cell(g);
       const b = cell(g, false);  // art arrives with its bundle or file; until then the cell is empty
       const p = g.shard && use.has(g.shard.url) ? loadShard(g.shard).then(m => m.get(g.svg) || loadFile(g.svg)) : loadFile(g.svg);
       waits.set(p, (waits.get(p) || 0) + 1);

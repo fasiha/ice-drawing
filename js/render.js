@@ -113,12 +113,24 @@ function makeTag(t) {
   return document.createElement(t.tag);  // ruby, rt
 }
 
+// A host that can't hand SVG URLs to CSS or <img> (the Obsidian plugin) supplies the artwork itself:
+// load(el, glyph, inline) fills the element, whenever it can.
+let artLoader = null;
+export const setArtLoader = load => { artLoader = load; };
+export const hasArtLoader = () => !!artLoader;
+
 // inline: draw monochrome SVGs as inline <svg> (the story preview; see inline-svg.js) rather than a CSS mask.
 export function layer(g, m = { colour: '' }, inline = false) {
   const el = document.createElement('span');
   if (!g.svg && !g.char && g.crop) {  // no replacement glyph yet: show the Xu Bing crop
     el.className = 'layer crop';
     const im = new Image(); im.src = g.crop; im.alt = g.name; el.append(im);
+    return el;
+  }
+  if (g.svg && artLoader) {
+    el.className = g.multicolor ? 'layer img' : 'layer svg';
+    if (m.colour && !g.multicolor) { el.style.background = m.colour; el.style.color = m.colour; }
+    artLoader(el, g, inline);
     return el;
   }
   if (g.svg && g.multicolor) {  // colour artwork (e.g. OpenMoji colour): an image, colour modifiers don't apply

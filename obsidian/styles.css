@@ -1,0 +1,60 @@
+/* Everything is scoped under .ice-drawing; colours are the theme's. */
+.ice-block .ice-story, .ice-explorer .ice-preview { font-size: 32px; line-height: 1.5; white-space: pre-wrap; word-break: break-all; color: var(--text-normal); }
+.ice-drawing .g { display: inline-grid; place-items: center; vertical-align: -0.05em; min-width: 1em; height: 1em; position: relative; }
+.ice-drawing .g > .layer { grid-area: 1 / 1; display: inline-block; line-height: 1; }
+.ice-drawing .layer.svg { display: inline-block; width: 1em; height: 1em; background: currentColor; -webkit-mask: var(--src, linear-gradient(transparent, transparent)) center / contain no-repeat; mask: var(--src, linear-gradient(transparent, transparent)) center / contain no-repeat; }
+.ice-drawing .layer.svg.inline { background: none !important; -webkit-mask: none; mask: none; }
+.ice-drawing .layer.svg.inline > svg { display: block; width: 1em; height: 1em; overflow: visible; }
+.ice-drawing .layer.img { display: inline-block; width: 1em; height: 1em; }
+.ice-drawing .layer.img img { width: 1em; height: 1em; max-width: none; display: block; margin: 0; }
+.ice-drawing .unknown { color: var(--text-warning); font-size: max(11px, 0.4em); font-family: var(--font-monospace); border: 1px dashed var(--text-warning); border-radius: 4px; padding: 0 3px; vertical-align: middle; }
+.ice-drawing .unknown.pending { color: var(--text-muted); border-color: var(--background-modifier-border); }
+.ice-drawing .g.badmod { outline: 1px dashed var(--text-warning); }
+.ice-drawing ruby { ruby-position: over; }
+.ice-drawing rt { font-size: 0.4em; line-height: 1; color: var(--text-muted); }
+.ice-drawing.ice-prompt { font-size: var(--font-ui-small); color: var(--text-muted); margin: 6px 0; }
+
+.ice-drawing.ice-suggestion { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 8px; align-items: center; }
+.ice-suggestion .pv { font-size: 24px; text-align: center; color: var(--text-normal); }
+.ice-suggestion .id { font: var(--font-ui-small) var(--font-monospace); }
+.ice-suggestion .nm { color: var(--text-muted); font-size: var(--font-ui-smaller); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+
+.ice-drawing.ice-explorer { display: flex; flex-direction: column; min-height: 0; height: 100%; padding: 0; overflow: hidden; container-type: inline-size; }
+.ice-explorer .ice-preview { flex: 0 0 28%; min-height: 70px; overflow: auto; padding: 8px 10px; border-bottom: 1px solid var(--background-modifier-border); font-size: 28px; }
+.ice-explorer .credits { margin-top: 1em; border-top: 1px solid var(--background-modifier-border); color: var(--text-faint); font-size: 10px; line-height: 1.4; white-space: normal; word-break: normal; }
+.ice-explorer .credits p, .ice-explorer .credits ul { margin: 0; }
+.ice-explorer .credits ul { padding-left: 1.4em; }
+.ice-explorer .ice-bar { display: flex; align-items: center; gap: 8px; padding: 4px 10px; }
+.ice-explorer .ice-status { flex: 1; color: var(--text-muted); font-size: var(--font-ui-smaller); }
+.ice-explorer .ice-del { min-width: 56px; font-size: 18px; }
+.ice-explorer .ice-body { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.ice-explorer .browser { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.ice-explorer .ice-search { margin: 4px 10px 8px; flex: none; }
+.ice-explorer .browse-body { flex: 1; min-height: 0; display: grid; grid-template-columns: 190px minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); }
+.ice-explorer .browse-body > div { display: flex; flex-direction: column; min-height: 0; }
+.ice-explorer .tree { overflow: auto; padding: 0 6px 20px 10px; }
+.ice-explorer .tree button { display: block; width: 100%; height: auto; flex: none; text-align: left; justify-content: flex-start; border: 0; box-shadow: none; background: none; padding: 3px 6px; font-size: var(--font-ui-small); white-space: normal; }
+.ice-explorer .tree button.src { font-weight: 600; margin-top: 6px; }
+.ice-explorer .tree button.cat { padding-left: 14px; }
+.ice-explorer .tree button.sub { padding-left: 26px; color: var(--text-muted); }
+.ice-explorer .tree button[aria-current="true"] { color: var(--text-accent); font-weight: 600; }
+.ice-explorer .grid { flex: 1; min-height: 0; overflow: auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(50px, 1fr)); grid-auto-rows: 50px; gap: 4px; padding: 6px; align-content: start; }
+.ice-explorer button.cell { height: 50px; width: auto; min-width: 0; display: grid; place-items: center; font-size: 30px; line-height: 1; border: 1px solid transparent; border-radius: var(--radius-s); background: none; box-shadow: none; padding: 0; color: var(--text-normal); }
+.ice-explorer button.cell:hover, .ice-explorer button.cell:focus-visible { border-color: var(--interactive-accent); }
+.ice-explorer .cell .noart { font-size: 9px; color: var(--text-muted); overflow: hidden; }
+.ice-explorer .detail { flex: none; height: 56px; overflow: auto; border-top: 1px solid var(--background-modifier-border); padding: 4px 10px; font-size: var(--font-ui-smaller); color: var(--text-muted); }
+.ice-explorer .detail b { color: var(--text-normal); }
+.ice-explorer .detail .k { display: none; }
+
+/* Narrow (sidebar, phone): the tree becomes a strip that scrolls sideways. */
+@container (max-width: 480px) {
+  .ice-explorer .browse-body { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+  .ice-explorer .tree { display: flex; flex-direction: row; gap: 4px; overflow: auto hidden; padding: 0 10px 6px; }
+  .ice-explorer .tree button, .ice-explorer .tree button:is(.src, .cat, .sub) { width: auto; margin: 0; padding: 5px 10px; border: 1px solid var(--background-modifier-border); border-radius: 99px; white-space: nowrap; }
+  .ice-explorer .tree button[aria-current="true"] { border-color: var(--interactive-accent); }
+}
+
+.modal.ice-drawing-modal { width: 100%; height: 88vh; max-height: 88vh; display: flex; flex-direction: column; padding: 12px 4px; }
+.ice-drawing-modal .modal-content { flex: 1; min-height: 0; display: flex; flex-direction: column; margin: 0; }
+.ice-drawing-modal .ice-host { flex: 1; }
+.ice-drawing-modal .ice-search { font-size: 16px; }

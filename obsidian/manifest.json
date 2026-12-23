@@ -1,0 +1,9 @@
+{
+  "id": "ice-drawing",
+  "name": "Ice Drawing",
+  "version": "0.1.0",
+  "minAppVersion": "1.5.0",
+  "description": "Write in pictograms, emoji and icons inside ice code blocks.",
+  "author": "Ahmed Fasih",
+  "isDesktopOnly": false
+}

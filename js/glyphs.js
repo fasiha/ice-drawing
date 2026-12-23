@@ -10,18 +10,19 @@ export class Registry extends EventTarget {
   constructor() { super(); this.all = []; this.byKey = new Map(); this.sources = []; this.loading = true; this.bySource = []; this.byChar = new Map(); }
 
   // Resolves once the manifests are read (fast); glyphs then arrive in the background, see `ready`.
-  async load(manifestUrl) {
-    const base = new URL(manifestUrl, location.href);
+  // `get` and `page` let another host (the Obsidian plugin) serve the same files from somewhere else.
+  async load(manifestUrl, { get = url => fetch(url), page = globalThis.location?.href } = {}) {
+    const base = new URL(manifestUrl, page);
     // data/bundles.json only exists when scripts/bundle_svgs.py has run (the Pages deploy); see ARCHITECTURE.md.
     const bundlesUrl = new URL('bundles.json', base);
-    const bundlesP = fetch(bundlesUrl).then(r => r.ok ? r.json() : null).catch(() => null);
-    const manifest = await (await fetch(base)).json();
+    const bundlesP = get(bundlesUrl).then(r => r.ok ? r.json() : null).catch(() => null);
+    const manifest = await (await get(base)).json();
     const bundles = await bundlesP;
     this.ready = Promise.all(manifest.map(async (src, prio) => {
       const url = new URL(src.url, base);
       let records, text;
       try {
-        text = await (await fetch(url)).text();
+        text = await (await get(url)).text();
         records = text.trimStart().startsWith('[') ? JSON.parse(text)
           : text.split('\n').filter(l => l.trim()).map(l => JSON.parse(l));
       } catch (e) { console.warn('source failed', src.id, e); return; }

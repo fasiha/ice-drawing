@@ -83,3 +83,17 @@ the whole story and the credits footer.
 ## Print
 
 `@media print` shows only the story and credits, in light colours; credit links print their URLs.
+
+## Obsidian plugin
+
+`obsidian/` (plan: [obsidian/PLAN.md](obsidian/PLAN.md)) bundles the site's `js/` modules with esbuild. The site
+still has no build step, so shared modules take what differs as parameters: `Registry.load(url, {get, page})`,
+and `setArtLoader` in `render.js`.
+
+- **Glyph pack = the site's files**, downloaded from ice-drawing.github.io into the plugin folder, where Obsidian
+  Sync leaves them alone. Install state lives there too (`pack/installed.json`), never in the synced `data.json`.
+- **All artwork comes from the SVG shards**, so the pack is tens of files, not thousands. The registry's URLs point
+  at a fake host (`pack.invalid`) that only names files within the pack; they must never reach CSS or `<img>`.
+- **`data:` URLs and inline SVG, not blob URLs**, so there is nothing to free when views close.
+- **The phone explorer is a modal** that holds the editor it was opened from, and inserts with `replaceRange`
+  without focusing it, so the keyboard stays away during multiple picks.

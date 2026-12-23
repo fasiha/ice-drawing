@@ -2,17 +2,37 @@
 import { layer } from './render.js';
 import { glyphRef } from './glyphs.js';
 
+// The "{word" being typed at the end of `before`, as {word, start}; null when not typing a glyph id.
+// Inside "{" … up to caret, on the id part (before any ":"), after an optional "+".
+export function queryAt(before) {
+  const m = before.match(/\{(?:[^{}:\n]*\+)?([^{}:+\s\n]*)$/);
+  if (!m || before.endsWith('{{')) return null;
+  return { word: m[1], start: before.length - m[1].length };
+}
+
+// The edit that puts a picked glyph (a glyphRef) in place of the word at range {start, end} of v: {from, to, text}.
+// A text glyph (emoji, Unicode symbol) goes in as the character itself: "{appl" becomes "🍎", and inside a
+// spec with others or modifiers ("{x+appl", "{appl:red}") just the id part is replaced.
+export function insertion(v, range, ref) {
+  const start = range.start - (v.slice(0, range.start).match(/[\w-]+\/$/)?.[0].length || 0);
+  const after = v.slice(range.end);
+  const alone = v[start - 1] === '{' && v[start - 2] !== '{';  // the word is the whole id part so far
+  if (ref.char && alone && !/^[^{}\n]*:/.test(after.match(/^[^{}\n]*\}/)?.[0] ?? '')) {
+    const close = after.match(/^\s*\}/)?.[0].length ?? 0;  // drop "{" and a "}" right after the word
+    return { from: start - 1, to: range.end + close, text: ref.char };
+  }
+  const close = /^[^{}\n]*\}/.test(after) ? '' : '}';
+  return { from: start, to: range.end, text: (ref.char ?? ref.id) + close };
+}
+
 export function attachComplete(textarea, list, registry, onInsert) {
   let items = [], sel = 0, range = null;
 
   function query() {
     const pos = textarea.selectionStart;
     if (pos !== textarea.selectionEnd) return null;
-    const before = textarea.value.slice(0, pos);
-    // inside "{" … up to caret, on the id part (before any ":"), after an optional "+"
-    const m = before.match(/\{(?:[^{}:\n]*\+)?([^{}:+\s\n]*)$/);
-    if (!m || before.endsWith('{{')) return null;
-    return { word: m[1], start: pos - m[1].length, end: pos };
+    const q = queryAt(textarea.value.slice(0, pos));
+    return q && { ...q, end: pos };
   }
 
   function update() {
@@ -42,21 +62,10 @@ export function attachComplete(textarea, list, registry, onInsert) {
 
   function hide() { list.hidden = true; items = []; }
 
-  // A text glyph (emoji, Unicode symbol) goes in as the character itself: "{appl" becomes "🍎", and inside a
-  // spec with others or modifiers ("{x+appl", "{appl:red}") just the id part is replaced. Shift writes the {id}.
   function accept(asName = false) {
     const g = items[sel]; if (!g || !range) return;
-    const v = textarea.value, ref = glyphRef(registry, g, asName);
-    const start = range.start - (v.slice(0, range.start).match(/[\w-]+\/$/)?.[0].length || 0);
-    const after = v.slice(range.end);
-    const alone = v[start - 1] === '{' && v[start - 2] !== '{';  // the word is the whole id part so far
-    if (ref.char && alone && !/^[^{}\n]*:/.test(after.match(/^[^{}\n]*\}/)?.[0] ?? '')) {
-      const close = after.match(/^\s*\}/)?.[0].length ?? 0;  // drop "{" and a "}" right after the word
-      textarea.setRangeText(ref.char, start - 1, range.end + close, 'end');
-    } else {
-      const close = /^[^{}\n]*\}/.test(after) ? '' : '}';
-      textarea.setRangeText((ref.char ?? ref.id) + close, start, range.end, 'end');
-    }
+    const e = insertion(textarea.value, range, glyphRef(registry, g, asName));
+    textarea.setRangeText(e.text, e.from, e.to, 'end');
     hide(); onInsert();
   }
 
