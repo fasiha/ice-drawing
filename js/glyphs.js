@@ -67,7 +67,13 @@ export class Registry extends EventTarget {
     return this.byChar.get(k) ?? this.byChar.get(k.replace(TONE, ''));
   }
 
-  get(key) { return this.byKey.get(key) ?? this.forChar(key); }
+  // A toned emoji used as an id ({👶🏿+⏪}) finds the toneless glyph, but is drawn as typed.
+  get(key) {
+    const exact = this.byKey.get(key);
+    if (exact) return exact;
+    const g = this.forChar(key);
+    return g && charKey(key).match(TONE) && !charKey(g.char).match(TONE) ? { ...g, char: key } : g;
+  }
 
   search(query, limit = 40) {
     const terms = query.toLowerCase().split(/[\s-]+/).filter(Boolean);

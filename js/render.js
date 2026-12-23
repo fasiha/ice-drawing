@@ -30,6 +30,7 @@ export function readMods(mods) {
 export function emojiChar(char, m) {
   if (!char) return char;
   let cps = [...char];
+  if (m.tone) cps = cps.filter(c => !/\p{Emoji_Modifier}/u.test(c));  // replace a tone already there
   if (m.tone) cps.splice(1, cps[1] === VS16 ? 1 : 0, String.fromCodePoint(m.tone));
   let s = cps.join('');
   if (m.gender) s += ZWJ + m.gender + VS16;
