@@ -247,6 +247,20 @@ def imp_tabler():
     write_set("tabler", recs, svgs)
 
 
+# Uncategorized copies of pictures that upstream also has, categorized, under another name
+HEALTHICONS_COPIES = {
+    "donkey", "donkey-outline",                                  # animal-donkey
+    "exercise-running-outline",                                  # running-outline
+    "exercise-weights", "exercise-weights-outline",              # weights
+    "medical-search-1", "medical-search-1-outline",              # lab-search
+    "network-4g2x-outline",                                      # network-4g-outline
+}
+
+
+# Search terms for names that don't explain themselves
+HEALTHICONS_KEYWORDS = {"imm": ["immunology", "immune"]}
+
+
 def imp_healthicons():
     j, aliases, meta = iconify_load("healthicons")
     cat = {}
@@ -255,13 +269,19 @@ def imp_healthicons():
     recs, svgs = [], {}
     for n, v in j["icons"].items():
         if n.endswith("-24px"): continue
+        # "x-negative" is a picture cut out of a black square. All are copies of another icon, some under a
+        # different name (bandaged-negative is face-bandaged). The bare "negative" icon is not one of them.
+        if n.endswith("-negative"): continue
+        if n in HEALTHICONS_COPIES: continue
         outline = n.endswith("-outline")
         base = n[:-8] if outline else n
         # prefix numeric ids so they don't shadow other sources' bare ids
         recs.append(dict(id=n, name=human(base) + (" (outline)" if outline else ""),
-                         keywords=words(base, aliases.get(n)), category=cat.get(n) or cat.get(base) or "Health",
+                         keywords=words(base, aliases.get(n), HEALTHICONS_KEYWORDS.get(base)),
+                         category=cat.get(n) or cat.get(base) or "Misc",
                          subcategory="outline" if outline else "filled", license="MIT"))
         svgs[n] = iconify_svg_of(j, v)
+    recs.sort(key=lambda r: r["category"] == "Misc")  # the browser lists sections by first appearance
     write_set("healthicons", recs, svgs)
 
 
