@@ -89,12 +89,19 @@ the whole story and the credits footer.
 
 ## Obsidian plugin
 
-`obsidian/` (plan: [obsidian/PLAN.md](obsidian/PLAN.md)) bundles the site's `js/` modules with esbuild. The site
+`obsidian/` ([README](obsidian/README.md)) bundles the site's `js/` modules with esbuild. The site
 still has no build step, so shared modules take what differs as parameters: `Registry.load(url, {get, page})`,
 and `setArtLoader` in `render.js`.
 
+- **Texts live in `ice` code blocks in ordinary notes**, so Obsidian Sync carries them between devices (the web app
+  keeps a text in its URL). A code block processor covers Reading view and Live Preview without custom CodeMirror
+  decorations.
+- **The plugin downloads the glyphs itself** because Obsidian installs only `main.js`, `manifest.json` and
+  `styles.css`; no accounts or tokens are needed.
+
 - **Glyph pack = the site's files**, downloaded from ice-drawing.github.io into the plugin folder, where Obsidian
-  Sync leaves them alone. Install state lives there too (`pack/installed.json`), never in the synced `data.json`.
+  Sync should leave them alone (it carries only those three files and `data.json`: read from the app's 1.16.2 code,
+  undocumented; other sync tools would pick the pack up). Install state lives there too (`pack/installed.json`), never in the synced `data.json`.
   Every set in the live `data/sources.json` is included except the Noun Project, which `pack.js` excludes by name.
 - **Updates never overwrite.** New files are stored by hash (`pack/files/<hash>`), and `installed.json`, which maps
   the site's paths to local files, is rewritten only when everything is in. A cancelled or failed download leaves

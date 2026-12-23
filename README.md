@@ -56,6 +56,12 @@ Unknown glyph names show up in orange so you can spot typos.
 
 ---
 
+## In Obsidian
+
+There is also an [Obsidian plugin](obsidian/README.md), for desktop and mobile: read and write in `ice` code blocks in your notes, with autocomplete and a glyph explorer.
+
+---
+
 ## For developers
 
 Serve this folder statically (see Deployment below; run `python3 scripts/bundle_svgs.py` before committing). Locally: `python3 -m http.server`, then open
@@ -86,7 +92,7 @@ nothing reaches a server. Plain text is always shown in full-width forms.
 ## Layout
 
 ```
-obsidian/         Obsidian plugin (its own README); shares js/
+obsidian/         Obsidian plugin (see obsidian/README.md); shares js/
 index.html        the composer app: static files, ES modules, no build step
 css/ js/          styles and modules
 data/sources.json   glyph sources in priority order (first wins a bare id)
