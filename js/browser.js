@@ -134,6 +134,7 @@ export function attachBrowser({ input, tree, grid, detail }, registry, onPick) {
 
   function describe(g) {
     detail.replaceChildren();
+    detail.scrollTop = 0;
     if (g.crop) { const im = new Image(); im.src = g.crop; im.alt = 'reference crop'; detail.append(im); } else detail.append(document.createElement('span'));
     const t = document.createElement('div');
     t.innerHTML = '<b></b><div class="d"></div><div class="k"></div>';

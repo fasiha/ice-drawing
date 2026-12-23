@@ -81,7 +81,7 @@ body.no-browser :is(.browser, #split-b) { display: none; }
 
 .browser { display: flex; flex-direction: column; min-height: 0; }
 #browse-q { margin: 10px; padding: 7px 10px; font-size: 15px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); color: inherit; }
-.browse-body { flex: 1; min-height: 0; display: grid; grid-template-columns: 190px 1fr; }
+.browse-body { flex: 1; min-height: 0; display: grid; grid-template-columns: 190px 1fr; grid-template-rows: minmax(0, 1fr); }
 .browse-body > div { display: flex; flex-direction: column; min-height: 0; }
 .tree { overflow: auto; padding: 0 6px 20px 10px; font-size: 13px; border-right: 1px solid var(--line); }
 .tree button { display: block; width: 100%; text-align: left; border: 0; padding: 2px 6px; background: none; }
@@ -94,7 +94,7 @@ body.no-browser :is(.browser, #split-b) { display: none; }
 .cell:hover, .cell:focus-visible { border-color: var(--acc); }
 .cell img { max-width: 46px; max-height: 46px; }
 .cell .noart { font-size: 9px; color: var(--mute); overflow: hidden; }
-.detail { border-top: 1px solid var(--line); padding: 8px 10px; min-height: 92px; font-size: 12px; color: var(--mute); display: grid; grid-template-columns: auto 1fr; gap: 10px; align-items: start; }
+.detail { border-top: 1px solid var(--line); padding: 8px 10px; height: 92px; flex: 0 1 auto; min-height: 0; overflow: auto; font-size: 12px; color: var(--mute); display: grid; grid-template-columns: auto 1fr; gap: 10px; align-items: start; }
 .detail img { max-height: 72px; max-width: 110px; background: #fff; border-radius: 4px; }
 .detail b { color: var(--fg); }
 
@@ -144,7 +144,7 @@ body.no-browser :is(.browser, #split-b) { display: none; }
   #editor, #browse-q { font-size: 16px; }  /* iOS zooms in on anything smaller */
   #editor { flex: 1; min-height: 0; height: auto; }
   #browse-q { margin: 8px 10px; }
-  .detail { min-height: 52px; max-height: 72px; overflow: auto; padding: 6px 10px; }
+  .detail { flex: none; height: auto; min-height: 52px; max-height: 72px; padding: 6px 10px; }
   .detail .k { display: none; }
   .layout:has(#browse-q:focus) { grid-template-rows: minmax(0, 1fr) auto 70% !important; }
   .browser:has(#browse-q:focus) .detail { display: none; }
