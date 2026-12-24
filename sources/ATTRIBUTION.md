@@ -22,6 +22,7 @@ OpenMoji is CC BY-SA 4.0 (share-alike: derivatives of its graphics stay CC BY-SA
 | Republic of China national emblem (`custom`) | Public domain | Wikimedia Commons | <https://commons.wikimedia.org/wiki/File:National_Emblem_of_the_Republic_of_China.svg> |
 | Organisation and app logos (`custom`, category Logos) | Non-free: trademarks of their owners | Each owner; see `license` and `source_url` in `data/custom.json` | Included as pictograms for storytelling, not to suggest endorsement |
 | Connector glyphs `-(` `)-` and thought-bubble parens (`custom`) | Project's own work | this project | |
+| Robot faces (`custom`, category Robots) | [Apache-2.0](https://www.apache.org/licenses/LICENSE-2.0) | Ice Drawing (eyes); robot body from Pictogrammers' Material Design Icons. Not part of MDI | <https://pictogrammers.com/library/mdi/> |
 | Noun Project: People Problem (local only, not published) | Noun Project licence, owner only | Izwar Muis | <https://thenounproject.com/browse/collection-icon/people-problem-243748/> |
 | Noun Project: Recession (local only, not published) | Noun Project licence, owner only | Andre Buand | <https://thenounproject.com/browse/collection-icon/recession-285553/> |
 | Noun Project: Economic Crisis (local only, not published) | Noun Project licence, owner only | Humam | <https://thenounproject.com/browse/collection-icon/economic-crisis-solid-293878/> |
