@@ -134,7 +134,7 @@ function normalize(r, src, url, dir) {
     author: share(r.author || ''), license: share(r.license || ''), sourceUrl: r.source_url || '',
     kind: r.source_kind || (r.svg || r.file ? 'svg' : 'char'),
   };
-  g.hay = [g.id, g.name, g.description, ...keywords, g.category, g.subcategory].join(' ').toLowerCase();
+  g.hay = [g.id, g.name, g.description, ...keywords, g.category, g.subcategory, g.source, g.sourceLabel].join(' ').toLowerCase();
   return g;
 }
 
