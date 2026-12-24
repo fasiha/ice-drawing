@@ -31,6 +31,9 @@ OpenMoji is CC BY-SA 4.0 (share-alike: derivatives of its graphics stay CC BY-SA
 | Noun Project: Guns (local only, not published) | Noun Project Pro licence, owner only | Smalllike | <https://thenounproject.com/browse/collection-icon/gun-105797/> |
 | Noun Project: Soldier (local only, not published) | Noun Project Pro licence, owner only | Smalllike | <https://thenounproject.com/browse/collection-icon/soldier-icon-105799/> |
 | Noun Project: Soldier (local only, not published) | Noun Project Pro licence, owner only | Smalllike | <https://thenounproject.com/browse/collection-icon/soldier-65232/> |
+| Noun Project: Guns (local only, not published) | Noun Project Pro licence, owner only | Smalllike | <https://thenounproject.com/browse/collection-icon/gun-105797/> |
+| Noun Project: Soldier (local only, not published) | Noun Project Pro licence, owner only | Smalllike | <https://thenounproject.com/browse/collection-icon/soldier-icon-105799/> |
+| Noun Project: Soldier (local only, not published) | Noun Project Pro licence, owner only | Smalllike | <https://thenounproject.com/browse/collection-icon/soldier-65232/> |
 | Noun Project: Business meeting (`custom`, `business-meeting-solid`) | Noun Project Pro licence | iconixar | <https://thenounproject.com/icon/4290259/> |
 | Noun Project: Homeless (`custom`, `homeless`) | Noun Project licence | Izwar Muis | <https://thenounproject.com/icon/7249043/> |
 | Noun Project: Piggy bank (`custom`, `piggy-bank-solid`) | Noun Project licence | Humam | <https://thenounproject.com/icon/8335864/> |
