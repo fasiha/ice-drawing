@@ -44,7 +44,7 @@ Glyphs go in curly braces; everything else is ordinary text (letters and punctua
 | `<a href="https://example.com">words {ice}</a>` | a link around text and glyphs (`http`, `https` and `mailto` only) |
 | `<ruby>冰<rt>bīng</rt></ruby>` | a small annotation above the text, such as a pronunciation |
 
-**Tweaks** go after a colon, separated by spaces, e.g. `{person-walking:woman tone4 big}`:
+**Tweaks** go after a colon, separated by spaces, e.g. `{person-walking:woman tone4 big}`. In a stack or pile, each glyph has its own: `{boxing-glove:fh+pistol}` mirrors only the glove.
 
 - colour: `red`, `blue`, `#c33` (any CSS colour)
 - rotate: `r90`, `r-45`
@@ -76,6 +76,7 @@ Serve this folder statically (see Deployment below; run `python3 scripts/bundle_
 | `{🍎:big}` | such a character in place of an id (variation selectors ignored; a skin tone falls back to the base glyph) |
 | `{id:mod mod}` | glyph with modifiers: colour `red` `#c33`; rotate `r90` `r-45`; mirror `fh` `fv`; size `big` `small` `x1.5`; emoji gender `woman` `man`; skin `tone1`…`tone5` |
 | `{a+b}` | stack: `a` drawn on top of `b` (`{prohibited+pile-of-poo}`) |
+| `{a:fh+b:red}` | modifiers apply only to the glyph they follow |
 | `{a,a}` `{a,a,a}` | a pile of 2 or 3, shrunk, first at lower left and the rest up and to the right |
 | `{source/id}` | a glyph from one source when bare ids clash |
 | `<a href="https://…">…</a>` | a link (http, https, mailto only) around glyphs and text |

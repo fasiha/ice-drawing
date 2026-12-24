@@ -21,7 +21,7 @@ const list = items => [...new Set(items.filter(Boolean))].sort((a, b) => a.local
 
 export function renderCredits(tokens, registry) {
   const used = new Set([
-    ...tokens.filter(t => t.type === 'glyph').flatMap(t => t.ids.map(id => registry.get(id))),
+    ...tokens.filter(t => t.type === 'glyph').flatMap(t => t.parts.map(p => registry.get(p.id))),
     ...tokens.filter(t => t.type === 'text').flatMap(t => graphemes(t.text).map(ch => registry.forChar(ch))),
   ].filter(Boolean));
   const footer = el('footer'); footer.className = 'credits';

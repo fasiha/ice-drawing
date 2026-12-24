@@ -1,5 +1,5 @@
 // Renders tokens (from parse.js) to DOM, and to plain Unicode text for export.
-import { toFullwidth } from './parse.js';
+import { toFullwidth, PLUS, COMMA } from './parse.js';
 import { inlineInto } from './inline-svg.js';
 import { graphemes } from './glyphs.js';
 
@@ -68,35 +68,41 @@ export function renderTokens(tokens, registry, { fullwidth = true } = {}) {
     }
     const inRt = stack.some(s => s.tag === 'rt');
     if (t.type === 'text') { addText(t.text, inRt); continue; }
-    const glyphs = t.ids.map(id => registry.get(id));
+    const glyphs = t.parts.map(p => registry.get(p.id));
     if (!glyphs.length || glyphs.some(g => !g)) {
       // While glyph sets are still arriving, a missing id may just not be loaded yet: show it quietly.
       const u = document.createElement('span'); u.className = registry.loading ? 'unknown pending' : 'unknown';
       u.textContent = `{${t.spec}}`;
       u.title = registry.loading ? 'Loading glyphs…' : 'Unknown glyph id'; add(u); continue;
     }
-    const m = readMods(t.mods);
+    const mods = t.parts.map(p => readMods(p.mods));
+    const unknown = mods.flatMap(m => m.unknown);
     const box = document.createElement('span'); box.className = 'g';
     // Screen readers get the names only; inline SVGs and masks have no text, and a title on a span isn't read.
     box.setAttribute('role', 'img');
     box.setAttribute('aria-label', glyphs.map(g => g.name).join(', '));
     box.title = `{${t.spec}}  ${glyphs.map(g => g.name).join(' + ')}`;
-    if (m.unknown.length) { box.classList.add('badmod'); box.title += `\nunknown modifiers: ${m.unknown.join(' ')}`; }
+    if (unknown.length) { box.classList.add('badmod'); box.title += `\nunknown modifiers: ${unknown.join(' ')}`; }
     // Always last, since the spec only names the source when it was needed to disambiguate.
     box.title += ` (From: ${[...new Set(glyphs.map(g => g.source))].join(' + ')})`;
-    const tf = [...m.transforms]; if (m.scale !== 1) tf.unshift(`scale(${m.scale})`);
-    if (tf.length) box.style.transform = tf.join(' ');
-    if (m.scale !== 1) box.style.margin = `0 ${(m.scale - 1) / 2}em`;
+    // A big glyph gets room around it; the largest one in the box decides how much.
+    const scale = Math.max(...mods.map(m => m.scale));
+    if (scale !== 1) box.style.margin = `0 ${(scale - 1) / 2}em`;
     // {a+b}: a is drawn on top of b (so {prohibited+pile-of-poo} reads "no poo").
-    const n = glyphs.length;
-    if (t.spread && n > 1) {
-      // {a,a,a}: shrink, first at lower left, each later one up and to the right, drawn over the previous.
-      const k = n === 2 ? 0.72 : n === 3 ? 0.6 : 0.5, travel = 1 - k;
-      glyphs.forEach((g, i) => {
-        const l = layer(g, m, true), d = (i / (n - 1) - 0.5) * travel;
-        l.style.transform = `translate(${d}em, ${-d}em) scale(${k})`; l.style.zIndex = i + 1; box.append(l);
-      });
-    } else glyphs.forEach((g, i) => { const l = layer(g, i === 0 ? m : { ...m, gender: '', tone: 0 }, true); l.style.zIndex = n - i; box.append(l); });
+    // {a,a,a}: shrink, first at lower left, each later one up and to the right, drawn over the previous.
+    const n = glyphs.length, pile = t.spread && n > 1;
+    const k = n === 2 ? 0.72 : n === 3 ? 0.6 : 0.5, travel = 1 - k;
+    glyphs.forEach((g, i) => {
+      const m = mods[i], l = layer(g, m, true), tf = [...m.transforms];
+      if (m.scale !== 1) tf.unshift(`scale(${m.scale})`);
+      if (pile) {
+        const d = (i / (n - 1) - 0.5) * travel;
+        tf.unshift(`translate(${d}em, ${-d}em) scale(${k})`);
+      }
+      if (tf.length) l.style.transform = tf.join(' ');
+      l.style.zIndex = pile ? i + 1 : n - i;
+      box.append(l);
+    });
     for (const l of box.children) l.setAttribute('aria-hidden', 'true');  // the box's label speaks for them
     add(box);
   }
@@ -155,27 +161,30 @@ export function layer(g, m = { colour: '' }, inline = false) {
 }
 
 // Rewrite text-glyph names as their characters: "{rightwards-arrow}" → "→", "{red-apple:big}" → "{🍎:big}",
-// "{heart+no-entry}" → "{❤️+⛔}". A lone glyph whose only modifiers are skin tone or
+// "{heart:red+no-entry}" → "{❤️:red+⛔}". A lone glyph whose only modifiers are skin tone or
 // gender becomes the emoji sequence itself: "{🧑:tone5}" → "🧑🏿". Names of SVG glyphs, unknown names, {sp} and {{ }} escapes are kept.
 export function namesToChars(text, registry) {
   return text.replace(/\{\{|\}\}|\{([^{}\n]+)\}/g, (all, inner) => {
     if (inner === undefined || /^\s*(sp|nbsp)\s*$/i.test(inner)) return all;
-    const colon = inner.indexOf(':'), idPart = colon < 0 ? inner : inner.slice(0, colon);
-    const sep = idPart.includes(',') ? ',' : '+';
+    const spread = COMMA.test(inner);
     let changed = false;
-    const ids = idPart.split(sep).map(raw => {
+    const parts = inner.split(spread ? COMMA : PLUS).map(part => {
+      const colon = part.indexOf(':'), raw = colon < 0 ? part : part.slice(0, colon);
       const id = raw.trim(), g = registry.get(id);
-      if (!g || !g.char || g.svg || registry.forChar(g.char) !== g || id === g.char) return raw;
-      changed = true; return g.char;
+      if (!g || !g.char || g.svg || registry.forChar(g.char) !== g || id === g.char) return part;
+      changed = true; return g.char + part.slice(raw.length);
     });
-    const mods = colon < 0 ? [] : inner.slice(colon + 1).split(/\s+/).filter(Boolean);
-    if (ids.length === 1 && mods.length && mods.every(w => TONES[w] || GENDER[w])) {
-      const g = registry.get(ids[0].trim());
-      if (g?.char && !g.svg) return emojiChar(g.char, readMods(mods));
+    if (parts.length === 1) {
+      const [raw, ...rest] = inner.split(':');
+      const mods = rest.join(':').split(/\s+/).filter(Boolean);
+      if (mods.length && mods.every(w => TONES[w] || GENDER[w])) {
+        const g = registry.get(raw.trim());
+        if (g?.char && !g.svg) return emojiChar(g.char, readMods(mods));
+      }
     }
     if (!changed) return all;
-    if (colon < 0 && ids.length === 1) return ids[0];
-    return `{${ids.join(sep)}${colon < 0 ? '' : inner.slice(colon)}}`;
+    if (parts.length === 1 && !inner.includes(':')) return parts[0];
+    return `{${parts.join(spread ? ',' : '+')}}`;
   });
 }
 
@@ -184,8 +193,8 @@ export function tokensToText(tokens, registry, { fullwidth = true } = {}) {
   return tokens.map(t => {
     if (t.type === 'tag') return t.raw;
     if (t.type === 'text') return fullwidth ? toFullwidth(t.text) : t.text;
-    const glyphs = t.ids.map(id => registry.get(id));
-    if (glyphs.length === 1 && glyphs[0]?.char) return emojiChar(glyphs[0].char, readMods(t.mods));
+    const g = t.parts.length === 1 && registry.get(t.parts[0].id);
+    if (g?.char) return emojiChar(g.char, readMods(t.parts[0].mods));
     return `{${t.spec}}`;
   }).join('');
 }

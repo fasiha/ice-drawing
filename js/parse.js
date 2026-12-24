@@ -1,7 +1,8 @@
 // Source-text syntax:
 //   {id}             glyph
-//   {id:mod mod}     glyph with modifiers (see MODIFIERS in render.js)
-//   {a+b}            glyphs stacked on top of each other (first is the base)
+//   {id:mod mod}     glyph with modifiers (see readMods in render.js)
+//   {a+b}            glyphs stacked on top of each other (first is on top)
+//   {a:mod+b:mod}    modifiers apply to the glyph they follow, not the whole stack or pile
 //   {a,a} {a,a,a}    2 or 3 glyphs piled diagonally, first at lower left (shrunk to fit)
 //   {source/id}      glyph from one source when bare ids clash, e.g. {openmoji/ice}
 //   <a href="https://…">…</a>   link (http, https, mailto); may wrap glyphs and text
@@ -48,11 +49,18 @@ export function tokenize(text) {
   return out;
 }
 
-// "src/id+id2:red r90" → {ids:["src/id","id2"], mods:["red","r90"]}. One ":" separates ids from modifiers.
+// "+" and "," join glyphs, except inside parentheses, as in the colour rgb(1,2,3).
+export const PLUS = /\+(?![^()]*\))/, COMMA = /,(?![^()]*\))/;
+
+// "src/id:red+id2:r90" → {parts:[{id:"src/id",mods:["red"]}, {id:"id2",mods:["r90"]}]}.
+// Each glyph takes its own modifiers, after its own ":".
 export function parseSpec(spec) {
-  const [idPart, ...rest] = spec.trim().split(':');
-  const spread = idPart.includes(',');  // {a,a,a}: side-by-side diagonal pile instead of a superposition
-  return { spread, ids: idPart.split(spread ? ',' : '+').map(x => x.trim()).filter(Boolean), mods: rest.join(':').split(/\s+/).filter(Boolean) };
+  const spread = COMMA.test(spec);  // {a,a,a}: side-by-side diagonal pile instead of a superposition
+  const parts = spec.trim().split(spread ? COMMA : PLUS).map(part => {
+    const [id, ...rest] = part.split(':');
+    return { id: id.trim(), mods: rest.join(':').split(/\s+/).filter(Boolean) };
+  }).filter(p => p.id);
+  return { spread, parts };
 }
 
 // ASCII → full-width forms; space/NBSP → ideographic space. Newlines/tabs untouched.

@@ -3,9 +3,9 @@ import { layer } from './render.js';
 import { glyphRef } from './glyphs.js';
 
 // The "{word" being typed at the end of `before`, as {word, start}; null when not typing a glyph id.
-// Inside "{" … up to caret, on the id part (before any ":"), after an optional "+".
+// Inside "{" … up to caret, on an id (not a modifier): after "{" or after a "+" or ",".
 export function queryAt(before) {
-  const m = before.match(/\{(?:[^{}:\n]*\+)?([^{}:+\s\n]*)$/);
+  const m = before.match(/\{(?:[^{}\n]*[+,])?([^{}:+,\s\n]*)$/);
   if (!m || before.endsWith('{{')) return null;
   return { word: m[1], start: before.length - m[1].length };
 }
@@ -17,7 +17,7 @@ export function insertion(v, range, ref) {
   const start = range.start - (v.slice(0, range.start).match(/[\w-]+\/$/)?.[0].length || 0);
   const after = v.slice(range.end);
   const alone = v[start - 1] === '{' && v[start - 2] !== '{';  // the word is the whole id part so far
-  if (ref.char && alone && !/^[^{}\n]*:/.test(after.match(/^[^{}\n]*\}/)?.[0] ?? '')) {
+  if (ref.char && alone && !/^[^{}\n]*[:+,]/.test(after.match(/^[^{}\n]*\}/)?.[0] ?? '')) {
     const close = after.match(/^\s*\}/)?.[0].length ?? 0;  // drop "{" and a "}" right after the word
     return { from: start - 1, to: range.end + close, text: ref.char };
   }
