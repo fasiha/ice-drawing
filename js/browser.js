@@ -47,11 +47,14 @@ export function attachBrowser({ input, tree, grid, detail }, registry, onPick) {
 
   function buildTree() {
     const by = new Map();
+    const artists = new Map();  // Noun Project section (one icon set) -> its artist
     for (const g of registry.all) {
+      if (g.source === 'nounproject' && g.author) artists.set(g.category, g.author);
       const s = by.get(g.sourceLabel) || new Map(); by.set(g.sourceLabel, s);
       const c = s.get(g.category) || new Set(); s.set(g.category, c);
       c.add(g.subcategory);
     }
+    const npLabel = registry.sources.find(s => s.id === 'nounproject')?.label;
     tree.replaceChildren();
     for (const [src, cats] of by) {
       const sb = btn(src, { sourceLabel: src }, 'src');
@@ -60,7 +63,8 @@ export function attachBrowser({ input, tree, grid, detail }, registry, onPick) {
       if (filter?.sourceLabel !== src) continue;
       const catNames = [...cats.keys()];
       for (const cat of catNames) {
-        if (catNames.length > 1) tree.append(btn(cat, { sourceLabel: src, category: cat }, 'cat'));
+        const artist = src === npLabel && artists.get(cat);
+        if (catNames.length > 1) tree.append(btn(artist ? `${cat} (by ${artist})` : cat, { sourceLabel: src, category: cat }, 'cat'));
         if (filter.category !== cat && catNames.length > 1) continue;
         for (const sub of cats.get(cat)) if (sub && sub !== cat)
           tree.append(btn(sub, { sourceLabel: src, category: cat, subcategory: sub }, 'sub'));
